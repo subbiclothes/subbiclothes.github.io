@@ -99,6 +99,9 @@ function serializeSettingsBlock(key, d, opts) {
   pushBool('clothes_permission',   d.clothes_permission);
   pushBool('lock_ankles',          d.lock_ankles);
   if (d.pg_safe_mode) lines.push(`    "pg_safe_mode": "${d.pg_safe_mode}",`);
+  if (d.hover_enabled && d.hover !== null && d.hover !== undefined && d.hover !== '') {
+    lines.push(`    "hover": ${Number(d.hover).toFixed(3)},`);
+  }
   if (opts.tags && d.tags && d.tags.trim()) lines.push(`    "tags": "${d.tags.trim().replace(/"/g, '')}",`);
   lines.push('');
 
@@ -135,11 +138,17 @@ function serializeSettingsBlock(key, d, opts) {
   if (d.particles_glow_end    != null) lines.push(`    "particles_glow_end": ${parseFloat((Number(d.particles_glow_end) * 0.01).toFixed(4))},`);
   if (d.particles_size_start  != null) lines.push(`    "particles_size_start": ${Number(d.particles_size_start).toFixed(2)},`);
   if (d.particles_size_end    != null) lines.push(`    "particles_size_end": ${Number(d.particles_size_end).toFixed(2)},`);
+  pushBool('subparticles_enabled', d.subparticles_enabled);
+  if (d.subparticles_texture) lines.push(`    "subparticles_texture": "${d.subparticles_texture}",`);
+  if (d.subparticles_color_enabled) {
+    lines.push(`    "subparticles_color": "${encodeColorForOutput(d.subparticles_color || '<1.0, 1.0, 1.0>')}",`);
+  }
   lines.push('');
   pushBool('title_enabled', d.title_enabled);
   if (d.title_text) lines.push(`    "title_text": "${encodeTitleText(d.title_text, d.title_mode, d.title_scroll_size).replace(/\n/g, '\\n')}",`);
   if (d.title_color_enabled) lines.push(`    "title_color": "${encodeColorForOutput(d.title_color)}",`);
   if (d.biography) lines.push(`    "biography": "${d.biography.replace(/\n/g, '\\n')}",`);
+  if (d.commands && d.commands.trim()) lines.push(`    "commands": "${d.commands.trim().replace(/"/g, '')}",`);
   lines.push('');
   lines.push('// === END OUTFIT ===');
   return lines.join('\n');
@@ -178,16 +187,19 @@ function copyGroupConfig(id) {
 const PASTE_CATEGORY_FIELDS = {
   settings:  ['gender','animations_enabled','skelfix_change','skelfix_reload',
               'nudity_permission','hairstyle_permission','clothes_permission',
-              'lock_ankles','pg_safe_mode'],
+              'lock_ankles','pg_safe_mode','hover_enabled','hover'],
   tags:      ['tags'],
   particles: ['particles_enabled','particles_texture','particles_duration',
               'particles_color_start_enabled','particles_color_end_enabled',
               'particles_color_start','particles_color_end','particles_radius',
               'particles_alpha_start','particles_alpha_end','particles_glow_start',
               'particles_glow_end','particles_size_start','particles_size_end'],
+  subparticles: ['subparticles_enabled','subparticles_texture',
+              'subparticles_color_enabled','subparticles_color'],
   title:     ['title_enabled','title_text','title_mode','title_scroll_size',
               'title_color_enabled','title_color'],
   biography: ['biography'],
+  commands:  ['commands'],
 };
 
 // Parse the first settings block found in `text` into a DEFAULT_OUTFIT()-shaped
@@ -232,9 +244,13 @@ function openPasteConfigModal(id, mode) {
     { key: 'tags',      label: t('sec_tags')      },
     { key: 'bodyparts', label: t('sec_bodyparts') },
     { key: 'particles', label: t('sec_particles') },
+    { key: 'subparticles', label: t('sec_subparticles') },
     { key: 'title',     label: t('sec_title')     },
     { key: 'biography', label: t('sec_biography') },
-  ].filter(c => !(c.key === 'tags' && mode === 'group')); // groups carry no outfit tags
+    { key: 'commands',  label: t('sec_commands')  },
+  ].filter(c => !(c.key === 'tags' && mode === 'group'))   // groups carry no outfit tags
+   .filter(c => !(c.key === 'subparticles' && !featureOn('subparticles')))
+   .filter(c => !(c.key === 'commands' && !featureOn('commands'))); // hide channel-gated categories
 
   const rows = cats.map(c =>
     `<label class="paste-cat"><input type="checkbox" class="paste-cat-chk" value="${c.key}" checked onchange="syncPasteAll()"><span>${esc(c.label)}</span></label>`

@@ -1,13 +1,21 @@
-// Test/sandbox environment: activated with ?test (or ?env=test) in the URL.
-// It swaps the localStorage keys for a separate "_test" namespace, so the
-// sandbox starts as a clean template and never touches the normal config.
-const OCE_TEST_MODE = (() => {
+// Release channel, chosen from the URL:
+//   ?test  (or ?env=test)  → dev sandbox: beta features + admin tools
+//   ?beta  (or ?env=beta)  → beta: preview features for testers
+//   (none)                 → stable: the public page
+// Each channel gets its own localStorage namespace ('', '_beta', '_test') so a
+// channel's data never leaks into another. Which features are visible per channel
+// is decided in features.js (featureOn).
+const OCE_CHANNEL = (() => {
   try {
     const p = new URLSearchParams(location.search);
-    return p.has('test') || p.get('env') === 'test';
-  } catch (e) { return false; }
+    if (p.has('test') || p.get('env') === 'test') return 'test';
+    if (p.has('beta') || p.get('env') === 'beta') return 'beta';
+    return 'stable';
+  } catch (e) { return 'stable'; }
 })();
-const KEY_SUFFIX = OCE_TEST_MODE ? '_test' : '';
+// Back-compat alias: existing code (admin.js) keys off this test-only flag.
+const OCE_TEST_MODE = OCE_CHANNEL === 'test';
+const KEY_SUFFIX = OCE_CHANNEL === 'stable' ? '' : '_' + OCE_CHANNEL;
 
 const STORAGE_KEY  = 'subbi_outfits_v1'   + KEY_SUFFIX;
 const GROUPS_KEY   = 'subbi_groups_v1'    + KEY_SUFFIX;

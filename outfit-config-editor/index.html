@@ -228,6 +228,7 @@
   <div class="modal" style="width:540px;">
     <h3 data-t="upload_title">LOAD CONFIG FILE</h3>
     <textarea id="pasteArea" style="background:var(--bg-input);border:1px solid var(--border-dim);border-radius:var(--radius);color:var(--text-bright);font-family:'Share Tech Mono',monospace;font-size:12px;padding:10px;width:100%;resize:vertical;min-height:110px;transition:border-color .15s;" data-t-ph="paste_ph" placeholder="Paste the contents of your !outfits_settings.config notecard here…" onfocus="this.style.borderColor='var(--pink)'" onblur="this.style.borderColor='var(--border-dim)'"></textarea>
+    <div class="chain-hint" data-t-html="chain_hint"></div>
     <div class="paste-divider" data-t="or_file">or select a file</div>
     <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
       <i class="fa-solid fa-file-code"></i>
@@ -305,6 +306,21 @@
   </div>
 </div>
 
+<!-- TEXTURE PICKER MODAL -->
+<div class="modal-overlay" id="texturePickerModal">
+  <div class="modal" style="width:620px;max-width:95vw;">
+    <h3 data-t="texture_picker_title">SELECT TEXTURE</h3>
+    <div class="texture-picker-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="texturePickerSearch" data-t-ph="texture_search_ph" placeholder="Search by name or UUID…" autocomplete="off" oninput="onTexturePickerSearch(this)"/>
+    </div>
+    <div class="texture-picker-grid" id="texturePickerGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('texturePickerModal')" data-t="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div class="notif" id="notif"></div>
 
 <!-- EMOJI PICKER POPUP -->
@@ -332,6 +348,7 @@
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
 <script src="js/storage.js"></script>
+<script src="js/features.js"></script>
 <script src="js/utils.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/sidebar.js"></script>
@@ -341,8 +358,10 @@
 <script src="js/parser.js"></script>
 <script src="js/output.js"></script>
 <script src="js/modals.js"></script>
+<script src="js/textures.js"></script>
 <script src="js/init.js"></script>
 <script src="js/duck.js"></script>
+<script src="js/admin.js"></script>
 
 </body>
 </html>

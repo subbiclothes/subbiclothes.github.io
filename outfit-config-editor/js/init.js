@@ -9,15 +9,18 @@ document.getElementById('mainPanel').addEventListener('input', () => {
   saveTimer = setTimeout(() => { saveActiveEditor(); saveToStorage(); }, 400);
 });
 
-// Test/sandbox environment banner (activated via ?test in the URL)
-if (typeof OCE_TEST_MODE !== 'undefined' && OCE_TEST_MODE) {
-  document.title = '[TEST] ' + document.title;
+// Channel banner (beta / test). Stable shows nothing.
+if (typeof OCE_CHANNEL !== 'undefined' && OCE_CHANNEL !== 'stable') {
+  const label = OCE_CHANNEL.toUpperCase();
+  document.title = '[' + label + '] ' + document.title;
   const wordmark = document.querySelector('.logo-wordmark');
   if (wordmark) {
     const badge = document.createElement('span');
-    badge.className = 'test-env-badge';
-    badge.textContent = 'TEST';
-    badge.title = 'Sandbox environment — data saved separately from your normal config';
+    badge.className = 'test-env-badge env-' + OCE_CHANNEL;
+    badge.textContent = label;
+    badge.title = OCE_CHANNEL === 'test'
+      ? 'Sandbox environment — data saved separately from your normal config'
+      : 'Beta channel — preview features not yet in the public release';
     wordmark.appendChild(badge);
   }
 }
@@ -25,6 +28,7 @@ if (typeof OCE_TEST_MODE !== 'undefined' && OCE_TEST_MODE) {
 // Bootstrap: restore from localStorage, or start empty
 const restored = loadFromStorage();
 loadTagColors();
+if (typeof loadTextureLibrary === 'function' && featureOn('texturePicker')) loadTextureLibrary();
 if (restored && outfits.length) {
   renderSidebar();
   selectOutfit(outfits[0].id);
@@ -32,6 +36,7 @@ if (restored && outfits.length) {
   renderSidebar();
 }
 applyTranslations();
+if (!featureOn('groupChain')) { const _ch = document.querySelector('.chain-hint'); if (_ch) _ch.style.display = 'none'; }
 initSidebarResize();
 
 document.addEventListener('click', () => closeApplyMenu());

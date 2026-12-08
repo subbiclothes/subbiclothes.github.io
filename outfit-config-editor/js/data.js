@@ -196,6 +196,8 @@ const DEFAULT_OUTFIT = () => ({
   clothes_permission: null,
   lock_ankles: null,
   pg_safe_mode: '',
+  hover_enabled: false,
+  hover: 0,
   bodyparts: Object.fromEntries(BODY_PARTS.map(p => [p, {
     enabled: false,
     normal: '', underwear: '',
@@ -216,6 +218,10 @@ const DEFAULT_OUTFIT = () => ({
   particles_glow_end: null,
   particles_size_start: null,
   particles_size_end: null,
+  subparticles_enabled: null,
+  subparticles_texture: '',
+  subparticles_color_enabled: false,
+  subparticles_color: '<1.0, 1.0, 1.0>',
   title_enabled: null,
   title_text: '',
   title_mode: null,
@@ -224,5 +230,6 @@ const DEFAULT_OUTFIT = () => ({
   title_color_enabled: false,
   title_color: '<1.0, 1.0, 1.0>',
   biography: '',
+  commands: '',
   tags: ''
 });

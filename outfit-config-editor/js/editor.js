@@ -106,6 +106,21 @@ function colorFieldHTML(cls, value, hintKey, excludePresets, enableRgbSpeed) {
   </div>`;
 }
 
+// A texture input paired with a "browse" button that opens the image picker
+// (see textures.js). Used by both the Particles and Subparticles texture fields.
+// The field stores the raw UUID/name the HUD expects; the browse button just
+// writes the chosen image's UUID into it. The hint under it shows the friendly
+// library name when the current value matches a known texture.
+function textureFieldHTML(cls, value, placeholder) {
+  return `<div class="texture-field">
+    <div class="texture-input-row">
+      <input type="text" class="${cls}" value="${esc(value||'')}" placeholder="${esc(placeholder||'')}" oninput="onTextureInput(this)"/>
+      ${featureOn('texturePicker') ? `<button type="button" class="texture-browse-btn" onclick="openTexturePicker(this)" title="${esc(t('texture_browse'))}"><i class="fa-solid fa-images"></i></button>` : ''}
+    </div>
+    <div class="texture-name-hint" style="display:none;"></div>
+  </div>`;
+}
+
 function rgbSpeedSliderHTML(cls, value) {
   const m = /^RGB(?::(\d+))?$/i.exec(value);
   const show = !!m;
@@ -178,6 +193,7 @@ function renderSettingsSectionHTML(d, showApplyButtons) {
             <div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
           </div>
         </div>
+        ${featureOn('hover') ? hoverFieldHTML(d) : ''}
       </div>
     </div>`;
 }
@@ -346,7 +362,7 @@ function renderParticlesSectionHTML(d) {
         <div class="form-grid">
           <div class="form-group full">
             <label>${t('particles_texture')}</label>
-            <input type="text" class="f-part-tex" value="${esc(d.particles_texture||'')}" placeholder="UUID or inventory item name (empty = auto)"/>
+            ${textureFieldHTML('f-part-tex', d.particles_texture, t('texture_ph'))}
           </div>
           <div class="form-group">
             <label>${t('particles_duration')}</label>
@@ -423,6 +439,88 @@ function renderParticlesSectionHTML(d) {
                 <div class="color-hint">Min: 0.1 · Max: 2.0 · Default: 1.0</div>
               </div>
             </div>
+          </div>
+        </div>
+        ${featureOn('subparticles') ? renderSubparticlesSectionHTML(d) : ''}
+      </div>
+    </div>`;
+}
+
+/* ── HOVER ──
+   A per-outfit/group avatar hover-height override (-3.000 … 3.000). Gated by an
+   on/off toggle so that, like the rest of the cascade, an unset hover is simply
+   omitted from the config (the HUD keeps whatever it was). Lives inside the
+   Settings panel (see renderSettingsSectionHTML), not as its own section. */
+function hoverFieldHTML(d) {
+  const on  = d.hover_enabled ? 'checked' : '';
+  const val = (d.hover ?? 0);
+  return `
+    <div class="hover-setting">
+      <div class="toggle-row" style="border-bottom:none;padding-bottom:6px;">
+        <div><div class="toggle-label">${t('hover_enabled')}</div><div class="toggle-desc">${t('hover_desc')}</div></div>
+        <label class="toggle"><input type="checkbox" class="f-hover-en" ${on} onchange="toggleHoverEnable(this)"><span class="toggle-track"></span></label>
+      </div>
+      <div id="hoverFields" style="${d.hover_enabled ? '' : 'display:none;'}">
+        <div class="hover-control">
+          <input type="range" class="f-hover-slider" min="-3" max="3" step="0.001" value="${val}" oninput="onHoverSlider(this)"/>
+          <input type="number" class="f-hover" min="-3" max="3" step="0.001" value="${val}" oninput="onHoverNumber(this)" onblur="clampAdv(this,-3,3)"/>
+        </div>
+        <div class="color-hint">Min: -3.000 · Max: 3.000 · Default: 0.000</div>
+      </div>
+    </div>`;
+}
+
+function toggleHoverEnable(cb) {
+  const w = document.getElementById('hoverFields');
+  if (!w) return;
+  w.style.display = cb.checked ? '' : 'none';
+}
+
+function onHoverSlider(el) {
+  const num = document.querySelector('.f-hover');
+  if (num) num.value = parseFloat(el.value).toFixed(3);
+}
+
+function onHoverNumber(el) {
+  let v = parseFloat(el.value);
+  if (isNaN(v)) return;
+  v = Math.max(-3, Math.min(3, v));
+  const sl = document.querySelector('.f-hover-slider');
+  if (sl) sl.value = v;
+}
+
+/* ── SUBPARTICLES ──
+   A secondary particle layer. Same enabled/texture/color shape as Particles but
+   trimmed to a single color (no gradient, no advanced block). The enabled flag is
+   a tristate (Yes/No/Auto) like particles_enabled so the OCE→GCE cascade works.
+   Rendered as a nested, collapsed subsection inside the Particles panel (like the
+   "Advanced" block), so it isn't called standalone from the editors. */
+function renderSubparticlesSectionHTML(d) {
+  return `
+    <div class="section collapsed" id="sec_subparticles" style="margin-top:16px;">
+      <div class="section-header" onclick="toggleSection('sec_subparticles')">
+        <i class="fa-solid fa-star section-icon"></i>
+        <span class="section-label">${t('sec_subparticles')}</span>
+        <i class="fa-solid fa-chevron-down section-chevron"></i>
+      </div>
+      <div class="section-body">
+        <div class="toggle-row" style="margin-bottom:14px;">
+          <div><div class="toggle-label">${t('subparticles_enabled')}</div></div>
+          ${tristateHTML('f-subpart-en', d.subparticles_enabled)}
+        </div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>${t('subparticles_texture')}</label>
+            ${textureFieldHTML('f-subpart-tex', d.subparticles_texture, t('texture_ph'))}
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div class="toggle-row" style="padding:4px 0 8px;border-bottom:none;">
+            <div><div class="toggle-label">${t('subparticles_color')}</div></div>
+            <label class="toggle"><input type="checkbox" class="f-subpart-col-en" ${d.subparticles_color_enabled ? 'checked' : ''} onchange="toggleColorEnable(this,'subpartColFields')"><span class="toggle-track"></span></label>
+          </div>
+          <div id="subpartColFields" style="${d.subparticles_color_enabled ? '' : 'opacity:0.35;pointer-events:none;'}">
+            ${colorFieldHTML('f-subpart-col', d.subparticles_color||'<1.0, 1.0, 1.0>', 'particles_color_hint', ['RGB'])}
           </div>
         </div>
       </div>
@@ -600,6 +698,82 @@ function renderBiographySectionHTML(d) {
     </div>`;
 }
 
+/* ── COMMANDS ──
+   Chat commands fired when the outfit/group is applied. Stored as a single
+   string of "/<channel> <command>" segments joined by ";;" (e.g.
+   "/85 on;;/100 state 1"). Edited as one row per command (channel + text).
+   Not cumulative across the cascade: an outfit's commands override the group's. */
+function parseCommands(str) {
+  if (!str || !str.trim()) return [];
+  return str.split(';;').map(s => s.trim()).filter(Boolean).map(seg => {
+    const m = /^\/(\d+)\s+([\s\S]*)$/.exec(seg);
+    if (m) return { channel: m[1], cmd: m[2] };
+    const only = /^\/(\d+)\s*$/.exec(seg);
+    if (only) return { channel: only[1], cmd: '' };
+    return { channel: '', cmd: seg };
+  });
+}
+
+function commandRowHTML(channel, cmd) {
+  return `<div class="cmd-row">
+    <span class="cmd-chan-wrap"><span class="cmd-slash">/</span><input type="number" class="cmd-chan" min="1" step="1" value="${channel != null ? esc(channel) : ''}" placeholder="85"/></span>
+    <input type="text" class="cmd-text" value="${esc(cmd || '')}" placeholder="${esc(t('commands_cmd_ph'))}"/>
+    <button type="button" class="cmd-remove" onclick="removeCommandRow(this)" title="${esc(t('commands_remove'))}"><i class="fa-solid fa-xmark"></i></button>
+  </div>`;
+}
+
+function renderCommandsSectionHTML(d) {
+  const rows = parseCommands(d.commands);
+  return `
+    <div class="section" id="sec_commands">
+      <div class="section-header" onclick="toggleSection('sec_commands')">
+        <i class="fa-solid fa-terminal section-icon"></i>
+        <span class="section-label">${t('sec_commands')}${sectionHelp('sec_commands_help')}</span>
+        <i class="fa-solid fa-chevron-down section-chevron"></i>
+      </div>
+      <div class="section-body">
+        <p class="editor-hint editor-hint-bare"><i class="fa-solid fa-circle-info"></i>&nbsp;${t('commands_hint')}</p>
+        <div class="cmd-list" id="cmdList">${rows.map(r => commandRowHTML(r.channel, r.cmd)).join('')}</div>
+        <button type="button" class="btn btn-ghost btn-sm cmd-add-btn" onclick="addCommandRow()">
+          <i class="fa-solid fa-plus"></i> ${t('commands_add')}
+        </button>
+      </div>
+    </div>`;
+}
+
+function addCommandRow() {
+  const list = document.getElementById('cmdList');
+  if (!list) return;
+  list.insertAdjacentHTML('beforeend', commandRowHTML('', ''));
+  const rows = list.querySelectorAll('.cmd-row');
+  const chan = rows[rows.length - 1] && rows[rows.length - 1].querySelector('.cmd-chan');
+  if (chan) chan.focus();
+  saveActiveEditor(); saveToStorage();
+}
+
+function removeCommandRow(btn) {
+  const row = btn.closest('.cmd-row');
+  if (row) row.remove();
+  saveActiveEditor(); saveToStorage();
+}
+
+// Read the command rows back into the "/<ch> <cmd>;;…" string. Returns null when
+// the section isn't on screen, so saveActiveEditor leaves d.commands untouched.
+function serializeCommands() {
+  const list = document.getElementById('cmdList');
+  if (!list) return null;
+  const segs = [];
+  list.querySelectorAll('.cmd-row').forEach(row => {
+    const chEl  = row.querySelector('.cmd-chan');
+    const cmdEl = row.querySelector('.cmd-text');
+    const ch  = (chEl  ? chEl.value  : '').trim();
+    const cmd = (cmdEl ? cmdEl.value : '').trim();
+    if (!ch && !cmd) return;
+    segs.push(ch ? ('/' + ch + (cmd ? ' ' + cmd : '')) : cmd);
+  });
+  return segs.join(';;');
+}
+
 /* ══════════════════════════════════════════════════════════════════════
    OUTFIT EDITOR
    ══════════════════════════════════════════════════════════════════════ */
@@ -673,10 +847,12 @@ function renderEditor(id) {
     ${renderTitleSectionHTML(d)}
     ${renderBiographySectionHTML(d)}
     ${renderTogglesSectionHTML(d, true)}
+    ${featureOn('commands') ? renderCommandsSectionHTML(d) : ''}
 
   </div>`;
 
   initTagWidget(id, 'outfit');
+  if (typeof refreshTextureHints === 'function') refreshTextureHints();
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -752,10 +928,12 @@ function renderGroupEditor(id) {
     ${renderTitleSectionHTML(d)}
     ${renderBiographySectionHTML(d)}
     ${renderTogglesSectionHTML(d, false)}
+    ${featureOn('commands') ? renderCommandsSectionHTML(d) : ''}
 
   </div>`;
 
   initTagWidget(id, 'group');
+  if (typeof refreshTextureHints === 'function') refreshTextureHints();
 }
 
 function updatePartEnabled(part) {
@@ -1166,6 +1344,11 @@ function saveActiveEditor() {
   d.clothes_permission   = getTs('f-clothes');
   d.lock_ankles          = getTs('f-lock-ankles');
   d.pg_safe_mode         = get('.f-pg-safe').value;
+  d.hover_enabled        = get('.f-hover-en') ? get('.f-hover-en').checked : false;
+  if (get('.f-hover')) {
+    const _hv = parseFloat(get('.f-hover').value);
+    d.hover = isNaN(_hv) ? 0 : Math.max(-3, Math.min(3, _hv));
+  }
 
   BODY_PARTS.forEach(p => {
     const bp = d.bodyparts[p];
@@ -1197,6 +1380,10 @@ function saveActiveEditor() {
   d.particles_glow_end     = _nf('.f-part-glow-end');
   d.particles_size_start   = _nf('.f-part-size-start');
   d.particles_size_end     = _nf('.f-part-size-end');
+  d.subparticles_enabled         = getTs('f-subpart-en');
+  if (get('.f-subpart-tex')) d.subparticles_texture = get('.f-subpart-tex').value;
+  d.subparticles_color_enabled   = get('.f-subpart-col-en') ? get('.f-subpart-col-en').checked : false;
+  d.subparticles_color           = colorInputValue(get('.f-subpart-col'));
   d.title_enabled           = getTs('f-title-en');
   d.title_auto_split        = get('.f-title-autosplit') ? get('.f-title-autosplit').checked : false;
   const _segCont            = document.getElementById('titleSegments');
@@ -1211,6 +1398,8 @@ function saveActiveEditor() {
   d.title_color_enabled     = get('.f-title-col-en') ? get('.f-title-col-en').checked : false;
   d.title_color             = colorInputValue(get('.f-title-col'));
   if (get('.f-bio')  !== null) d.biography = get('.f-bio').value.replace(/\n/g, '\\n');
+  const _cmds = serializeCommands();
+  if (_cmds !== null) d.commands = _cmds;
 
   if (activeMode === 'outfit') {
     if (get('.f-tags') !== null) d.tags = get('.f-tags').value.trim();

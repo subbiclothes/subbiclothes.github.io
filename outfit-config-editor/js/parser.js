@@ -2,7 +2,12 @@ function loadFile(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => { parseConfig(e.target.result); closeModal('uploadModal'); };
+  reader.onload = e => {
+    const txt = e.target.result;
+    if (featureOn('groupChain') && looksLikeGroupChain(txt)) importGroupChain(txt);
+    else parseConfig(txt);
+    closeModal('uploadModal');
+  };
   reader.readAsText(file);
   event.target.value = '';
 }
@@ -10,9 +15,69 @@ function loadFile(event) {
 function parsePasteArea() {
   const text = document.getElementById('pasteArea').value.trim();
   if (!text) return;
-  parseConfig(text);
+  if (featureOn('groupChain') && looksLikeGroupChain(text)) importGroupChain(text);
+  else parseConfig(text);
   document.getElementById('pasteArea').value = '';
   closeModal('uploadModal');
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   QUICK GROUP+OUTFIT SCAFFOLD
+   A compact list format for sketching a whole wardrobe at once:
+
+     Group/{OutfitA,OutfitB}, Group2/{OutfitC}, …
+
+   Groups are separated by ", "; outfits inside each {…} by ",". Names may
+   contain spaces, #, !, ?, parentheses, etc. (anything but "{", "}", ","). It
+   only CREATES what's missing — existing groups/outfits are left untouched, so
+   it's safe to re-run or mix with an already-loaded config.
+   ══════════════════════════════════════════════════════════════════════ */
+
+// Tell this list apart from a real !outfits_settings.config paste: the config
+// has  "Group/Outfit": {  blocks, the list has  Name/{ … }  segments.
+function looksLikeGroupChain(text) {
+  if (/"[^"]*"\s*:\s*\{/.test(text)) return false;   // a real config block → not a list
+  return /\/\s*\{[^}]*\}/.test(text);                // at least one Name/{…}
+}
+
+function parseGroupChain(text) {
+  const result = [];
+  const re = /\{([^}]*)\}/g;   // walk each { … } block; the name is the text before its "{"
+  let lastIndex = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    const name = text.slice(lastIndex, m.index)
+      .replace(/^[\s,]+/, '')      // drop the ", " separator left by the previous group
+      .replace(/\s*\/\s*$/, '')    // drop the "/" that delimits name from its {…}
+      .trim();
+    lastIndex = re.lastIndex;
+    const outfitNames = m[1].split(',').map(s => s.trim()).filter(Boolean);
+    if (name) result.push({ group: name, outfitNames });
+  }
+  return result;
+}
+
+function importGroupChain(text) {
+  const parsed = parseGroupChain(text);
+  if (!parsed.length) { notify(t('chain_none'), 'warning'); return; }
+
+  let newGroups = 0, newOutfits = 0, seq = 0;
+  const newId = () => 'o_' + Date.now() + '_' + (seq++) + '_' + Math.random().toString(36).slice(2, 6);
+
+  parsed.forEach(entry => {
+    const existed = groups.some(g => g.name === entry.group);
+    const g = findOrCreateGroupByName(entry.group);
+    if (!existed) newGroups++;
+    entry.outfitNames.forEach(name => {
+      if (outfits.some(o => o.groupId === g.id && o.name === name)) return; // keep existing
+      outfits.push({ id: newId(), groupId: g.id, name, favorite: false, data: DEFAULT_OUTFIT() });
+      newOutfits++;
+    });
+  });
+
+  renderSidebar();
+  if (!activeId && outfits.length) selectOutfit(outfits[0].id);
+  saveToStorage();
+  notify(t('chain_done').replace('{g}', newGroups).replace('{o}', newOutfits));
 }
 
 function parseConfig(text) {
@@ -137,6 +202,10 @@ function parseSettingsBlock(obj, d) {
   if (obj.clothes_permission !== undefined)   d.clothes_permission = obj.clothes_permission;
   if (obj.lock_ankles !== undefined)          d.lock_ankles = obj.lock_ankles;
   if (obj.pg_safe_mode !== undefined)         d.pg_safe_mode = obj.pg_safe_mode;
+  if (obj.hover !== undefined) {
+    const h = parseFloat(obj.hover);
+    if (!isNaN(h)) { d.hover = Math.max(-3, Math.min(3, h)); d.hover_enabled = true; }
+  }
 
   BODY_PARTS.forEach(p => {
     const bpKey = Object.keys(obj).find(k => k.trim() === p);
@@ -183,6 +252,13 @@ function parseSettingsBlock(obj, d) {
   if (obj.particles_size_start  !== undefined) d.particles_size_start  = parseFloat(obj.particles_size_start);
   if (obj.particles_size_end    !== undefined) d.particles_size_end    = parseFloat(obj.particles_size_end);
 
+  if (obj.subparticles_enabled !== undefined) d.subparticles_enabled = obj.subparticles_enabled;
+  if (obj.subparticles_texture)               d.subparticles_texture = obj.subparticles_texture;
+  if (obj.subparticles_color) {
+    d.subparticles_color = decodeColorFromInput(obj.subparticles_color);
+    d.subparticles_color_enabled = true;
+  }
+
   if (obj.title_enabled !== undefined) d.title_enabled = obj.title_enabled;
   if (obj.title_text !== undefined) {
     const decoded = decodeTitleText(obj.title_text);
@@ -192,6 +268,7 @@ function parseSettingsBlock(obj, d) {
   }
   if (obj.title_color)             { d.title_color   = decodeColorFromInput(obj.title_color); d.title_color_enabled = true; }
   if (obj.biography !== undefined)   d.biography     = obj.biography;
+  if (obj.commands !== undefined)    d.commands      = obj.commands;
 }
 
 function tryParseBlock(key, blockText, overwrite = true) {

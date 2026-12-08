@@ -298,8 +298,8 @@
       'Lock Avatar','Notifications','Keep Undies','Safe Undress','Sounds','Animations',
       'Local BP','Short Names','R.Notifs','Anims onsit','Lock Ankles','SkelFix (C)',
       'SkelFix (R)','Reload Avatar','Rem Accessories','Block Access','cmdWarning',
-      '(G)eneral','(M)ature','(A)dult'
-    ]; // 32
+      '(G)eneral','(M)ature','(A)dult','Auto Outfit Pick','Only Outfits'
+    ]; // 34  (32 = Auto Outfit Pick, 33 = Only Outfits)
 
     const NUM_FIELDS = [
       { label: lc('Gender', 'Género'),                     map: ['Neutral','Male','Female'] },
@@ -317,12 +317,12 @@
 
     /* HUD Settings-menu grouping (mirrors the submenus in Settings.lsl) so the
        editor matches how the HUD itself organizes these. `opts`/`ratings` index
-       OPT_NAMES; `nums` index NUM_FIELDS. All 32 options appear in one group. */
+       OPT_NAMES; `nums` index NUM_FIELDS. All 34 options appear in one group. */
     const CATEGORIES = [
       { label: lc('Access', 'Acceso'),                icon: 'fa-key',              opts: [0, 6, 7] },
       { label: 'PG-Safe',                             icon: 'fa-shield-halved',    nums: [2], opts: [1, 2, 26, 27], ratings: [29, 30, 31] },
       { label: lc('Range', 'Rango'),                  icon: 'fa-ruler-horizontal', nums: [3, 4], opts: [3, 20] },
-      { label: lc('Clothes', 'Ropa'),                 icon: 'fa-shirt',            opts: [14, 15, 18] },
+      { label: lc('Clothes', 'Ropa'),                 icon: 'fa-shirt',            opts: [14, 15, 18, 32, 33] },
       { label: lc('Messages', 'Mensajes'),            icon: 'fa-comment',          nums: [1, 0], opts: [13, 19] },
       { label: lc('Animations', 'Animaciones'),       icon: 'fa-film',             opts: [17, 21, 22, 23, 24] },
       { label: lc('Others', 'Otros'),                 icon: 'fa-gears',            opts: [12, 25, 16, 28] },
@@ -375,7 +375,7 @@
       4: ['Cooldown (seconds) between out-of-range notifications.', 'Cooldown (segundos) entre notificaciones de fuera de rango.'],
     };
 
-    const OPT_LEN = 32, PERM_LEN = 56, NUM_LEN = 5;
+    const OPT_LEN = 34, PERM_LEN = 56, NUM_LEN = 5;
 
     /* ── Helpers ── */
     function onlyBits(s) { return String(s || '').replace(/[^01]/g, ''); }
@@ -605,9 +605,9 @@
 
     /* ── Working model ── */
     let current = null;   // the {v,o,n,p} currently displayed (or null)
-    let oBits = '';       // 32-char options bitstring — editable working copy
+    let oBits = '';       // 34-char options bitstring — editable working copy
     let pBits = '';       // 56-char permissions bitstring — editable
-    let nParts = [];      // 5 numeric values — editable
+    let nParts = [];      // numeric values — first 5 are editable; any extra (e.g. sound settings) are preserved
     let currentCsv = '';  // the SC1|… line for the current state
 
     /* ── Backups: 1 auto slot + 2 named manual slots, in localStorage ── */
@@ -772,9 +772,9 @@
       if (pFix.changed) warns.push(lc(
         `The permissions block should be ${PERM_LEN} bits — it was adjusted to fit.`,
         `El bloque de permisos debería tener ${PERM_LEN} bits — se ajustó para encajar.`));
-      if (nSplit.length !== NUM_LEN) warns.push(lc(
-        `The numeric block should have ${NUM_LEN} values — found ${nSplit.length}.`,
-        `El bloque numérico debería tener ${NUM_LEN} valores — se encontraron ${nSplit.length}.`));
+      if (nSplit.length < NUM_LEN) warns.push(lc(
+        `The numeric block should have at least ${NUM_LEN} values — found ${nSplit.length}.`,
+        `El bloque numérico debería tener al menos ${NUM_LEN} valores — se encontraron ${nSplit.length}.`));
 
       if (warns.length) warnSlot.innerHTML = warns.map(warn).join('');
 
@@ -804,8 +804,11 @@
     function buildCsv() {
       return 'SC1|' + oBits.split('').join(',') + '|' + nParts.join(',') + '|' + pBits.split('').join(',');
     }
+    // Keep every numeric the HUD sent — including the trailing sound fields this
+    // editor doesn't render — so a round-trip never drops them. Only pad up when
+    // some of the first NUM_LEN editable fields are missing.
     function padNums(arr) {
-      const out = arr.slice(0, NUM_LEN);
+      const out = arr.slice();
       while (out.length < NUM_LEN) out.push('0');
       return out;
     }
@@ -899,7 +902,7 @@
     function decodeFromInput() { decode(document.getElementById('dx-url-input').value); }
 
     /* ── Sample link (matches the spec's worked example) ── */
-    const SAMPLE = 'https://subbiclothes.com/settings-editor/?v=1&o=01011100100101001101100111110100'
+    const SAMPLE = 'https://subbiclothes.com/settings-editor/?v=1&o=0101110010010100110110011111010000'
       + '&n=0_0_0_5.000000_0.000000'
       + '&p=11101100000110000000000000000000000000000000000000000000';
 
