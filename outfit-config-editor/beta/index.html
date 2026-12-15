@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"><!-- beta/dev build, not for indexing -->
+<title>Subbi Clothes - Outfit Config Editor (beta)</title>
+<meta name="description" content="Online config editor for Subbi Clothes, the RLV wardrobe HUD for Second Life. Build and customize your outfit configuration files with a visual interface.">
+<link rel="canonical" href="https://subbiclothes.com/outfit-config-editor/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subbiclothes.com/outfit-config-editor/">
+<meta property="og:site_name" content="Subbi Clothes">
+<meta property="og:title" content="Subbi Clothes - Outfit Config Editor">
+<meta property="og:description" content="Online config editor for Subbi Clothes, the RLV wardrobe HUD for Second Life. Build and customize your outfit configuration files with a visual interface.">
+<meta property="og:image" content="https://subbiclothes.com/img/store-thumnail.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Subbi Clothes - Outfit Config Editor">
+<meta name="twitter:description" content="Online config editor for Subbi Clothes, the RLV wardrobe HUD for Second Life.">
+<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="../../css/header.css"/>
+<link rel="stylesheet" href="css/app.css"/>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="site-logo">
+    <div class="logo-icon">
+      <img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true">
+    </div>
+    <div class="logo-wordmark">
+      <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
+      <span class="logo-sub">Outfit Config Editor</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="lang-switcher">
+      <button class="active" onclick="setLang('en')" id="btn-en">EN</button>
+      <button onclick="setLang('es')" id="btn-es">ES</button>
+    </div>
+    <button class="btn btn-ghost" onclick="openUpload()">
+      <i class="fa-solid fa-upload"></i> <span data-t="load">Load</span>
+    </button>
+    <button class="btn btn-primary" onclick="generateAll()">
+      <i class="fa-solid fa-download"></i> <span data-t="export">Export</span>
+    </button>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebarPanel">
+    <div class="sidebar-resizer" id="sidebarResizer" data-t-title="resize_sidebar" title="Drag to resize"></div>
+    <div class="sidebar-header">
+      <div class="sidebar-title-row">
+        <div class="sidebar-title" data-t="outfits_list">Outfits</div>
+        <div style="display:flex;gap:2px;" id="sidebarToolbar">
+          <button class="btn btn-ghost btn-sm" id="btnCompact" onclick="toggleCompact()" data-t-title="compact_view" title="Compact view" style="border:none;padding:3px 7px;">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="sortOutfits()" data-t-title="sort_az" title="Sort A–Z" style="border:none;padding:3px 7px;">
+            <i class="fa-solid fa-arrow-down-a-z"></i>
+          </button>
+        </div>
+      </div>
+      <div class="sidebar-add-row" style="display:flex;gap:6px;">
+        <button class="btn btn-ghost" style="flex:1; justify-content:center;" onclick="openAddModal()" data-t-title="add_outfit" title="Add outfit">
+          <i class="fa-solid fa-plus"></i> <span data-t="add_outfit">Add outfit</span>
+        </button>
+        <button class="btn btn-ghost" style="flex:1; justify-content:center;" onclick="openAddGroupModal()" data-t-title="add_group" title="Add group">
+          <i class="fa-solid fa-users"></i> <span data-t="add_group">Add group</span>
+        </button>
+      </div>
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" data-t-ph="search_name_ph" placeholder="Search name…" oninput="renderSidebar()"/>
+        <button class="search-tag-toggle" id="searchTagToggle" onclick="toggleSearchMode()" title="Search by tags">
+          <i class="fa-solid fa-tag"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sidebar-collapsed-rail">
+      <button class="btn btn-ghost btn-sm rail-btn" onclick="expandSidebar()" title="Expand">
+        <i class="fa-solid fa-angles-right"></i>
+      </button>
+      <button class="btn btn-ghost btn-sm rail-btn" onclick="openAddModal()" data-t-title="add_outfit" title="Add outfit">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+      <button class="btn btn-ghost btn-sm rail-btn" onclick="openAddGroupModal()" data-t-title="add_group" title="Add group">
+        <i class="fa-solid fa-users"></i>
+      </button>
+    </div>
+    <div class="sidebar-collapsed-label">OUTFITS</div>
+    <div class="outfit-list" id="outfitList"></div>
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;" onclick="generateAll()">
+        <i class="fa-solid fa-code"></i> <span data-t="preview_all">Preview all</span>
+      </button>
+      <div class="version-tag">
+        <button class="duck-btn" onclick="duckClick()" tabindex="-1">🦆</button>
+        <span>v2.0.0.0 (DEV-5.2)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main" id="mainPanel">
+    <div class="empty-state" id="emptyState">
+      <i class="fa-solid fa-shirt"></i>
+      <div class="hint" data-t="empty_hint">Add an outfit or load a config file</div>
+    </div>
+    <div id="editorContainer" style="display:none;"></div>
+  </div>
+
+</div>
+
+<!-- ADD OUTFIT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h3 data-t="modal_title">NEW OUTFIT</h3>
+    <div class="form-group">
+      <label data-t="group_name">Group Name</label>
+      <select id="m_avatar_select" onchange="onGroupSelectChange(this,'m_avatar_new')"></select>
+      <input type="text" id="m_avatar_new" data-t-ph="group_name_new_ph" placeholder="&lt;New group name&gt;" autocomplete="off" style="display:none;margin-top:6px;"/>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;justify-content:space-between;">
+        <span data-t="outfit_name">Outfit Name</span>
+        <button type="button" id="addManyToggle" class="add-many-toggle" onclick="toggleAddMany()">
+          <i class="fa-solid fa-list-ul"></i> <span data-t="add_multiple">add multiple</span>
+        </button>
+      </label>
+      <input type="text" id="m_outfit" placeholder="&lt;Outfit name&gt;" autocomplete="off"/>
+      <div id="m_many_hint" style="display:none;font-size:11px;color:var(--text-dim);margin-top:4px;" data-t="add_multiple_outfit_hint">Separate outfit names with commas</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('addModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmAdd()" data-t="create">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENAME MODAL -->
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <h3 data-t="rename_title">RENAME OUTFIT</h3>
+    <div class="form-group">
+      <label data-t="group_name">Group Name</label>
+      <select id="r_avatar_select" onchange="onGroupSelectChange(this,'r_avatar_new')"></select>
+      <input type="text" id="r_avatar_new" data-t-ph="group_name_new_ph" placeholder="&lt;New group name&gt;" autocomplete="off" style="display:none;margin-top:6px;"/>
+    </div>
+    <div class="form-group">
+      <label data-t="outfit_name">Outfit Name</label>
+      <input type="text" id="r_outfit" autocomplete="off"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('renameModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmRename()" data-t="save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="modal-overlay" id="confirmDeleteModal">
+  <div class="modal" style="width:360px;">
+    <h3 data-t="confirm_del_title">DELETE OUTFIT</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.5;" data-t="confirm_del_msg">Are you sure? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('confirmDeleteModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDeleteNow()" data-t="btn_delete">Delete outfit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD GROUP MODAL -->
+<div class="modal-overlay" id="addGroupModal">
+  <div class="modal">
+    <h3 data-t="modal_title_group">NEW GROUP</h3>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;justify-content:space-between;">
+        <span data-t="group_name">Group Name</span>
+        <button type="button" id="addManyGroupToggle" class="add-many-toggle" onclick="toggleAddManyGroup()">
+          <i class="fa-solid fa-list-ul"></i> <span data-t="add_multiple">add multiple</span>
+        </button>
+      </label>
+      <input type="text" id="g_add_name" placeholder="&lt;Body name&gt;" autocomplete="off"/>
+      <div id="g_many_hint" style="display:none;font-size:11px;color:var(--text-dim);margin-top:4px;" data-t="add_multiple_group_hint">Separate group names with commas</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('addGroupModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmAddGroup()" data-t="create">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENAME GROUP MODAL -->
+<div class="modal-overlay" id="renameGroupModal">
+  <div class="modal">
+    <h3 data-t="rename_title_group">RENAME GROUP</h3>
+    <div class="form-group">
+      <label data-t="group_name">Group Name</label>
+      <input type="text" id="g_rename_name" autocomplete="off"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('renameGroupModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmRenameGroup()" data-t="save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE GROUP MODAL -->
+<div class="modal-overlay" id="confirmDeleteGroupModal">
+  <div class="modal" style="width:360px;">
+    <h3 data-t="confirm_del_title_group">DELETE GROUP</h3>
+    <p style="font-size:14px;color:var(--text-muted);line-height:1.5;" data-t="confirm_del_msg_group">Are you sure? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('confirmDeleteGroupModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDeleteGroupNow()" data-t="btn_delete_group">Delete group</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD MODAL -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal" style="width:540px;">
+    <h3 data-t="upload_title">LOAD CONFIG FILE</h3>
+    <textarea id="pasteArea" style="background:var(--bg-input);border:1px solid var(--border-dim);border-radius:var(--radius);color:var(--text-bright);font-family:'Share Tech Mono',monospace;font-size:12px;padding:10px;width:100%;resize:vertical;min-height:110px;transition:border-color .15s;" data-t-ph="paste_ph" placeholder="Paste the contents of your !outfits_settings.config notecard here…" onfocus="this.style.borderColor='var(--pink)'" onblur="this.style.borderColor='var(--border-dim)'"></textarea>
+    <div class="chain-hint" data-t-html="chain_hint"></div>
+    <div class="paste-divider" data-t="or_file">or select a file</div>
+    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+      <i class="fa-solid fa-file-code"></i>
+      <p data-t="upload_click">Click to select your config file</p>
+      <small data-t="upload_hint">.json or .txt notecard</small>
+    </div>
+    <input type="file" id="fileInput" accept=".json,.txt" style="display:none" onchange="loadFile(event)"/>
+    <div class="load-options">
+      <label class="load-option">
+        <input type="checkbox" id="chk-overwrite" checked/>
+        <span class="load-option-text">
+          <span data-t="load_overwrite">Overwrite existing outfits</span>
+          <span class="load-option-desc" data-t="load_overwrite_desc">Update matching outfits with data from the file</span>
+        </span>
+      </label>
+      <label class="load-option">
+        <input type="checkbox" id="chk-remove-mismatch"/>
+        <span class="load-option-text">
+          <span data-t="load_remove_mismatch">Remove non-matching outfits</span>
+          <span class="load-option-desc" data-t="load_remove_mismatch_desc">Delete outfits not found in the loaded file</span>
+        </span>
+      </label>
+    </div>
+    <details class="load-advanced">
+      <summary><i class="fa-solid fa-sliders"></i> <span data-t="load_advanced">Advanced options</span></summary>
+      <div class="load-advanced-body">
+        <label class="load-option">
+          <input type="checkbox" id="chk-no-create"/>
+          <span class="load-option-text">
+            <span data-t="load_no_create">Only update what already exists</span>
+            <span class="load-option-desc" data-t="load_no_create_desc">Don't create groups or outfits that aren't already here</span>
+          </span>
+        </label>
+        <div class="load-cat-choose">
+          <div class="load-cat-label" data-t="load_cats">Import only these categories:</div>
+          <div class="paste-cat-grid" id="loadCatList"></div>
+        </div>
+      </div>
+    </details>
+    <div class="where-to-find">
+      <div class="where-header">
+        <i class="fa-solid fa-circle-question"></i>
+        <span data-t="where_to_find">Where to find !outfits_settings.config?</span>
+      </div>
+      <ol class="where-steps">
+        <li data-t-html="where_step_1">In Second Life, <b>right-click</b> your <b>Subbi Clothes HUD</b> → <b>Edit</b></li>
+        <li data-t-html="where_step_2">Open the <b>Content</b> tab</li>
+        <li data-t-html="where_step_3">Find the notecard <code>!outfits_settings.config</code>, open it and copy all its contents</li>
+      </ol>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('uploadModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="parsePasteArea()" data-t="parse_btn">Parse text</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASTE CONFIG MODAL -->
+<div class="modal-overlay" id="pasteConfigModal">
+  <div class="modal" style="width:560px;max-width:95vw;">
+    <h3 data-t="paste_title">PASTE CONFIG</h3>
+    <textarea id="pasteConfigArea" class="config-paste-area" data-t-ph="paste_config_ph" placeholder="Paste a copied config here…" spellcheck="false"></textarea>
+    <div class="paste-choose-label" data-t="paste_choose">Apply which parts:</div>
+    <div id="pasteCatList"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('pasteConfigModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmPasteConfig()" data-t="paste_apply">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMPORT PARTICLE SCRIPT MODAL -->
+<div class="modal-overlay" id="advImportModal">
+  <div class="modal" style="width:560px;max-width:95vw;">
+    <h3 data-t="adv_import_title">IMPORT FROM SCRIPT</h3>
+    <p class="toggle-desc" style="margin:0 0 12px;" data-t="adv_import_where">In Second Life, open the script that makes the particles, copy its llParticleSystem([ … ]) call and paste it below.</p>
+    <textarea id="advImportArea" class="config-paste-area" style="min-height:130px;" data-t-ph="adv_import_ph" placeholder="PSYS_PART_START_COLOR, <1,0,0>, PSYS_PART_START_ALPHA, 0.8, …" spellcheck="false"></textarea>
+    <p class="toggle-desc" style="margin:8px 0 0;"><i class="fa-solid fa-circle-info"></i> <span data-t="adv_import_hint">Literal values load into the fields. Variables and expressions keep their current values.</span></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('advImportModal')" data-t="cancel">Cancel</button>
+      <button class="btn btn-primary" onclick="applyParticleScript()"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-t="adv_import_btn">Load values</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- OUTPUT MODAL -->
+<div class="modal-overlay" id="outputModal">
+  <div class="modal modal-export">
+    <h3 data-t="output_title">GENERATED CONFIG</h3>
+    <div class="export-panel">
+      <div class="export-header">
+        <span class="export-label" data-t="result_label">result</span>
+        <button type="button" class="btn btn-ghost btn-sm export-expand-btn" id="exportExpandBtn" onclick="toggleExportExpand()" data-t-title="expand_view" title="Expand view">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+      </div>
+      <textarea id="outputCode" readonly></textarea>
+    </div>
+    <div class="export-instructions">
+      <span class="instr-title" data-t="instr_title">How to apply</span>
+      <ol id="instrList"></ol>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('outputModal')" data-t="close">Close</button>
+      <div class="modal-actions-right">
+        <button class="btn btn-primary" onclick="copyOutput()"><i class="fa-solid fa-copy"></i> <span data-t="copy">Copy</span></button>
+        <button class="btn btn-ghost" onclick="downloadOutput()"><i class="fa-solid fa-download"></i> <span data-t="download_file">Download file</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEXTURE PICKER MODAL -->
+<div class="modal-overlay" id="texturePickerModal">
+  <div class="modal" style="width:620px;max-width:95vw;">
+    <h3 data-t="texture_picker_title">SELECT TEXTURE</h3>
+    <div class="texture-picker-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="texturePickerSearch" data-t-ph="texture_search_ph" placeholder="Search by name or UUID…" autocomplete="off" oninput="onTexturePickerSearch(this)"/>
+    </div>
+    <div class="texture-picker-grid" id="texturePickerGrid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('texturePickerModal')" data-t="cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<!-- EMOJI PICKER POPUP -->
+<div id="emojiPickerPopup" class="emoji-picker-popup">
+  <emoji-picker data-source="https://cdn.jsdelivr.net/npm/emoji-picker-element-data@^1/en/emojibase/data.json"></emoji-picker>
+</div>
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
+
+<!-- DUCK QUOTE OVERLAY -->
+<div id="duckQuoteOverlay" class="duck-quote-overlay">
+  <div class="duck-quote-inner">
+    <div class="duck-quote-text" id="duckQuoteText"></div>
+    <div class="duck-quote-author" id="duckQuoteAuthor"></div>
+  </div>
+</div>
+
+<!-- Scripts: load order matters - dependencies first -->
+<script src="i18n/strings.js"></script>
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/features.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/outfits.js"></script>
+<script src="js/groups.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/output.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/init.js"></script>
+<script src="js/duck.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

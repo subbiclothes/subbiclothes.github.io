@@ -92,6 +92,13 @@ header {
 .favorite-star-toggle:hover { color: var(--warning); transform: scale(1.1); }
 .favorite-star-toggle.active { color: var(--warning); }
 
+.name-edit-btn {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 13px; color: var(--text-dim); line-height: 1;
+  padding: 4px; margin-left: 4px; vertical-align: middle; transition: color .15s;
+}
+.name-edit-btn:hover { color: var(--pink); }
+
 /* ── LAYOUT ── */
 .app { display: flex; flex: 1; min-height: 0; overflow: hidden; }
 
@@ -525,8 +532,9 @@ textarea { resize: vertical; min-height: 60px; }
 .bodypart-table tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.03); }
 .bodypart-table.bp-anim-collapsed .bp-col-anim { display: none; }
 .bodypart-table.bp-folder-collapsed .bp-col-folder { display: none; }
-.bodypart-table .bp-col-part { width: 108px; }
-.bodypart-table .bp-col-time { width: 72px; }
+.bodypart-table .bp-col-part { width: 150px; }
+.bodypart-table .bp-col-time { width: 120px; }
+.bodypart-table th.bp-col-time { white-space: nowrap; }
 
 /* Toolbar row: hint on the left, animation toggle on the right */
 .bp-toolbar {
@@ -767,14 +775,20 @@ textarea { resize: vertical; min-height: 60px; }
 
 /* ── EXPORT MODAL (tall, fills the viewport height) ── */
 .modal-export {
-  width: 820px; max-width: 95vw;
+  width: 1100px; max-width: 96vw;
   max-height: 92vh;
   display: flex; flex-direction: column;
+  transition: width .15s, height .15s;
 }
 .modal-export .export-panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .modal-export #outputCode { flex: 1; min-height: 240px; resize: none; }
 .modal-export .export-instructions { flex-shrink: 0; max-height: 24vh; overflow-y: auto; margin-top: 12px; }
 .modal-export .modal-actions { justify-content: space-between; }
+.export-expand-btn { padding: 4px 9px; }
+
+/* "Expand view" button on the export panel: grows the modal to fill almost the
+   whole viewport, for reading/scanning a long generated config. */
+.modal-export.expanded { width: 98vw; max-width: 98vw; height: 96vh; max-height: 96vh; }
 
 /* ── WHERE TO FIND ── */
 .where-to-find {

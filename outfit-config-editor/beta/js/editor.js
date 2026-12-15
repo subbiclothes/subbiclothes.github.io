@@ -1,55 +1,9 @@
-function applyBtn(field) {
-  return `<button class="apply-all-btn" title="${t('apply_to_all')}" onclick="showApplyMenu(event,'${field}')"><i class="fa-solid fa-angles-right"></i></button>`;
-}
-
 // A "?" help icon for a section header. Because the header itself toggles the
 // section on click, this stops the click from also collapsing/expanding it and
 // shows the tooltip inline so touch/keyboard users get it too (mouse hover is
 // wired globally in init.js, same as the body-part column help icons).
 function sectionHelp(key) {
   return `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}" onclick="event.stopPropagation();showHelpTip(this)"><i class="fa-solid fa-circle-question"></i></span>`;
-}
-
-let _applyField = null;
-
-function showApplyMenu(e, fieldKey) {
-  e.stopPropagation();
-  saveActiveEditor();
-  const src = outfits.find(x => x.id === activeId);
-  if (!src) return;
-  _applyField = fieldKey;
-  const gCount = outfits.filter(o => o.groupId === src.groupId && o.id !== src.id).length;
-  const aCount = outfits.filter(o => o.id !== src.id).length;
-  const menu = document.getElementById('applyMenuPopup');
-  document.getElementById('applyMenuGroup').innerHTML = `<i class="fa-solid fa-users"></i> ${esc(groupName(src))} <span class="apply-count">(${gCount})</span>`;
-  document.getElementById('applyMenuAll').innerHTML = `<i class="fa-solid fa-layer-group"></i> ${t('all_outfits')} <span class="apply-count">(${aCount})</span>`;
-  const panel = document.getElementById('mainPanel');
-  const panelRect = panel.getBoundingClientRect();
-  const rect = e.currentTarget.getBoundingClientRect();
-  if (menu.parentElement !== panel) panel.appendChild(menu);
-  menu.style.top  = (rect.bottom - panelRect.top + panel.scrollTop + 6) + 'px';
-  menu.style.left = Math.min(rect.left - panelRect.left, panel.clientWidth - 230) + 'px';
-  menu.classList.add('open');
-}
-
-function closeApplyMenu() {
-  const menu = document.getElementById('applyMenuPopup');
-  if (menu) menu.classList.remove('open');
-  _applyField = null;
-}
-
-function applyToOutfits(toGroup) {
-  if (!_applyField || !activeId) return;
-  const src = outfits.find(x => x.id === activeId);
-  if (!src) return;
-  const val = src.data[_applyField];
-  const targets = toGroup
-    ? outfits.filter(o => o.groupId === src.groupId && o.id !== src.id)
-    : outfits.filter(o => o.id !== src.id);
-  targets.forEach(o => { o.data[_applyField] = val; });
-  saveToStorage();
-  notify(t('applied_n').replace('{n}', targets.length));
-  closeApplyMenu();
 }
 
 function tristateHTML(field, value) {
@@ -304,9 +258,8 @@ function rgbSpeedSliderHTML(cls, value) {
 // all in one box - this is the top of the "Outfit" tab (see mainTabsHTML).
 // `kind` is 'outfit' or 'group' since tags live in a different field/class for
 // each (d.tags/.f-tags vs g.groupTags/.f-group-tags).
-function renderOutfitGeneralSectionHTML(d, showApplyButtons, id, kind, tagsValue) {
+function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
   const wip = `<span class="wip-badge">${t('wip')}</span>`;
-  const ab = field => showApplyButtons ? applyBtn(field) : '';
   const tagsClass   = kind === 'group' ? 'f-group-tags' : 'f-tags';
   const tagsLabel   = kind === 'group' ? 'sec_group_tags' : 'sec_tags';
   const tagsHelp    = kind === 'group' ? 'sec_group_tags_help' : 'sec_tags_help';
@@ -329,7 +282,6 @@ function renderOutfitGeneralSectionHTML(d, showApplyButtons, id, kind, tagsValue
                 <option value="Female"  ${d.gender==='Female'?'selected':''}>${t('gender_female')}</option>
                 <option value="Male"    ${d.gender==='Male'?'selected':''}>${t('gender_male')}</option>
               </select>
-              ${ab('gender')}
             </div>
             <div class="toggle-desc">${t('gender_desc')}</div>
           </div>
@@ -365,9 +317,8 @@ function renderOutfitGeneralSectionHTML(d, showApplyButtons, id, kind, tagsValue
 // Hover + the behavior/permission toggles (minus animations_enabled, which has its
 // own small box in the Animations tab - see renderAnimToggleSectionHTML). This is
 // the content of the "Settings" tab, besides Commands.
-function renderSettingsTogglesSectionHTML(d, showApplyButtons) {
+function renderSettingsTogglesSectionHTML(d) {
   const wip = `<span class="wip-badge">${t('wip')}</span>`;
-  const ab = field => showApplyButtons ? applyBtn(field) : '';
   return `
     <div class="section" id="sec_toggles" data-tab="settings">
       <div class="section-header" onclick="toggleSection('sec_toggles')">
@@ -379,27 +330,27 @@ function renderSettingsTogglesSectionHTML(d, showApplyButtons) {
         ${featureOn('hover') ? hoverFieldHTML(d) : ''}
         <div class="toggle-row">
           <div><div class="toggle-label">${t('skelfix_change')}</div><div class="toggle-desc">${t('skelfix_change_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('skelfix_change')}${tristateHTML('f-skelfix-change', d.skelfix_change)}</div>
+          ${tristateHTML('f-skelfix-change', d.skelfix_change)}
         </div>
         <div class="toggle-row">
           <div><div class="toggle-label">${t('skelfix_reload')}</div><div class="toggle-desc">${t('skelfix_reload_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('skelfix_reload')}${tristateHTML('f-skelfix-reload', d.skelfix_reload)}</div>
+          ${tristateHTML('f-skelfix-reload', d.skelfix_reload)}
         </div>
         <div class="toggle-row">
           <div><div class="toggle-label">${t('nudity')}</div><div class="toggle-desc">${t('nudity_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('nudity_permission')}${tristateHTML('f-nudity', d.nudity_permission)}</div>
+          ${tristateHTML('f-nudity', d.nudity_permission)}
         </div>
         <div class="toggle-row wip-row">
           <div><div class="toggle-label">${t('hairstyle_perm')} ${wip}</div><div class="toggle-desc">${t('hairstyle_perm_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('hairstyle_permission')}${tristateHTML('f-hairstyle', d.hairstyle_permission)}</div>
+          ${tristateHTML('f-hairstyle', d.hairstyle_permission)}
         </div>
         <div class="toggle-row wip-row">
           <div><div class="toggle-label">${t('clothes_perm')} ${wip}</div><div class="toggle-desc">${t('clothes_perm_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('clothes_permission')}${tristateHTML('f-clothes', d.clothes_permission)}</div>
+          ${tristateHTML('f-clothes', d.clothes_permission)}
         </div>
         <div class="toggle-row wip-row">
           <div><div class="toggle-label">${t('lock_ankles')} ${wip}</div><div class="toggle-desc">${t('lock_ankles_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('lock_ankles')}${tristateHTML('f-lock-ankles', d.lock_ankles)}</div>
+          ${tristateHTML('f-lock-ankles', d.lock_ankles)}
         </div>
         <p class="editor-hint editor-hint-bare" style="margin-top:14px;">
           <i class="fa-solid fa-circle-info"></i>&nbsp;${t('auto_hint')}
@@ -411,8 +362,7 @@ function renderSettingsTogglesSectionHTML(d, showApplyButtons) {
 // Just the animations_enabled toggle, in its own small box - this is the top of
 // the "Animations" tab, sitting above the Body Parts table (which the Animations
 // tab also shows, with only its wear/remove columns visible).
-function renderAnimToggleSectionHTML(d, showApplyButtons) {
-  const ab = field => showApplyButtons ? applyBtn(field) : '';
+function renderAnimToggleSectionHTML(d) {
   return `
     <div class="section" id="sec_anim_toggle" data-tab="animations">
       <div class="section-header" onclick="toggleSection('sec_anim_toggle')">
@@ -423,7 +373,7 @@ function renderAnimToggleSectionHTML(d, showApplyButtons) {
       <div class="section-body">
         <div class="toggle-row" style="border-bottom:none;">
           <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
-          <div style="display:flex;align-items:center;gap:5px;">${ab('animations_enabled')}${tristateHTML('f-anim', d.animations_enabled)}</div>
+          ${tristateHTML('f-anim', d.animations_enabled)}
         </div>
       </div>
     </div>`;
@@ -480,7 +430,7 @@ function renderBodypartsSectionHTML(d) {
     <div class="section section-wide" id="sec_bodyparts" data-tab="outfit animations">
       <div class="section-header" onclick="toggleSection('sec_bodyparts')">
         <i class="fa-solid fa-person section-icon"></i>
-        <span class="section-label">${t('sec_bodyparts')}${sectionHelp('sec_bodyparts_help')}</span>
+        <span class="section-label"><span id="bodypartsLabelText">${t('sec_bodyparts')}</span>${sectionHelp('sec_bodyparts_help')}</span>
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
@@ -1152,9 +1102,8 @@ function parseLayerCompactString(str) {
 function renderLayerControls(d, i, mode) {
   const lay = layerGet(d, i);
   const adv = mode === 'advanced';
-  const wip = `<span class="wip-badge">${t('wip')}</span>`;
   const wc = f => layerFieldWorks(i, f) ? '' : ' wip-row';
-  const wb = f => layerFieldWorks(i, f) ? '' : ' ' + wip;
+  const wb = () => '';   // particle options no longer show a "Not yet working" badge
   const A = PARTICLE_ADV_DEFAULTS;
   const curMode = partMode(lay.pattern);
   const modeOpts = PART_MODE_ORDER.map(v => `<option value="${v}" ${(lay.pattern || '') === v ? 'selected' : ''}>${t(partMode(v).labelKey)}</option>`).join('');
@@ -1189,14 +1138,14 @@ function renderLayerControls(d, i, mode) {
     <div class="part-timing-row">
       <div class="form-group${wc('duration')}"><label>${t('particles_duration')}${wb('duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="4" step="1" min="0"/></div>
       ${adv
-        ? `<div class="form-group wip-row"><label>${t('part_rate')} ${wip}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="0.3" step="0.05" min="0"/></div>
-           <div class="form-group wip-row"><label>${t('part_life')} ${wip}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="3" step="0.5" min="0"/></div>`
-        : `<div class="form-group wip-row"><label>${t('part_pattern')} ${wip}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
+        ? `<div class="form-group wip-row"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="0.3" step="0.05" min="0"/></div>
+           <div class="form-group wip-row"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="3" step="0.5" min="0"/></div>`
+        : `<div class="form-group wip-row"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
     </div>`;
 
   if (adv) {
     html += `
-    <div class="form-group wip-row part-mode-field"><label>${t('part_pattern')} ${wip}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
+    <div class="form-group wip-row part-mode-field"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
     <div class="adv-motion-grid">
       <div class="${wc('radius').trim()}">${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
       ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked)}
@@ -1630,12 +1579,12 @@ function serializeCommands() {
    swapping between the two via bp-anim-collapsed / bp-folder-collapsed.
    ══════════════════════════════════════════════════════════════════════ */
 const MAIN_TABS = [
+  ['all',        'tab_all'],
   ['outfit',     'tab_outfit'],
   ['title',      'tab_title'],
   ['animations', 'tab_animations'],
   ['particles',  'tab_particles'],
   ['settings',   'tab_settings'],
-  ['all',        'tab_all'],
 ];
 function mainTabsHTML() {
   return `<div class="main-tabs" id="mainTabs">${MAIN_TABS.map(([key, labelKey]) =>
@@ -1665,6 +1614,12 @@ function switchMainTab(tabKey) {
       table.classList.toggle('bp-anim-collapsed', !bpAnimColsVisible);
     }
   }
+  const bpLabel = editor.querySelector('#bodypartsLabelText');
+  if (bpLabel) {
+    bpLabel.textContent = tabKey === 'animations' ? t('sec_bodyparts_animations')
+                         : tabKey === 'outfit'     ? t('sec_bodyparts_names')
+                         : t('sec_bodyparts');
+  }
   const bar = document.getElementById('mainTabs');
   if (bar) bar.querySelectorAll('.main-tab').forEach(b => b.classList.toggle('active', b.dataset.tabBtn === tabKey));
 }
@@ -1678,7 +1633,7 @@ function renderEditor(id) {
   if (!o) return;
   const d = o.data;
   activeMode = 'outfit';
-  activeParticleLayer = 0; particleView = 'basic'; activeMainTab = 'outfit';
+  activeParticleLayer = 0; particleView = 'basic';
   document.getElementById('emptyState').style.display = 'none';
   const ec = document.getElementById('editorContainer');
   ec.style.display = '';
@@ -1691,19 +1646,16 @@ function renderEditor(id) {
           <i class="fa-${o.favorite ? 'solid' : 'regular'} fa-star"></i>
         </button>
         <div>
-          <div class="editor-title">${esc(groupName(o))} / ${esc(o.name)}</div>
+          <div class="editor-title">${esc(groupName(o))} / ${esc(o.name)}<button type="button" class="name-edit-btn" onclick="openRenameModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
           <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);">"${esc(groupName(o))}/${esc(o.name)}"</div>
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
-        <button class="btn btn-ghost btn-sm" onclick="openRenameModal('${id}')">
-          <i class="fa-solid fa-pen"></i> ${t('btn_rename')}
-        </button>
         <button class="btn btn-ghost btn-sm" onclick="duplicateOutfit('${id}')">
           <i class="fa-solid fa-copy"></i> ${t('btn_duplicate')}
         </button>
-        <button class="btn btn-ghost btn-sm" onclick="copyOutfitConfig('${id}')">
-          <i class="fa-solid fa-code"></i> ${t('copy_outfit')}
+        <button class="btn btn-ghost btn-sm" onclick="previewOutfitConfig('${id}')">
+          <i class="fa-solid fa-code"></i> ${t('preview_config')}
         </button>
         <button class="btn btn-ghost btn-sm" onclick="openPasteConfigModal('${id}','outfit')">
           <i class="fa-solid fa-paste"></i> ${t('paste_outfit')}
@@ -1716,13 +1668,13 @@ function renderEditor(id) {
 
     ${mainTabsHTML()}
 
-    ${renderOutfitGeneralSectionHTML(d, true, id, 'outfit', d.tags)}
+    ${renderOutfitGeneralSectionHTML(d, id, 'outfit', d.tags)}
     ${renderBiographySectionHTML(d)}
-    ${renderAnimToggleSectionHTML(d, true)}
+    ${renderAnimToggleSectionHTML(d)}
     ${renderBodypartsSectionHTML(d)}
     ${renderParticlesSectionHTML(d)}
     ${renderTitleSectionHTML(d)}
-    ${renderSettingsTogglesSectionHTML(d, true)}
+    ${renderSettingsTogglesSectionHTML(d)}
     ${featureOn('commands') ? renderCommandsSectionHTML(d) : ''}
 
   </div>`;
@@ -1746,7 +1698,7 @@ function renderGroupEditor(id) {
   if (!g) return;
   const d = g.data;
   activeMode = 'group';
-  activeParticleLayer = 0; particleView = 'basic'; activeMainTab = 'outfit';
+  activeParticleLayer = 0; particleView = 'basic';
   document.getElementById('emptyState').style.display = 'none';
   const ec = document.getElementById('editorContainer');
   ec.style.display = '';
@@ -1757,15 +1709,12 @@ function renderGroupEditor(id) {
   <div class="outfit-editor" id="group_editor_${id}">
     <div class="editor-title-row">
       <div>
-        <div class="editor-title"><i class="fa-solid fa-users" style="font-size:14px;margin-right:6px;"></i>${esc(g.name)}</div>
+        <div class="editor-title"><i class="fa-solid fa-users" style="font-size:14px;margin-right:6px;"></i>${esc(g.name)}<button type="button" class="name-edit-btn" onclick="openRenameGroupModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
         <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);">${t('group_editor_subtitle').replace('{n}', outfitCount)}</div>
       </div>
       <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
-        <button class="btn btn-ghost btn-sm" onclick="openRenameGroupModal('${id}')">
-          <i class="fa-solid fa-pen"></i> ${t('btn_rename')}
-        </button>
-        <button class="btn btn-ghost btn-sm" onclick="copyGroupConfig('${id}')">
-          <i class="fa-solid fa-code"></i> ${t('copy_outfit')}
+        <button class="btn btn-ghost btn-sm" onclick="previewGroupConfig('${id}')">
+          <i class="fa-solid fa-code"></i> ${t('preview_config')}
         </button>
         <button class="btn btn-ghost btn-sm" onclick="openPasteConfigModal('${id}','group')">
           <i class="fa-solid fa-paste"></i> ${t('paste_outfit')}
@@ -1781,13 +1730,13 @@ function renderGroupEditor(id) {
 
     ${mainTabsHTML()}
 
-    ${renderOutfitGeneralSectionHTML(d, false, id, 'group', g.groupTags)}
+    ${renderOutfitGeneralSectionHTML(d, id, 'group', g.groupTags)}
     ${renderBiographySectionHTML(d)}
-    ${renderAnimToggleSectionHTML(d, false)}
+    ${renderAnimToggleSectionHTML(d)}
     ${renderBodypartsSectionHTML(d)}
     ${renderParticlesSectionHTML(d)}
     ${renderTitleSectionHTML(d)}
-    ${renderSettingsTogglesSectionHTML(d, false)}
+    ${renderSettingsTogglesSectionHTML(d)}
     ${featureOn('commands') ? renderCommandsSectionHTML(d) : ''}
 
   </div>`;
