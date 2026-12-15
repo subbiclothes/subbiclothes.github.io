@@ -2277,7 +2277,7 @@ function saveActiveEditor() {
 
   BODY_PARTS.forEach(p => {
     const bp = d.bodyparts[p];
-    if (!document.querySelector(`.row-enable[data-part="${p}"]`)) return;
+    if (!document.querySelector(`.bp-status-dot[data-part="${p}"]`)) return;
     const wt = (document.querySelector(`.bp-wear-time[data-part="${p}"]`) || {}).value ?? '';
     const rt = (document.querySelector(`.bp-rem-time[data-part="${p}"]`)  || {}).value ?? '';
     bp.normal      = (document.querySelector(`.bp-normal[data-part="${p}"]`)    || {}).value || '';
