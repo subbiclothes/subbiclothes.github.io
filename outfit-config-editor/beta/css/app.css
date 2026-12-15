@@ -307,14 +307,18 @@ emoji-picker {
 .add-many-toggle:hover { color: var(--text-muted); border-color: var(--border-dim); }
 .add-many-toggle.active { color: var(--pink); border-color: var(--pink); }
 
-/* ── TEST / SANDBOX ENVIRONMENT BADGE ── */
+/* ── TEST / SANDBOX ENVIRONMENT BADGE ──
+   Kept small so it adds as little extra height as possible to the wordmark
+   block - .site-logo centers the icon against that block's full height, so a
+   bigger badge pushes the title further above the icon's top edge. */
 .test-env-badge {
   display: inline-block;
   margin-left: 8px;
-  padding: 2px 8px;
+  margin-top: 3px;
+  padding: 1px 6px;
   border-radius: 4px;
   font-family: 'Orbitron', sans-serif;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #1a1a1a;

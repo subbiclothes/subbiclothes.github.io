@@ -1,10 +1,10 @@
 {
   "_readme": [
-    "SCHEMA REFERENCE — full docs: changelog/SCHEMA.md",
+    "SCHEMA REFERENCE - full docs: changelog/SCHEMA.md",
     "",
     "FIELDS (top-level entries, and nested inside sub_versions):",
     "  version       string   Display name, e.g. \"DEV-2.0\", \"Subbi Clothes 3.3D\"",
-    "  date          string   \"YYYY-MM-DD\" | \"YYYY-MM\" | \"YYYY\" | \"Work in Progress\" | \"—\"",
+    "  date          string   \"YYYY-MM-DD\" | \"YYYY-MM\" | \"YYYY\" | \"Work in Progress\" | \"-\"",
     "  type          string   stable | dev | beta | legacy-stable | legacy-dev",
     "  version_type  string   major | middle | minor | hotfix  (minor/hotfix nest inside sub_versions)",
     "  badge         string   Short chip label, e.g. \"DEV · SC4\"",
@@ -37,7 +37,7 @@
       "version_type": "major",
       "badge": "DEV · SC4",
 
-      "summary": "Medium SC4 DEV update introducing group-level configuration through GCE, experimental Lock Clothes and Lock Avatar systems, new Titler modes, and expanded permission controls — including public access to MixOutfit — alongside a fully rebuilt command system, an overhauled update pipeline, and improvements to Particles, AlphaFix, and administrative access handling.",
+      "summary": "Medium SC4 DEV update introducing group-level configuration through GCE, experimental Lock Clothes and Lock Avatar systems, new Titler modes, and expanded permission controls - including public access to MixOutfit - alongside a fully rebuilt command system, an overhauled update pipeline, and improvements to Particles, AlphaFix, and administrative access handling.",
 
       "new": [
         "Added support for **GCE**, the **Group**-level counterpart of OCE, extending per-outfit configuration to entire groups.",
@@ -189,7 +189,7 @@
       "summary": "Major SC4 DEV build introducing new avatar-level configuration systems, expanded permission architecture, dynamic title tagging, particle persistence improvements, and a broad restructuring of menus, animations, and core clothing logic, alongside multiple stability fixes and partial system deprecations.",
 
       "new": [
-        "[replaced:DEV-4.0] Added manual per-avatar configuration via notecard (includes instructions and examples). [note:Permanently replaced in DEV-4.0 — existing configurations may require manual reapplication.]",
+        "[replaced:DEV-4.0] Added manual per-avatar configuration via notecard (includes instructions and examples). [note:Permanently replaced in DEV-4.0 - existing configurations may require manual reapplication.]",
         "Added **dynamic title tags**: ``{outfit}``, ``{avatar}`` (auto-updating placeholders).",
         "Added **Dynamic Time Parts** option to Clicker menu (enabled by default), allowing particles to remain active while avatar assets are still loading.",
         "Added new animation set for clothing interactions: updated crotch undress animation, 2 head undress animations, and face dress/undress animation.",
@@ -449,7 +449,7 @@
       "sub_versions": [
         {
           "version": "3.2D",
-          "date": "—",
+          "date": "-",
           "version_type": "hotfix",
           "summary": "Compatibility hotfix addressing a Firestorm viewer update that broke HUD interface buttons.",
           "fixed": [
@@ -611,32 +611,32 @@
       "badge": "SC 3.0",
       "summary": "Mid update (3.0a – 3.0e). Adds new remove/add commands, HUD skin replacement, RGB title color, overhead hex colors, auto-hide title, sock detection, and multiple fixes across whitelist commands, button visibility, and clicker behavior.",
       "new": [
-        "Accessories now support the special folder **Attach** — its content is attached when the accessory is removed.",
+        "Accessories now support the special folder **Attach** - its content is attached when the accessory is removed.",
         "HUDs now support subfolders ``@normal`` and ``$autodetach``.",
         "Auto hide/show title depending on whether public access is on or off (**Autohide** option).",
         "Title can now change color in real time (**RGB** option).",
         "Overhead message color can now be set in hexadecimal format (e.g. ``#FFFFFF``).",
-        "HUD can now attempt to fix underwear issues when the same underwear is placed in both Dressed and Underwear. [note:Takes 5s during which you will be naked — not recommended, use Uwear instead]",
-        "HUD can now detect Underwear/Uwear in Feet as socks. [note:Socks take priority over Underwear — both + Uwear are supported]",
+        "HUD can now attempt to fix underwear issues when the same underwear is placed in both Dressed and Underwear. [note:Takes 5s during which you will be naked - not recommended, use Uwear instead]",
+        "HUD can now detect Underwear/Uwear in Feet as socks. [note:Socks take priority over Underwear - both + Uwear are supported]",
         "Added new command system improvements (expanded ``/55`` command set):",
-          "- ``/55 rem everything`` — Removes all content inside Subbi_Clothes.",
-          "- ``/55 rem acc all`` — Removes all accessories at once.",
-          "- ``/55 rem acc ?`` — Removes specific accessories.",
-          "- ``/55 rem hud ?`` — Removes HUDs (works even when HUD is off).",
-          "- ``/55 add acc ?`` — Adds accessories.",
-          "- ``/55 add hud ?`` — Adds HUDs (works even when HUD is off).",
-          "- ``/55 bom load time=[seconds]`` — Adjusts BOM layer loading delay per avatar (default 0.2s)."
+          "- ``/55 rem everything`` - Removes all content inside Subbi_Clothes.",
+          "- ``/55 rem acc all`` - Removes all accessories at once.",
+          "- ``/55 rem acc ?`` - Removes specific accessories.",
+          "- ``/55 rem hud ?`` - Removes HUDs (works even when HUD is off).",
+          "- ``/55 add acc ?`` - Adds accessories.",
+          "- ``/55 add hud ?`` - Adds HUDs (works even when HUD is off).",
+          "- ``/55 bom load time=[seconds]`` - Adjusts BOM layer loading delay per avatar (default 0.2s)."
       ],
       "changed": [
         "Replaced 2 icons in dark mode.",
-        "Improved **Color Menu** description for overhead messages — now warns about invalid format or wildcard.",
+        "Improved **Color Menu** description for overhead messages - now warns about invalid format or wildcard.",
         "Added an easier way to add people to whitelist or blacklist (same region, less than 10m, legacy name shorter than 24 characters).",
         "Improved description of ``/55 help``.",
         "Improved error descriptions for errors **#2**, **#6**, and **#14**.",
         "Updated **MAIN MENU** description (owner view).",
         "Settings script has been optimized.",
         "**Semi Automatic Folders** now provides notecards to explain alternative folders instead of objects.",
-        "[replaced:DEV-2.0] ``/55 enable`` and ``/55 disable`` were temporarily non-functional — replaced by the unified command system in DEV-2.0."
+        "[replaced:DEV-2.0] ``/55 enable`` and ``/55 disable`` were temporarily non-functional - replaced by the unified command system in DEV-2.0."
       ],
       "fixed": [
         "Fixed a bugged texture (stop people touching).",
@@ -647,7 +647,7 @@
         "Fixed Clicker sharing its local position when clicked in a specific area."
       ],
       "hud": [
-        "HUD skins can now be replaced — also added a **black-red** version."
+        "HUD skins can now be replaced - also added a **black-red** version."
       ]
     },
 

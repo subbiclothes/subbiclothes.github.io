@@ -1,4 +1,4 @@
-/* ── Subbi Clothes — Guide page ── */
+/* ── Subbi Clothes - Guide page ── */
 
 :root {
   --bg-deep:    #0a0a0c;
@@ -40,7 +40,7 @@ body {
 }
 
 /* Fallback for any plain <a> in page content (table cells, callouts, prose)
-   that isn't covered by a more specific rule below — without this, unstyled
+   that isn't covered by a more specific rule below - without this, unstyled
    links fall back to the browser default blue instead of the site's pink.
    Underlined by default so links read as clickable, not just colored text. */
 a { color: var(--pink); text-decoration: underline; }
@@ -52,7 +52,7 @@ body::before {
 }
 
 /* Nav chrome (.site-nav, .nav-inner, .nav-links, .nav-cta, hamburger, mobile
-   dropdown) lives in css/header.css, shared with Outfit Config Editor — don't
+   dropdown) lives in css/header.css, shared with Outfit Config Editor - don't
    redeclare it here. A duplicate unconditional .nav-links rule used to live
    in this file and silently won over header.css's responsive breakpoint
    (same specificity, loaded later), which is why the mobile menu never
@@ -82,8 +82,8 @@ body::before {
 /* ── GUIDE CONTENT ── */
 .guide-content { flex: 1; min-width: 0; padding: 32px 0 80px; }
 
-/* ── SECTION (H2 level) — a light grouping, not a bordered box.
-   The actual visual "card" is one level down, per sub-topic — see
+/* ── SECTION (H2 level) - a light grouping, not a bordered box.
+   The actual visual "card" is one level down, per sub-topic - see
    .guide-card below. This is what fixes the wall-of-content feeling:
    a big topic like "Advanced Folders" used to be ONE giant card with
    8 sub-topics crammed inside; now each sub-topic is its own card. ── */
@@ -105,7 +105,7 @@ body::before {
 }
 .section-intro { color: var(--text-muted); margin-bottom: 24px; max-width: 680px; }
 
-/* ── CARD (H3 level) — one per sub-topic ── */
+/* ── CARD (H3 level) - one per sub-topic ── */
 .guide-card {
   background: var(--bg-card);
   border: 1px solid var(--border-dim);
@@ -233,7 +233,7 @@ body::before {
 /* ── TABLE ──
    table-layout: fixed + word-break on cells forces long content (code
    snippets, run-on descriptions) to wrap within the column instead of
-   pushing the table wider than its container — that's what used to cause
+   pushing the table wider than its container - that's what used to cause
    text to get cut off at the card edge and require horizontal scrolling. */
 .guide-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 16px; table-layout: fixed; }
 .guide-table th { text-align: left; padding: 11px 16px; background: var(--bg-panel); color: var(--text-dim); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--border-dim); }
@@ -250,7 +250,7 @@ code { font-family: 'Share Tech Mono', monospace; font-size: 14px; color: var(--
 
 /* ── BADGE ──
    Leading marker: sits BEFORE the label/text it tags (margin-right, not
-   margin-left) — e.g. <span class="badge badge-green">NEW</span> Outfit bios */
+   margin-left) - e.g. <span class="badge badge-green">NEW</span> Outfit bios */
 .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; margin: 0 6px 0 0; }
 .badge-pink { background: var(--pink-soft); color: var(--pink); border: 1px solid var(--border); }
 .badge-dim  { background: var(--bg-card); color: var(--text-dim); border: 1px solid var(--border-dim); }

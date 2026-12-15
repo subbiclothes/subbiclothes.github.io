@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Subbi Clothes — Chat Commands</title>
+  <title>Subbi Clothes - Chat Commands</title>
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
   <meta name="description" content="Chat command reference for Subbi Clothes, the RLV Wardrobe HUD for Second Life.">
   <link rel="canonical" href="https://subbiclothes.com/commands-guide/">
@@ -16,7 +16,7 @@
   <style>
     /* ── Page-specific: command cards/tables. Reuses shell.css tokens
        (--pink, --bg-card, --border-dim, etc.) so this page matches
-       Home/FAQ/Stable vs DEV exactly — same pattern as stable-vs-dev. ── */
+       Home/FAQ/Stable vs DEV exactly - same pattern as stable-vs-dev. ── */
     :root {
       /* Width experiment: widen nav/footer/content on this page only.
          Roll out site-wide later by moving this value into shell.css. */
@@ -44,7 +44,7 @@
        the card and requiring horizontal scroll. */
     /* Sizes match the FAQ's Q&A (.faq-answer / .faq-item summary), which
        reads as the closer sibling to this page than stable-vs-dev's denser
-       5-column comparison table — fs-body/fs-meta, not smaller. */
+       5-column comparison table - fs-body/fs-meta, not smaller. */
     .cmd-table { width: 100%; border-collapse: collapse; margin: 0 0 4px; font-size: var(--fs-body); table-layout: fixed; }
     .cmd-table th { text-align: left; padding: 11px 16px; background: var(--bg-panel); color: var(--text-dim); font-size: var(--fs-label); letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--border-dim); }
     .cmd-table td { padding: 12px 16px; border-bottom: 1px solid var(--border-dim); color: var(--text-muted); vertical-align: top; word-wrap: break-word; overflow-wrap: anywhere; line-height: 1.7; }
@@ -66,7 +66,7 @@
     .cmd-info-card.pink { border-left: 3px solid var(--pink); background: var(--pink-soft); }
 
     /* ── Command Reference: collapsible per-category groups.
-       Native <details>/<summary> — no JS, and collapsed content stays in
+       Native <details>/<summary> - no JS, and collapsed content stays in
        the DOM so the browser's own Ctrl+F still finds and auto-expands it
        (a JS tab/show-hide approach would hide it from page search). ── */
     .cmd-groups { display: flex; flex-direction: column; gap: 10px; }
@@ -95,20 +95,20 @@
     .cmd-group .cmd-table { margin: 0; }
     .cmd-group .cmd-table th { background: transparent; }
 
-    /* Secondary forms of the same command — true aliases ("alias:", a
+    /* Secondary forms of the same command - true aliases ("alias:", a
        renamed equivalent) or a different-shaped fast-path ("special:", e.g.
-       a symbol shortcut for the same action) — demoted below the primary
+       a symbol shortcut for the same action) - demoted below the primary
        form instead of piling up as equal-weight code pills in the same
        line. The label text says which; both share this block/size
        treatment. Neutral background+border (not pink) like the FAQ's
        inline <code>, but still var(--text) for the value so it stays
-       legible — only the label word is dimmed. */
+       legible - only the label word is dimmed. */
     .cmd-aka { display: block; margin-top: 4px; font-size: var(--fs-meta); color: var(--text-dim); }
     .cmd-aka code { font-size: var(--fs-meta); padding: 0 5px; color: var(--text); background: var(--bg-hover); border-color: var(--border-dim); }
 
     .cmd-group-note { color: var(--text-muted); font-size: var(--fs-meta); line-height: 1.7; margin: 0 8px 10px; }
 
-    /* ── Toolbar: search + expand/collapse-all. Both are convenience-only —
+    /* ── Toolbar: search + expand/collapse-all. Both are convenience-only -
        every row already exists in the HTML regardless of JS, see the
        .cmd-groups comment above. ── */
     .cmd-toolbar { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; flex-wrap: wrap; }
@@ -146,15 +146,15 @@
         <h1><span data-lc="en">Chat Commands</span><span data-lc="es">Comandos de Chat</span></h1>
       </div>
       <p class="cmd-lead">
-        <span data-lc="en">Power-user shortcuts and text commands — useful for gestures or fast execution without opening menus.<br><br>Not every command has a menu equivalent: some command-only settings (especially newer or experimental ones) don't appear in the Settings menu until they're sufficiently tested and integrated, and a few commands unlock special functions that can't be used any other way.</span>
-        <span data-lc="es">Atajos y comandos de texto para usuarios avanzados — útiles para gestos o ejecución rápida sin abrir menús.<br><br>No todos los comandos tienen contraparte en el menú: algunos ajustes solo disponibles por comando (especialmente los más nuevos o experimentales) no aparecen en el menú de Settings hasta estar lo suficientemente probados e integrados, y algunos comandos tienen funciones especiales que no pueden usarse de otra forma.</span>
+        <span data-lc="en">Power-user shortcuts and text commands - useful for gestures or fast execution without opening menus.<br><br>Not every command has a menu equivalent: some command-only settings (especially newer or experimental ones) don't appear in the Settings menu until they're sufficiently tested and integrated, and a few commands unlock special functions that can't be used any other way.</span>
+        <span data-lc="es">Atajos y comandos de texto para usuarios avanzados - útiles para gestos o ejecución rápida sin abrir menús.<br><br>No todos los comandos tienen contraparte en el menú: algunos ajustes solo disponibles por comando (especialmente los más nuevos o experimentales) no aparecen en el menú de Settings hasta estar lo suficientemente probados e integrados, y algunos comandos tienen funciones especiales que no pueden usarse de otra forma.</span>
       </p>
 
       <div class="cmd-card">
         <h2><i class="fa-solid fa-satellite-dish"></i> <span data-lc="en">Channels</span><span data-lc="es">Canales</span></h2>
         <p>
-          <span data-lc="en">Which channel you can use depends on your permissions and your situation relative to the HUD — some are gated by access category, others by your relationship to the owner (admin, master, external). A couple of rules apply across all of them: names are always legacy names (the "Resident" surname is optional), and messages coming from someone else — another avatar, or an object — usually need the <code>sc:</code> prefix at the start.</span>
-          <span data-lc="es">El canal que puedes usar depende de tus permisos y de tu situación respecto al HUD — algunos dependen de la categoría de acceso, otros de tu relación con el dueño (admin, master, externo). Un par de normas se aplican a todos ellos: los nombres siempre son legacy names (el apellido "Resident" es opcional), y los mensajes que vienen de otra persona — otro avatar, o un objeto — normalmente necesitan el prefijo <code>sc:</code> al principio.</span>
+          <span data-lc="en">Which channel you can use depends on your permissions and your situation relative to the HUD - some are gated by access category, others by your relationship to the owner (admin, master, external). A couple of rules apply across all of them: names are always legacy names (the "Resident" surname is optional), and messages coming from someone else - another avatar, or an object - usually need the <code>sc:</code> prefix at the start.</span>
+          <span data-lc="es">El canal que puedes usar depende de tus permisos y de tu situación respecto al HUD - algunos dependen de la categoría de acceso, otros de tu relación con el dueño (admin, master, externo). Un par de normas se aplican a todos ellos: los nombres siempre son legacy names (el apellido "Resident" es opcional), y los mensajes que vienen de otra persona - otro avatar, o un objeto - normalmente necesitan el prefijo <code>sc:</code> al principio.</span>
         </p>
         <table class="cmd-table">
           <colgroup><col style="width:12%"><col style="width:20%"><col style="width:68%"></colgroup>
@@ -164,16 +164,16 @@
               <td><code>/55</code></td>
               <td><span data-lc="en">Owner only</span><span data-lc="es">Solo el dueño</span></td>
               <td>
-                <span data-lc="en">Standard channel — basic and advanced commands. Also works from an object owned by the owner, message prefixed with <code>sc:</code>.</span>
-                <span data-lc="es">Canal estándar — comandos básicos y avanzados. También funciona desde un objeto propiedad del dueño, con el mensaje precedido por <code>sc:</code>.</span>
+                <span data-lc="en">Standard channel - basic and advanced commands. Also works from an object owned by the owner, message prefixed with <code>sc:</code>.</span>
+                <span data-lc="es">Canal estándar - comandos básicos y avanzados. También funciona desde un objeto propiedad del dueño, con el mensaje precedido por <code>sc:</code>.</span>
               </td>
             </tr>
             <tr>
               <td><code>/65</code></td>
               <td>VIP / Masters</td>
               <td>
-                <span data-lc="en">An actively-granted admin, anyone on the Masterlist, or anyone whose access category has <code>Adv.Commands</code> enabled. Broadly equivalent in power to <code>/55</code>.<br><br>Optional targeting: <code>/65 &lt;name&gt; &lt;command&gt;</code> only runs on that person's HUD; without a name it runs on every HUD you qualify on — useful if you're a master on more than one.</span>
-                <span data-lc="es">Un admin con acceso concedido activamente, cualquiera en la Masterlist, o cualquiera cuya categoría de acceso tenga <code>Adv.Commands</code> activado. Su poder es, a grandes rasgos, equivalente a <code>/55</code>.<br><br>Dirigido opcional: <code>/65 &lt;nombre&gt; &lt;comando&gt;</code> solo se ejecuta en el HUD de esa persona; sin nombre se ejecuta en todos los HUDs donde tengas acceso — útil si eres master en más de uno.</span>
+                <span data-lc="en">An actively-granted admin, anyone on the Masterlist, or anyone whose access category has <code>Adv.Commands</code> enabled. Broadly equivalent in power to <code>/55</code>.<br><br>Optional targeting: <code>/65 &lt;name&gt; &lt;command&gt;</code> only runs on that person's HUD; without a name it runs on every HUD you qualify on - useful if you're a master on more than one.</span>
+                <span data-lc="es">Un admin con acceso concedido activamente, cualquiera en la Masterlist, o cualquiera cuya categoría de acceso tenga <code>Adv.Commands</code> activado. Su poder es, a grandes rasgos, equivalente a <code>/55</code>.<br><br>Dirigido opcional: <code>/65 &lt;nombre&gt; &lt;comando&gt;</code> solo se ejecuta en el HUD de esa persona; sin nombre se ejecuta en todos los HUDs donde tengas acceso - útil si eres master en más de uno.</span>
               </td>
             </tr>
             <tr>
@@ -188,8 +188,8 @@
               <td><code>/75</code></td>
               <td><span data-lc="en">Admins only</span><span data-lc="es">Solo admins</span></td>
               <td>
-                <span data-lc="en">Administration channel, reserved for the creator and hardcoded admin UUIDs. Maintenance/support tooling — not relevant to end users, not documented here.</span>
-                <span data-lc="es">Canal de administración, reservado para el creador y UUIDs de admin fijados en el código. Herramientas de mantenimiento/soporte — no relevante para usuarios finales, no documentado aquí.</span>
+                <span data-lc="en">Administration channel, reserved for the creator and hardcoded admin UUIDs. Maintenance/support tooling - not relevant to end users, not documented here.</span>
+                <span data-lc="es">Canal de administración, reservado para el creador y UUIDs de admin fijados en el código. Herramientas de mantenimiento/soporte - no relevante para usuarios finales, no documentado aquí.</span>
               </td>
             </tr>
           </tbody>
@@ -203,16 +203,16 @@
           <span data-lc="es">La mayoría de comandos siguen una de tres formas: configuración, asignación y ejecución (los comandos que abren un menú son solo un caso particular de ejecución).</span>
         </p>
         <p>
-          <span data-lc="en"><strong>Configuration</strong> — <code>&lt;command&gt;.&lt;category&gt;[.&lt;subcategory&gt;]=&lt;bool&gt;</code>. Turns something on/off, e.g. <code>perm.public=true</code>.</span>
-          <span data-lc="es"><strong>Configuración</strong> — <code>&lt;comando&gt;.&lt;categoría&gt;[.&lt;subcategoría&gt;]=&lt;bool&gt;</code>. Activa/desactiva algo, p. ej. <code>perm.public=true</code>.</span>
+          <span data-lc="en"><strong>Configuration</strong> - <code>&lt;command&gt;.&lt;category&gt;[.&lt;subcategory&gt;]=&lt;bool&gt;</code>. Turns something on/off, e.g. <code>perm.public=true</code>.</span>
+          <span data-lc="es"><strong>Configuración</strong> - <code>&lt;comando&gt;.&lt;categoría&gt;[.&lt;subcategoría&gt;]=&lt;bool&gt;</code>. Activa/desactiva algo, p. ej. <code>perm.public=true</code>.</span>
         </p>
         <p>
-          <span data-lc="en"><strong>Assignment</strong> — <code>&lt;command&gt;.&lt;option&gt; &lt;value&gt;</code>. Sets an arbitrary value, e.g. <code>title.color &lt;value&gt;</code>.</span>
-          <span data-lc="es"><strong>Asignación</strong> — <code>&lt;comando&gt;.&lt;opción&gt; &lt;valor&gt;</code>. Establece un valor arbitrario, p. ej. <code>title.color &lt;value&gt;</code>.</span>
+          <span data-lc="en"><strong>Assignment</strong> - <code>&lt;command&gt;.&lt;option&gt; &lt;value&gt;</code>. Sets an arbitrary value, e.g. <code>title.color &lt;value&gt;</code>.</span>
+          <span data-lc="es"><strong>Asignación</strong> - <code>&lt;comando&gt;.&lt;opción&gt; &lt;valor&gt;</code>. Establece un valor arbitrario, p. ej. <code>title.color &lt;value&gt;</code>.</span>
         </p>
         <p>
-          <span data-lc="en"><strong>Execution</strong> — <code>&lt;command&gt;</code> / <code>&lt;prefix&gt;.&lt;command&gt;</code>. Runs an action directly, no value involved, e.g. <code>refresh</code>, <code>outfit.refresh</code>. Commands ending in <code>.menu</code> (e.g. <code>outfit.menu</code>) follow this same shape, but open a UI panel instead of running the action directly.</span>
-          <span data-lc="es"><strong>Ejecución</strong> — <code>&lt;comando&gt;</code> / <code>&lt;prefijo&gt;.&lt;comando&gt;</code>. Ejecuta una acción directamente, sin valor de por medio, p. ej. <code>refresh</code>, <code>outfit.refresh</code>. Los comandos que terminan en <code>.menu</code> (p. ej. <code>outfit.menu</code>) siguen esta misma forma, pero abren un panel de interfaz en vez de ejecutar la acción directamente.</span>
+          <span data-lc="en"><strong>Execution</strong> - <code>&lt;command&gt;</code> / <code>&lt;prefix&gt;.&lt;command&gt;</code>. Runs an action directly, no value involved, e.g. <code>refresh</code>, <code>outfit.refresh</code>. Commands ending in <code>.menu</code> (e.g. <code>outfit.menu</code>) follow this same shape, but open a UI panel instead of running the action directly.</span>
+          <span data-lc="es"><strong>Ejecución</strong> - <code>&lt;comando&gt;</code> / <code>&lt;prefijo&gt;.&lt;comando&gt;</code>. Ejecuta una acción directamente, sin valor de por medio, p. ej. <code>refresh</code>, <code>outfit.refresh</code>. Los comandos que terminan en <code>.menu</code> (p. ej. <code>outfit.menu</code>) siguen esta misma forma, pero abren un panel de interfaz en vez de ejecutar la acción directamente.</span>
         </p>
         <p>
           <span data-lc="en">The permission system (<code>perm.*</code>) is a concrete example of the configuration shape:</span>
@@ -223,16 +223,16 @@
           <div class="cmd-info-card pink"><strong><i class="fa-solid fa-list-check"></i> <span data-lc="en">Names</span><span data-lc="es">Nombres</span></strong><code>clothes</code>, <code>outfits</code>, <code>accessories</code>, <code>hairstyle</code>, <code>nudity</code>, <code>remote</code>, <code>random</code>, <code>distance</code>, <code>huds</code>, <code>adv.commands</code>/<code>advcmd</code>, <code>hid.folders</code>/<code>hidfld</code></div>
         </div>
         <p>
-          <span data-lc="en">Public toggles without needing a value; the rest need <code>=on</code>/<code>=off</code> explicitly. <code>remote</code> controls access to the <code>/45</code> external channel; <code>random</code> controls access to Random Outfit/Avatar. <code>distance</code> (Public category) is the same underlying setting as "Min.Range" in the Settings menu — changing either one updates both.</span>
-          <span data-lc="es">Public se activa/desactiva sin necesitar un valor; el resto necesita <code>=on</code>/<code>=off</code> explícitamente. <code>remote</code> controla el acceso al canal externo <code>/45</code>; <code>random</code> controla el acceso a Outfit/Avatar Aleatorio. <code>distance</code> (categoría Public) es el mismo dato que "Min.Range" en el menú de Settings — cambiar uno actualiza el otro.</span>
+          <span data-lc="en">Public toggles without needing a value; the rest need <code>=on</code>/<code>=off</code> explicitly. <code>remote</code> controls access to the <code>/45</code> external channel; <code>random</code> controls access to Random Outfit/Avatar. <code>distance</code> (Public category) is the same underlying setting as "Min.Range" in the Settings menu - changing either one updates both.</span>
+          <span data-lc="es">Public se activa/desactiva sin necesitar un valor; el resto necesita <code>=on</code>/<code>=off</code> explícitamente. <code>remote</code> controla el acceso al canal externo <code>/45</code>; <code>random</code> controla el acceso a Outfit/Avatar Aleatorio. <code>distance</code> (categoría Public) es el mismo dato que "Min.Range" en el menú de Settings - cambiar uno actualiza el otro.</span>
         </p>
       </div>
 
       <div class="cmd-card">
         <h2><i class="fa-solid fa-table-list"></i> <span data-lc="en">Command Reference</span><span data-lc="es">Referencia de Comandos</span></h2>
         <p>
-          <span data-lc="en">From the most current DEV-4.1 command tables — still <strong>work in progress</strong>, not fully complete.</span>
-          <span data-lc="es">De las tablas de comandos más recientes de DEV-4.1 — <strong>aún en desarrollo</strong>, no está completa del todo.</span>
+          <span data-lc="en">From the most current DEV-4.1 command tables - still <strong>work in progress</strong>, not fully complete.</span>
+          <span data-lc="es">De las tablas de comandos más recientes de DEV-4.1 - <strong>aún en desarrollo</strong>, no está completa del todo.</span>
         </p>
 
         <div class="cmd-toolbar">
@@ -268,13 +268,13 @@
                   <tr><td><code>outfit.qdress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qdress</code></span></td><td><span data-lc="en">Quick dress</span><span data-lc="es">Vestido rápido</span></td></tr>
                   <tr><td><code>outfit.qundress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qundress</code></span></td><td><span data-lc="en">Quick undress</span><span data-lc="es">Desvestido rápido</span></td></tr>
                   <tr><td><code>outfit.safe</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>pg+</code></span></td><td><span data-lc="en">Trigger safe mode</span><span data-lc="es">Activa el modo seguro</span></td></tr>
-                  <tr><td><code>avatar.lock</code> / <code>.hardlock</code></td><td><span data-lc="en">Lock the whole avatar — hides "Avatars" from every menu and blocks avatar/outfit-change commands</span><span data-lc="es">Bloquea el avatar completo — oculta "Avatars" de todos los menús y bloquea los comandos de cambio de avatar/outfit</span></td></tr>
+                  <tr><td><code>avatar.lock</code> / <code>.hardlock</code></td><td><span data-lc="en">Lock the whole avatar - hides "Avatars" from every menu and blocks avatar/outfit-change commands</span><span data-lc="es">Bloquea el avatar completo - oculta "Avatars" de todos los menús y bloquea los comandos de cambio de avatar/outfit</span></td></tr>
                   <tr><td><code>avatar.unlock</code></td><td><span data-lc="en">Remove the avatar lock</span><span data-lc="es">Quita el bloqueo de avatar</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
-                <span data-lc="en"><code>avatar.lock</code>/<code>.hardlock</code> is a separate, whole-avatar lock — independent from the per-bodypart locks in the Clothing section. While active, "Avatars" disappears from every menu and every avatar/outfit-change command is blocked with a warning. It persists through script resets and has no menu button by design — command-only, so it can't be toggled by accident.</span>
-                <span data-lc="es"><code>avatar.lock</code>/<code>.hardlock</code> es un bloqueo distinto, de avatar completo — independiente de los bloqueos por parte del cuerpo de la sección Clothing. Mientras está activo, "Avatars" desaparece de todos los menús y todo comando de cambio de avatar/outfit queda bloqueado con un aviso. Persiste tras reinicios de script y no tiene botón de menú propio, a propósito — es solo por comando, para que no se pueda activar/desactivar por accidente.</span>
+                <span data-lc="en"><code>avatar.lock</code>/<code>.hardlock</code> is a separate, whole-avatar lock - independent from the per-bodypart locks in the Clothing section. While active, "Avatars" disappears from every menu and every avatar/outfit-change command is blocked with a warning. It persists through script resets and has no menu button by design - command-only, so it can't be toggled by accident.</span>
+                <span data-lc="es"><code>avatar.lock</code>/<code>.hardlock</code> es un bloqueo distinto, de avatar completo - independiente de los bloqueos por parte del cuerpo de la sección Clothing. Mientras está activo, "Avatars" desaparece de todos los menús y todo comando de cambio de avatar/outfit queda bloqueado con un aviso. Persiste tras reinicios de script y no tiene botón de menú propio, a propósito - es solo por comando, para que no se pueda activar/desactivar por accidente.</span>
               </p>
             </div>
           </details>
@@ -290,8 +290,8 @@
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
                 <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>acc.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>++&lt;item&gt;</code></span></td><td><span data-lc="en">Add accessory — <code>all</code> adds every accessory at once</span><span data-lc="es">Añade un accesorio — <code>all</code> añade todos los accesorios a la vez</span></td></tr>
-                  <tr><td><code>acc.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove accessory — <code>all</code> removes every accessory at once</span><span data-lc="es">Quita un accesorio — <code>all</code> quita todos los accesorios a la vez</span></td></tr>
+                  <tr><td><code>acc.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>++&lt;item&gt;</code></span></td><td><span data-lc="en">Add accessory - <code>all</code> adds every accessory at once</span><span data-lc="es">Añade un accesorio - <code>all</code> añade todos los accesorios a la vez</span></td></tr>
+                  <tr><td><code>acc.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove accessory - <code>all</code> removes every accessory at once</span><span data-lc="es">Quita un accesorio - <code>all</code> quita todos los accesorios a la vez</span></td></tr>
                   <tr><td><code>acc.menu</code></td><td><span data-lc="en">Accessories menu. The whole <code>acc.*</code> namespace also works as <code>accessory.*</code> / <code>accessories.*</code></span><span data-lc="es">Menú de accesorios. Todo el namespace <code>acc.*</code> también funciona como <code>accessory.*</code> / <code>accessories.*</code></span></td></tr>
                 </tbody>
               </table>
@@ -309,8 +309,8 @@
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
                 <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>huds.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h++&lt;item&gt;</code></span></td><td><span data-lc="en">Add HUD — <code>all</code> adds every HUD at once</span><span data-lc="es">Añade un HUD — <code>all</code> añade todos los HUDs a la vez</span></td></tr>
-                  <tr><td><code>huds.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove HUD — <code>all</code> removes every HUD at once</span><span data-lc="es">Quita un HUD — <code>all</code> quita todos los HUDs a la vez</span></td></tr>
+                  <tr><td><code>huds.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h++&lt;item&gt;</code></span></td><td><span data-lc="en">Add HUD - <code>all</code> adds every HUD at once</span><span data-lc="es">Añade un HUD - <code>all</code> añade todos los HUDs a la vez</span></td></tr>
+                  <tr><td><code>huds.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove HUD - <code>all</code> removes every HUD at once</span><span data-lc="es">Quita un HUD - <code>all</code> quita todos los HUDs a la vez</span></td></tr>
                   <tr><td><code>huds.menu</code></td><td><span data-lc="en">HUDs menu</span><span data-lc="es">Menú de HUDs</span></td></tr>
                 </tbody>
               </table>
@@ -369,7 +369,7 @@
                 <tbody>
                   <tr><td><code>&lt;part&gt;++</code> / <code>&lt;part&gt;--</code></td><td><span data-lc="en">Cycle state (dressed → underwear → undressed)</span><span data-lc="es">Cicla el estado (vestido → ropa interior → desnudo)</span></td></tr>
                   <tr><td><code>&lt;part&gt;.set &lt;state&gt;</code></td><td><span data-lc="en">Set state directly (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span><span data-lc="es">Establece el estado directamente (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span></td></tr>
-                  <tr><td><code>clothes.lock [part]</code></td><td><span data-lc="en">Greys the part out for anyone who isn't the owner/master — cosmetic only, the owner can still change it normally</span><span data-lc="es">Pone la parte en gris para cualquiera que no sea el dueño/master — solo visual, el dueño puede seguir cambiándola con normalidad</span></td></tr>
+                  <tr><td><code>clothes.lock [part]</code></td><td><span data-lc="en">Greys the part out for anyone who isn't the owner/master - cosmetic only, the owner can still change it normally</span><span data-lc="es">Pone la parte en gris para cualquiera que no sea el dueño/master - solo visual, el dueño puede seguir cambiándola con normalidad</span></td></tr>
                   <tr><td><code>clothes.hardlock [part]</code></td><td><span data-lc="en">Same as <code>.lock</code>, but also blocks the owner via a real RLV restriction until unlocked again</span><span data-lc="es">Igual que <code>.lock</code>, pero también bloquea al dueño mediante una restricción RLV real hasta que se desbloquea de nuevo</span></td></tr>
                   <tr><td><code>clothes.unlock [part]</code></td><td><span data-lc="en">Remove a lock or hardlock from a part (or all parts, if none given)</span><span data-lc="es">Quita un lock o hardlock de una parte (o de todas, si no se indica ninguna)</span></td></tr>
                 </tbody>
@@ -418,7 +418,7 @@
                   </tr>
                   <tr>
                     <td><code>&lt;list&gt;.clear</code></td>
-                    <td><span data-lc="en">Wipes a list completely — no shorthand for this one, long form only</span><span data-lc="es">Vacía una lista por completo — este no tiene atajo corto, solo forma larga</span></td>
+                    <td><span data-lc="en">Wipes a list completely - no shorthand for this one, long form only</span><span data-lc="es">Vacía una lista por completo - este no tiene atajo corto, solo forma larga</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -436,8 +436,8 @@
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
                 <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>settings.&lt;opt&gt;=&lt;val&gt;</code><span class="cmd-aka">alias: <code>stg.&lt;opt&gt;=&lt;val&gt;</code>, <code>set.&lt;opt&gt;=&lt;val&gt;</code></span></td><td><span data-lc="en">General settings — omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Ajustes generales — omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
-                  <tr><td><code>access.&lt;opt&gt;</code><span class="cmd-aka">alias: <code>perm.&lt;opt&gt;</code></span></td><td><span data-lc="en">Permissions and access — omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Permisos y acceso — omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
+                  <tr><td><code>settings.&lt;opt&gt;=&lt;val&gt;</code><span class="cmd-aka">alias: <code>stg.&lt;opt&gt;=&lt;val&gt;</code>, <code>set.&lt;opt&gt;=&lt;val&gt;</code></span></td><td><span data-lc="en">General settings - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Ajustes generales - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
+                  <tr><td><code>access.&lt;opt&gt;</code><span class="cmd-aka">alias: <code>perm.&lt;opt&gt;</code></span></td><td><span data-lc="en">Permissions and access - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Permisos y acceso - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
                   <tr><td><code>pgsafe</code> / <code>.on</code> / <code>.off</code> / <code>.mode=&lt;mode&gt;</code></td><td><span data-lc="en">PG-Safe mode control</span><span data-lc="es">Control del modo PG-Safe</span></td></tr>
                 </tbody>
               </table>
@@ -458,13 +458,13 @@
                   <tr><td><code>title.set &lt;text&gt;</code></td><td><span data-lc="en">Set title text</span><span data-lc="es">Establece el texto del título</span></td></tr>
                   <tr><td><code>title.say &lt;text&gt;</code></td><td><span data-lc="en">Show a temporary message</span><span data-lc="es">Muestra un mensaje temporal</span></td></tr>
                   <tr><td><code>title.show &lt;bool&gt;</code><span class="cmd-aka">alias: <code>title=&lt;bool&gt;</code></span></td><td><span data-lc="en">Show/hide title</span><span data-lc="es">Muestra/oculta el título</span></td></tr>
-                  <tr><td><code>title.color=&lt;value&gt;</code><span class="cmd-aka">alias: <code>title.color &lt;value&gt;</code></span></td><td><span data-lc="en">Set title color — vector, hex, a name from the color list, or <code>random</code>/<code>rainbow</code>/<code>rgb[:range]</code></span><span data-lc="es">Establece el color del título — vector, hex, nombre de la lista de colores, o <code>random</code>/<code>rainbow</code>/<code>rgb[:rango]</code></span></td></tr>
-                  <tr><td><code>title.set #SEQ#a|b|c</code> / <code>#SCROLL#text</code></td><td><span data-lc="en">Dynamic title — rotating phrases or a scrolling ticker instead of static text</span><span data-lc="es">Título dinámico — frases rotativas o una cinta desplazante en vez de texto fijo</span></td></tr>
+                  <tr><td><code>title.color=&lt;value&gt;</code><span class="cmd-aka">alias: <code>title.color &lt;value&gt;</code></span></td><td><span data-lc="en">Set title color - vector, hex, a name from the color list, or <code>random</code>/<code>rainbow</code>/<code>rgb[:range]</code></span><span data-lc="es">Establece el color del título - vector, hex, nombre de la lista de colores, o <code>random</code>/<code>rainbow</code>/<code>rgb[:rango]</code></span></td></tr>
+                  <tr><td><code>title.set #SEQ#a|b|c</code> / <code>#SCROLL#text</code></td><td><span data-lc="en">Dynamic title - rotating phrases or a scrolling ticker instead of static text</span><span data-lc="es">Título dinámico - frases rotativas o una cinta desplazante en vez de texto fijo</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
-                <span data-lc="en"><code>title.set</code> accepts two special formats instead of plain text. <code>#SEQ[:tN]#phrase1|phrase2|...</code> rotates through phrases one at a time; <code>#SCROLL[:tN][:lN]#text</code> scrolls the text sideways like a ticker. Optional parameters go between the mode name and the closing <code>#</code>, separated by <code>:</code>, in any order: <code>t&lt;N&gt;</code> sets the speed (ticks between advances — roughly 10 ticks per second), <code>l&lt;N&gt;</code> sets the visible window width, <code>#SCROLL</code> only. Example: <code>title.set #SCROLL:t3:l25#Welcome to my HUD!</code>. Both formats still support the <code>{outfit}</code>, <code>{avatar}</code>, <code>{me}</code> and <code>{range}</code> placeholders, same as a static title.</span>
-                <span data-lc="es"><code>title.set</code> acepta dos formatos especiales en vez de texto plano. <code>#SEQ[:tN]#frase1|frase2|...</code> rota entre frases una a una; <code>#SCROLL[:tN][:lN]#texto</code> desplaza el texto en horizontal como una cinta. Los parámetros opcionales van entre el nombre del modo y el <code>#</code> de cierre, separados por <code>:</code>, en cualquier orden: <code>t&lt;N&gt;</code> fija la velocidad (ticks entre avances — aproximadamente 10 ticks por segundo), <code>l&lt;N&gt;</code> fija el ancho de la ventana visible, solo para <code>#SCROLL</code>. Ejemplo: <code>title.set #SCROLL:t3:l25#¡Bienvenido a mi HUD!</code>. Ambos formatos siguen admitiendo los placeholders <code>{outfit}</code>, <code>{avatar}</code>, <code>{me}</code> y <code>{range}</code>, igual que un título estático.</span>
+                <span data-lc="en"><code>title.set</code> accepts two special formats instead of plain text. <code>#SEQ[:tN]#phrase1|phrase2|...</code> rotates through phrases one at a time; <code>#SCROLL[:tN][:lN]#text</code> scrolls the text sideways like a ticker. Optional parameters go between the mode name and the closing <code>#</code>, separated by <code>:</code>, in any order: <code>t&lt;N&gt;</code> sets the speed (ticks between advances - roughly 10 ticks per second), <code>l&lt;N&gt;</code> sets the visible window width, <code>#SCROLL</code> only. Example: <code>title.set #SCROLL:t3:l25#Welcome to my HUD!</code>. Both formats still support the <code>{outfit}</code>, <code>{avatar}</code>, <code>{me}</code> and <code>{range}</code> placeholders, same as a static title.</span>
+                <span data-lc="es"><code>title.set</code> acepta dos formatos especiales en vez de texto plano. <code>#SEQ[:tN]#frase1|frase2|...</code> rota entre frases una a una; <code>#SCROLL[:tN][:lN]#texto</code> desplaza el texto en horizontal como una cinta. Los parámetros opcionales van entre el nombre del modo y el <code>#</code> de cierre, separados por <code>:</code>, en cualquier orden: <code>t&lt;N&gt;</code> fija la velocidad (ticks entre avances - aproximadamente 10 ticks por segundo), <code>l&lt;N&gt;</code> fija el ancho de la ventana visible, solo para <code>#SCROLL</code>. Ejemplo: <code>title.set #SCROLL:t3:l25#¡Bienvenido a mi HUD!</code>. Ambos formatos siguen admitiendo los placeholders <code>{outfit}</code>, <code>{avatar}</code>, <code>{me}</code> y <code>{range}</code>, igual que un título estático.</span>
               </p>
             </div>
           </details>
@@ -511,7 +511,7 @@
                   <tr><td><code>show.status</code></td><td><span data-lc="en">Miscellaneous status info of interest to the user</span><span data-lc="es">Información variada de interés para el usuario</span></td></tr>
                   <tr><td><code>show.bio</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>bio</code></span></td><td><span data-lc="en">Shows the outfit/user's bio</span><span data-lc="es">Muestra la biografía del outfit/usuario</span></td></tr>
                   <tr><td><code>show.version</code></td><td><span data-lc="en">Shows the HUD's version number</span><span data-lc="es">Muestra el número de versión del HUD</span></td></tr>
-                  <tr><td><code>show.owners</code></td><td><span data-lc="en">Shows the Masters/owners list — same as <code>=masters</code> / <code>masters.list</code> in the Lists section above</span><span data-lc="es">Muestra la lista de Masters/owners — igual que <code>=masters</code> / <code>masters.list</code> en la sección Lists de arriba</span></td></tr>
+                  <tr><td><code>show.owners</code></td><td><span data-lc="en">Shows the Masters/owners list - same as <code>=masters</code> / <code>masters.list</code> in the Lists section above</span><span data-lc="es">Muestra la lista de Masters/owners - igual que <code>=masters</code> / <code>masters.list</code> en la sección Lists de arriba</span></td></tr>
                   <tr><td><code>show.memory</code></td><td><span data-lc="en">Shows memory usage for a few key scripts</span><span data-lc="es">Muestra el uso de memoria de algunos scripts clave</span></td></tr>
                   <tr><td><code>show.memory -e</code></td><td><span data-lc="en">Shows memory usage for every script (extended)</span><span data-lc="es">Muestra el uso de memoria de todos los scripts (extendido)</span></td></tr>
                   <tr><td><code>show.perms</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>_sprm</code></span></td><td><span data-lc="en">Shows a full listing of every permission in every category</span><span data-lc="es">Muestra un listado completo de todos los permisos de todas las categorías</span></td></tr>
@@ -544,10 +544,10 @@
                 <tbody>
                   <tr><td><code>getinv [-i] &lt;path&gt;</code></td><td><span data-lc="en">List RLV folders inside <code>Subbi_Clothes/</code></span><span data-lc="es">Lista carpetas RLV dentro de <code>Subbi_Clothes/</code></span></td></tr>
                   <tr><td><code>rem.all [-s]</code> / <code>rem.&lt;path&gt;</code></td><td><span data-lc="en">Detach everything, or a specific path. <code>rem.*</code> also works as <code>remove.*</code> / <code>detach.*</code></span><span data-lc="es">Quita todo, o una ruta específica. <code>rem.*</code> también funciona como <code>remove.*</code> / <code>detach.*</code></span></td></tr>
-                  <tr><td><code>sc.stop</code><span class="cmd-aka">alias: <code>sc stop</code></span></td><td><span data-lc="en">Stop active interactions — same effect as physically touching the push-away button</span><span data-lc="es">Detiene interacciones activas — mismo efecto que tocar físicamente el botón de apartar</span></td></tr>
+                  <tr><td><code>sc.stop</code><span class="cmd-aka">alias: <code>sc stop</code></span></td><td><span data-lc="en">Stop active interactions - same effect as physically touching the push-away button</span><span data-lc="es">Detiene interacciones activas - mismo efecto que tocar físicamente el botón de apartar</span></td></tr>
                   <tr><td><code>sc.unlock &lt;path&gt;</code></td><td><span data-lc="en">Force-unlock a specific folder path under <code>Subbi_Clothes/</code> (raw RLV unlock, for stuck folders)</span><span data-lc="es">Fuerza el desbloqueo de una ruta concreta dentro de <code>Subbi_Clothes/</code> (desbloqueo RLV directo, para carpetas atascadas)</span></td></tr>
                   <tr><td><code>invite &lt;name&gt;</code></td><td><span data-lc="en">Send a nearby avatar a clickable link that opens your menu for them (subject to your normal access permissions)</span><span data-lc="es">Envía a un avatar cercano un link pulsable que les abre tu menú (sujeto a tus permisos de acceso normales)</span></td></tr>
-                  <tr><td><code>menu</code></td><td><span data-lc="en">Open the outfit menu for yourself — same as touching the HUD/Clicker</span><span data-lc="es">Abre el menú de outfits para ti mismo — igual que tocar el HUD/Clicker</span></td></tr>
+                  <tr><td><code>menu</code></td><td><span data-lc="en">Open the outfit menu for yourself - same as touching the HUD/Clicker</span><span data-lc="es">Abre el menú de outfits para ti mismo - igual que tocar el HUD/Clicker</span></td></tr>
                   <tr><td><code>help</code></td><td><span data-lc="en">Link to this guide, in chat</span><span data-lc="es">Enlace a esta guía, en el chat</span></td></tr>
                   <tr><td><code>cls</code><span class="cmd-aka">alias: <code>clear</code>, <code>scls [-s|-m]</code></span></td><td><span data-lc="en">Clear chat</span><span data-lc="es">Limpia el chat</span></td></tr>
                   <tr><td><code>alpha</code></td><td><span data-lc="en">Toggle alpha view</span><span data-lc="es">Alterna la vista alpha</span></td></tr>
@@ -555,12 +555,12 @@
                 </tbody>
               </table>
               <p class="cmd-group-note">
-                <span data-lc="en"><strong>invite</strong> — the name must match someone physically present in the same region (legacy or display name); the HUD sends them a clickable link on the <code>/45</code> external channel, same as if they'd touched your HUD/Clicker directly.</span>
-                <span data-lc="es"><strong>invite</strong> — el nombre debe coincidir con alguien físicamente presente en la misma región (legacy o display name); el HUD le manda un link pulsable por el canal externo <code>/45</code>, igual que si hubieran tocado tu HUD/Clicker directamente.</span>
+                <span data-lc="en"><strong>invite</strong> - the name must match someone physically present in the same region (legacy or display name); the HUD sends them a clickable link on the <code>/45</code> external channel, same as if they'd touched your HUD/Clicker directly.</span>
+                <span data-lc="es"><strong>invite</strong> - el nombre debe coincidir con alguien físicamente presente en la misma región (legacy o display name); el HUD le manda un link pulsable por el canal externo <code>/45</code>, igual que si hubieran tocado tu HUD/Clicker directamente.</span>
               </p>
               <p class="cmd-group-note">
-                <span data-lc="en"><strong>scfind</strong> — WIP, in active development for the DEV-4.1 line. Broadcasts a message to the whole region/parcel; other Subbi Clothes HUDs with the option enabled respond with <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (gender, bio, and message are optional; bio only shows if set). Intended for finding people to interact/roleplay with in the region.</span>
-                <span data-lc="es"><strong>scfind</strong> — WIP, en desarrollo activo para la línea DEV-4.1. Difunde un mensaje a toda la región/parcela; otros HUDs de Subbi Clothes con la opción activada responden con <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (género, bio y mensaje son opcionales; la bio solo se muestra si está configurada). Pensado para encontrar gente con quien interactuar/rolear en la región.</span>
+                <span data-lc="en"><strong>scfind</strong> - WIP, in active development for the DEV-4.1 line. Broadcasts a message to the whole region/parcel; other Subbi Clothes HUDs with the option enabled respond with <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (gender, bio, and message are optional; bio only shows if set). Intended for finding people to interact/roleplay with in the region.</span>
+                <span data-lc="es"><strong>scfind</strong> - WIP, en desarrollo activo para la línea DEV-4.1. Difunde un mensaje a toda la región/parcela; otros HUDs de Subbi Clothes con la opción activada responden con <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (género, bio y mensaje son opcionales; la bio solo se muestra si está configurada). Pensado para encontrar gente con quien interactuar/rolear en la región.</span>
               </p>
             </div>
           </details>
@@ -577,7 +577,7 @@
                 <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
                   <tr><td><code>admin.eject</code></td><td><span data-lc="en">Revoke an active admin's control</span><span data-lc="es">Revoca el control de un admin activo</span></td></tr>
-                  <tr><td><code>sc.reset &lt;script&gt;</code></td><td><span data-lc="en">Reset a single HUD script by name — recovery tool for when one part gets stuck</span><span data-lc="es">Reinicia un único script del HUD por nombre — herramienta de recuperación para cuando una parte se queda colgada</span></td></tr>
+                  <tr><td><code>sc.reset &lt;script&gt;</code></td><td><span data-lc="en">Reset a single HUD script by name - recovery tool for when one part gets stuck</span><span data-lc="es">Reinicia un único script del HUD por nombre - herramienta de recuperación para cuando una parte se queda colgada</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
@@ -597,12 +597,12 @@
           <span data-lc="es">Las notas específicas de cada comando ahora están junto a su comando, dentro de cada categoría de arriba. Lo que queda aquí aplica a varias categorías a la vez, no solo a una.</span>
         </p>
         <p>
-          <span data-lc="en"><strong>No value = toggle</strong> — for <code>settings.&lt;opt&gt;</code>, <code>access.&lt;opt&gt;</code> and <code>perm.&lt;category&gt;.&lt;name&gt;</code>, leaving off <code>=&lt;value&gt;</code> flips the current state instead of doing nothing — e.g. <code>settings.otheranims</code> with no value toggles it on/off. Same idea as the Public permission category, extended to the rest of the config commands.</span>
-          <span data-lc="es"><strong>Sin valor = toggle</strong> — en <code>settings.&lt;opt&gt;</code>, <code>access.&lt;opt&gt;</code> y <code>perm.&lt;categoría&gt;.&lt;nombre&gt;</code>, omitir <code>=&lt;valor&gt;</code> invierte el estado actual en vez de no hacer nada — p. ej. <code>settings.otheranims</code> sin valor lo activa/desactiva. Misma idea que la categoría de permiso Public, extendida al resto de comandos de configuración.</span>
+          <span data-lc="en"><strong>No value = toggle</strong> - for <code>settings.&lt;opt&gt;</code>, <code>access.&lt;opt&gt;</code> and <code>perm.&lt;category&gt;.&lt;name&gt;</code>, leaving off <code>=&lt;value&gt;</code> flips the current state instead of doing nothing - e.g. <code>settings.otheranims</code> with no value toggles it on/off. Same idea as the Public permission category, extended to the rest of the config commands.</span>
+          <span data-lc="es"><strong>Sin valor = toggle</strong> - en <code>settings.&lt;opt&gt;</code>, <code>access.&lt;opt&gt;</code> y <code>perm.&lt;categoría&gt;.&lt;nombre&gt;</code>, omitir <code>=&lt;valor&gt;</code> invierte el estado actual en vez de no hacer nada - p. ej. <code>settings.otheranims</code> sin valor lo activa/desactiva. Misma idea que la categoría de permiso Public, extendida al resto de comandos de configuración.</span>
         </p>
         <p>
-          <span data-lc="en"><strong>&lt;bool&gt; values</strong> — anywhere a command takes a boolean (<code>title.show</code>, <code>title=</code>, <code>particles.</code>, <code>particles=</code>, permission toggles, etc.), any of these work: <code>on</code>/<code>off</code>, <code>true</code>/<code>false</code>, <code>1</code>/<code>0</code>, <code>yes</code>/<code>no</code> — case-insensitive.</span>
-          <span data-lc="es"><strong>Valores &lt;bool&gt;</strong> — en cualquier comando que acepte un booleano (<code>title.show</code>, <code>title=</code>, <code>particles.</code>, <code>particles=</code>, toggles de permisos, etc.), sirve cualquiera de estos: <code>on</code>/<code>off</code>, <code>true</code>/<code>false</code>, <code>1</code>/<code>0</code>, <code>yes</code>/<code>no</code> — sin distinguir mayúsculas/minúsculas.</span>
+          <span data-lc="en"><strong>&lt;bool&gt; values</strong> - anywhere a command takes a boolean (<code>title.show</code>, <code>title=</code>, <code>particles.</code>, <code>particles=</code>, permission toggles, etc.), any of these work: <code>on</code>/<code>off</code>, <code>true</code>/<code>false</code>, <code>1</code>/<code>0</code>, <code>yes</code>/<code>no</code> - case-insensitive.</span>
+          <span data-lc="es"><strong>Valores &lt;bool&gt;</strong> - en cualquier comando que acepte un booleano (<code>title.show</code>, <code>title=</code>, <code>particles.</code>, <code>particles=</code>, toggles de permisos, etc.), sirve cualquiera de estos: <code>on</code>/<code>off</code>, <code>true</code>/<code>false</code>, <code>1</code>/<code>0</code>, <code>yes</code>/<code>no</code> - sin distinguir mayúsculas/minúsculas.</span>
         </p>
       </div>
 
@@ -613,7 +613,7 @@
   <script>
     /* ── Command Reference: search filter + expand/collapse-all ──
        Convenience-only: every row is already static HTML (see the
-       .cmd-groups CSS comment) — this only flips .open / a hidden class
+       .cmd-groups CSS comment) - this only flips .open / a hidden class
        on elements that exist in the DOM either way. ── */
     (function () {
       var groups = Array.prototype.slice.call(document.querySelectorAll('.cmd-group'));
@@ -672,7 +672,7 @@
       groups.forEach(function (g) { g.addEventListener('toggle', syncToggleAllButton); });
 
       /* Bilingual placeholder: shell.js calls window.setLang(lang) after
-         it updates nav/footer text, if this is defined — same hook every
+         it updates nav/footer text, if this is defined - same hook every
          other page-specific i18n bit uses. */
       window.setLang = function (lang) {
         searchInput.placeholder = lang === 'es' ? 'Buscar comandos…' : 'Search commands…';

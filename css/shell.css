@@ -1,4 +1,4 @@
-/* ── Subbi Clothes — Shell: variables, body, nav, footer ── */
+/* ── Subbi Clothes - Shell: variables, body, nav, footer ── */
 /* Shared by all public pages (not the OCE app).             */
 
 /* ─ Design tokens ─ */
@@ -27,8 +27,8 @@
   --radius:     8px;
   --radius-lg:  14px;
   /* Shared content-column width for nav/footer/section-inner. Pages can
-     override this in their own <style> to widen just that page — see
-     commands-guide for the current experiment — without touching every
+     override this in their own <style> to widen just that page - see
+     commands-guide for the current experiment - without touching every
      other page until the wider width is confirmed site-wide. */
   --content-width: 1100px;
 
@@ -43,7 +43,7 @@
        --fs-lead           Intro / standfirst paragraphs
        --fs-body           Normal reading text (MINIMUM for paragraphs)
        --fs-meta           Secondary text: footer, captions, nav (MINIMUM)
-       --fs-label          Decorative overline/eyebrow tags & badges only —
+       --fs-label          Decorative overline/eyebrow tags & badges only -
                             never used for content meant to be read at length
   ── */
   --fs-title:         clamp(36px, 6vw, 64px);
@@ -78,7 +78,7 @@ body {
 }
 
 /* Fallback for any plain <a> in page content that isn't covered by a more
-   specific nav/footer/card rule below — without this, unstyled links fall
+   specific nav/footer/card rule below - without this, unstyled links fall
    back to the browser default blue instead of the site's pink.
    Underlined by default so links read as clickable, not just colored text. */
 a { color: var(--pink); text-decoration: underline; }
@@ -319,7 +319,7 @@ body::before {
 /* ─ Bilingual content toggle (data-lc) ─
    Shared pattern: write both languages directly in the HTML as
    <span data-lc="en">...</span><span data-lc="es">...</span> pairs, no JS
-   needed — the correct one shows based on html[lang], which shell.js sets
+   needed - the correct one shows based on html[lang], which shell.js sets
    from the saved preference and the lang-switcher buttons.
    Specificity is deliberate: the hide-by-default rule (span[data-lc="es"])
    must always outrank a plain .lc-block (used when a language block needs

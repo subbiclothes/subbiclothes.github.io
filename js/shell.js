@@ -1,4 +1,4 @@
-/* ── Subbi Clothes — Shell ──────────────────────────────────────
+/* ── Subbi Clothes - Shell ──────────────────────────────────────
    Injects the shared nav + footer into every public page.
    Pages configure themselves with a <meta name="shell-*"> tag.
    Lang switching: shell handles nav/footer, then calls window.setLang()
@@ -47,7 +47,7 @@
   }
 
   /* Logo subtitle is page-specific text (e.g. "Official Guide"), so it can't
-     live in the shared S.en/S.es tables above — each page provides both
+     live in the shared S.en/S.es tables above - each page provides both
      language variants via <meta name="shell-logo-sub-en/es">. */
   var LOGO_SUB = {
     en: meta('shell-logo-sub-en', "Second Life's RLV Wardrobe"),

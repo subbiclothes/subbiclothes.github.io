@@ -1,0 +1,242 @@
+let dragSrcId = null;
+let searchByTag = false;
+let collapsedGroups = new Set();
+
+function toggleGroup(id) {
+  if (collapsedGroups.has(id)) collapsedGroups.delete(id);
+  else collapsedGroups.add(id);
+  renderSidebar();
+}
+
+function getFiltered() {
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  if (!q) return outfits;
+  if (searchByTag) {
+    const queryTags = q.split(/\s+/).filter(Boolean);
+    return outfits.filter(o => {
+      const outfitTags = (o.data.tags || '').toLowerCase().split(/\s+/).filter(Boolean);
+      return queryTags.every(qt => outfitTags.some(ot => ot.includes(qt)));
+    });
+  }
+  return outfits.filter(o => o.name.toLowerCase().includes(q) || groupName(o).toLowerCase().includes(q));
+}
+
+function toggleSearchMode() {
+  searchByTag = !searchByTag;
+  document.getElementById('searchTagToggle').classList.toggle('active', searchByTag);
+  document.getElementById('searchInput').placeholder = searchByTag ? 'Search tags…' : 'Search name…';
+  renderSidebar();
+}
+
+/* ── RESIZABLE SIDEBAR ──
+   The sidebar is resized by hand via the right-edge handle, replacing the old
+   collapse "<" button. Drag it narrower than SIDEBAR_COLLAPSE_AT and it folds
+   into a vertical "OUTFITS" label (content hidden). Width is persisted. The
+   compact-names view stays a separate manual toggle (btnCompact). */
+const SIDEBAR_WIDTH_KEY = 'subbi_sidebar_width_v1';
+const SIDEBAR_MIN = 44;
+const SIDEBAR_MAX = 460;
+const SIDEBAR_COLLAPSE_AT = 130;
+const SIDEBAR_NARROW_AT = 215;
+const SIDEBAR_DEFAULT = 260;
+
+function applySidebarWidth(w) {
+  w = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, Math.round(w)));
+  const sb = document.querySelector('.sidebar');
+  sb.style.width = w + 'px';
+  sb.style.minWidth = w + 'px';
+  const collapsed = w <= SIDEBAR_COLLAPSE_AT;
+  sb.classList.toggle('sidebar-collapsed', collapsed);
+  sb.classList.toggle('sidebar-narrow', !collapsed && w <= SIDEBAR_NARROW_AT);
+  return w;
+}
+
+// Quick expand from the collapsed rail - restores the default width.
+function expandSidebar() {
+  const w = applySidebarWidth(SIDEBAR_DEFAULT);
+  try { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(w)); } catch (e) {}
+}
+
+function initSidebarResize() {
+  const sb = document.querySelector('.sidebar');
+  const handle = document.getElementById('sidebarResizer');
+  if (!sb || !handle) return;
+
+  const saved = parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY), 10);
+  if (!isNaN(saved)) applySidebarWidth(saved);
+
+  let dragging = false, curW = null;
+  const onMove = e => {
+    if (!dragging) return;
+    curW = applySidebarWidth(e.clientX - sb.getBoundingClientRect().left);
+  };
+  const onUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    sb.classList.remove('resizing');
+    document.body.style.cursor = '';
+    document.body.style.userSelect = '';
+    if (curW != null) { try { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(curW)); } catch (e) {} }
+  };
+  handle.addEventListener('mousedown', e => {
+    e.preventDefault();
+    dragging = true;
+    sb.classList.add('resizing');
+    document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  });
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+}
+
+function outfitItemHTML(o) {
+  const g = o.data.gender || 'Neutral';
+  const gc = g === 'Female' ? 'gb-female' : g === 'Male' ? 'gb-male' : 'gb-neutral';
+  const tags = (o.data.tags || '').trim().split(/\s+/).filter(Boolean).slice(0, 10);
+  const tagsHTML = tags.map(tag => {
+    const col = tagColors[tag] || '';
+    const s = col ? ` style="border-color:${col};color:${col}"` : '';
+    return `<span class="outfit-tag-mini"${s}>${tag}</span>`;
+  }).join('');
+  return `<div class="outfit-item ${activeMode === 'outfit' && o.id === activeId ? 'active' : ''}"
+    data-id="${o.id}"
+    data-group-id="${o.groupId}"
+    draggable="true"
+    onclick="selectOutfit('${o.id}')"
+    ondragstart="dragStart(event,'${o.id}')"
+    ondragover="dragOver(event)"
+    ondragleave="dragLeave(event)"
+    ondrop="dragDrop(event,'${o.id}')"
+    ondragend="dragEnd(event)">
+    <i class="fa-solid fa-grip-vertical outfit-drag-handle"></i>
+    <div class="outfit-item-info">
+      <div class="outfit-item-name">${o.favorite ? '<i class="fa-solid fa-star outfit-favorite-mark"></i> ' : ''}${o.name}</div>
+      <div class="outfit-item-meta">${esc(groupName(o))} · <span class="gender-badge ${gc}">${g}</span>${searchByTag && tagsHTML ? `<span class="outfit-tags-row">${tagsHTML}</span>` : ''}</div>
+    </div>
+  </div>`;
+}
+
+function groupHeaderHTML(g, itemsHTML, count) {
+  const collapsed = collapsedGroups.has(g.id);
+  const chevron = collapsed ? 'fa-chevron-right' : 'fa-chevron-down';
+  const active = activeMode === 'group' && activeId === g.id ? 'group-header-active' : '';
+  return `<div class="group-header ${active}" onclick="selectGroup('${g.id}')">` +
+    `<i class="fa-solid ${chevron} group-chevron" onclick="event.stopPropagation();toggleGroup('${g.id}')"></i>` +
+    `<i class="fa-solid fa-users" style="margin-right:5px;opacity:.6;"></i>${esc(g.name)}` +
+    `<span class="group-count">${count}</span></div>` +
+    (collapsed ? '' : itemsHTML);
+}
+
+function renderSidebar() {
+  const list = document.getElementById('outfitList');
+  list.classList.toggle('compact', compactSidebar);
+  const filtered = getFiltered();
+
+  if (!outfits.length && !groups.length) {
+    list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:12px;letter-spacing:1px;">${t('empty_hint')}</div>`;
+    return;
+  }
+
+  if (groupByGroup) {
+    const byGroup = {};
+    filtered.forEach(o => { (byGroup[o.groupId] = byGroup[o.groupId] || []).push(o); });
+    const sortedGroups = [...groups].sort((a, b) => a.name.localeCompare(b.name));
+    if (!sortedGroups.length) {
+      list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:12px;">No results</div>`;
+      return;
+    }
+    list.innerHTML = sortedGroups.map(g => {
+      const items = byGroup[g.id] || [];
+      return groupHeaderHTML(g, items.map(outfitItemHTML).join(''), items.length);
+    }).join('');
+  } else {
+    if (!filtered.length) {
+      list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:12px;">No results</div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(outfitItemHTML).join('');
+  }
+}
+
+function toggleCompact() {
+  compactSidebar = !compactSidebar;
+  document.getElementById('btnCompact').classList.toggle('btn-group-active', compactSidebar);
+  renderSidebar();
+}
+
+let preSortOrder = null;
+
+function sortOutfits() {
+  saveActiveEditor();
+  const btn = document.querySelector('[onclick="sortOutfits()"]');
+  if (preSortOrder) {
+    // Restore original order
+    const map = Object.fromEntries(outfits.map(o => [o.id, o]));
+    outfits = preSortOrder.map(id => map[id]).filter(Boolean);
+    preSortOrder = null;
+    btn && btn.classList.remove('btn-group-active');
+  } else {
+    // Save current order then sort
+    preSortOrder = outfits.map(o => o.id);
+    outfits.sort((a, b) =>
+      (groupName(a) + '/' + a.name).toLowerCase().localeCompare((groupName(b) + '/' + b.name).toLowerCase())
+    );
+    btn && btn.classList.add('btn-group-active');
+  }
+  renderSidebar();
+  saveToStorage();
+}
+
+/* ── DRAG TO REORDER ── */
+
+function dragStart(e, id) {
+  dragSrcId = id;
+  e.dataTransfer.effectAllowed = 'move';
+  // slight delay so the item doesn't instantly look dragged in the thumbnail
+  setTimeout(() => {
+    const el = document.querySelector(`.outfit-item[data-id="${id}"]`);
+    if (el) el.classList.add('dragging');
+  }, 0);
+}
+
+function dragOver(e) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  const item = e.currentTarget;
+  if (item.dataset.id !== dragSrcId) item.classList.add('drag-over');
+}
+
+function dragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+
+function dragDrop(e, targetId) {
+  e.preventDefault();
+  e.stopPropagation();
+  e.currentTarget.classList.remove('drag-over');
+  if (!dragSrcId || dragSrcId === targetId) return;
+
+  const srcIdx = outfits.findIndex(o => o.id === dragSrcId);
+  const tgtIdx = outfits.findIndex(o => o.id === targetId);
+  if (srcIdx === -1 || tgtIdx === -1) return;
+
+  // In grouped mode: only allow reorder within the same group
+  if (groupByGroup && outfits[srcIdx].groupId !== outfits[tgtIdx].groupId) return;
+
+  saveActiveEditor();
+  const [item] = outfits.splice(srcIdx, 1);
+  outfits.splice(tgtIdx, 0, item);
+  // Manual reorder invalidates the saved pre-sort snapshot
+  preSortOrder = null;
+  const btn = document.querySelector('[onclick="sortOutfits()"]');
+  btn && btn.classList.remove('btn-group-active');
+  renderSidebar();
+  saveToStorage();
+}
+
+function dragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  // clean up any leftover drag-over highlights in case dragLeave misfired
+  document.querySelectorAll('.outfit-item.drag-over').forEach(el => el.classList.remove('drag-over'));
+  dragSrcId = null;
+}
