@@ -46,7 +46,6 @@ const HELP = {
       <ul>
         <li><b>Gender</b> changes the pronouns used in the HUD's messages.</li>
         <li><b>Tags</b> are words for finding outfits from the HUD, like <code>summer</code> or <code>formal</code>. Type one and press Enter. Click a tag to rename it or give it a color.</li>
-        <li><b>PG-Safe mode</b> is what the HUD does if PG-Safe triggers, for example in a region where nudity is not allowed. <b>Dress me</b> puts your clothes back on, <b>Replace Avatar</b> changes you into your safe avatar (you need to have one set in the HUD), and <b>Block Nudity</b> removes the permission to undress you.</li>
         <li>Group tags are separate. Outfits don't inherit them.</li>
       </ul>
       <h4>Biography</h4>
@@ -110,6 +109,7 @@ const HELP = {
         <li><b>Nudity permission</b> decides if other people can undress you down to the last layer.</li>
         <li><b>Clothes, Accessories and Hairstyle permission</b> decide if other people can change each of those.</li>
         <li><b>Lock ankles</b> keeps your ankles still.</li>
+        <li><b>PG-Safe mode</b> is what the HUD does if PG-Safe triggers, for example in a region where nudity is not allowed. <b>Dress me</b> puts your clothes back on, <b>Replace Avatar</b> changes you into your safe avatar (you need to have one set in the HUD), and <b>Block Nudity</b> removes the permission to undress you.</li>
       </ul>
       <p>Permissions here are the <b>Public</b> ones, for everyone. What you gave to friends, your group or your whitelist stays the same.</p>
       <p>On <b>Auto</b>, the group or the HUD decides.</p>
@@ -162,7 +162,6 @@ const HELP = {
       <ul>
         <li><b>Género</b> cambia los pronombres que usa el HUD en sus mensajes.</li>
         <li><b>Etiquetas</b> son palabras para encontrar outfits desde el HUD, como <code>verano</code> o <code>formal</code>. Escribe una y pulsa Enter. Haz clic en ella para renombrarla o darle color.</li>
-        <li><b>Modo PG-Safe</b> es lo que hace el HUD si PG-Safe se activa, por ejemplo en una región donde no se permite la desnudez. <b>Vestirme</b> te vuelve a poner la ropa, <b>Reemplazar Avatar</b> te cambia a tu avatar seguro (tienes que tener uno establecido en el HUD), y <b>Bloquear desnudez</b> quita el permiso para desvestirte.</li>
         <li>Las etiquetas de grupo van aparte. Los outfits no las heredan.</li>
       </ul>
       <h4>Biografía</h4>
@@ -226,6 +225,7 @@ const HELP = {
         <li><b>Permiso de desnudez</b> decide si otras personas pueden desvestirte hasta la última capa.</li>
         <li><b>Permiso de ropa, accesorios y peinado</b> deciden si otras personas pueden cambiarte cada cosa.</li>
         <li><b>Bloquear tobillos</b> los mantiene quietos.</li>
+        <li><b>Modo PG-Safe</b> es lo que hace el HUD si PG-Safe se activa, por ejemplo en una región donde no se permite la desnudez. <b>Vestirme</b> te vuelve a poner la ropa, <b>Reemplazar Avatar</b> te cambia a tu avatar seguro (tienes que tener uno establecido en el HUD), y <b>Bloquear desnudez</b> quita el permiso para desvestirte.</li>
       </ul>
       <p>Estos permisos son los <b>públicos</b>, para todo el mundo. Lo que hayas dado a amigos, a tu grupo o a tu whitelist no cambia.</p>
       <p>En <b>Auto</b> decide el grupo o el HUD.</p>

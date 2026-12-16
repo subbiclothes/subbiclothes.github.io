@@ -264,7 +264,7 @@ function rgbSpeedSliderHTML(cls, value) {
    Adding a field here (e.g. a new bodypart) automatically appears in both.
    ══════════════════════════════════════════════════════════════════════ */
 
-// The outfit/group's general info: Gender, PG-Safe+ ("Safety") mode and Tags,
+// The outfit/group's general info: Gender and Tags,
 // all in one box - this is the top of the "Outfit" tab (see mainTabsHTML).
 // `kind` is 'outfit' or 'group' since tags live in a different field/class for
 // each (d.tags/.f-tags vs g.groupTags/.f-group-tags).
@@ -293,17 +293,6 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
               </select>
             </div>
             <div class="toggle-desc">${t('gender_desc')}</div>
-          </div>
-          <div class="form-group">
-            <label>${t('pg_safe_mode')}</label>
-            <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
-              <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
-              <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
-              <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
-              <option value="Block Nudity"   ${d.pg_safe_mode==='Block Nudity'?'selected':''}>${t('pg_opt_block')}</option>
-            </select>
-            <div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
-            <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
           </div>
         </div>
         <div class="form-group" style="margin-top:12px;">
@@ -364,6 +353,17 @@ function renderSettingsTogglesSectionHTML(d) {
         <div class="toggle-row">
           <div><div class="toggle-label">${t('lock_ankles')}</div><div class="toggle-desc">${t('lock_ankles_desc')}</div></div>
           ${tristateHTML('f-lock-ankles', d.lock_ankles)}
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('pg_safe_mode')}</div><div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
+            <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
+          </div>
+          <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
+            <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
+            <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
+            <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
+            <option value="Block Nudity"   ${d.pg_safe_mode==='Block Nudity'?'selected':''}>${t('pg_opt_block')}</option>
+          </select>
         </div>
         <p class="editor-hint editor-hint-bare" style="margin-top:14px;">
           <i class="fa-solid fa-circle-info"></i>&nbsp;${t('auto_hint')}

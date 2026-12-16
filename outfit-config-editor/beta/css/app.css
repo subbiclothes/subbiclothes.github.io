@@ -1262,6 +1262,10 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
 .ts-btn.ts-active { background: var(--pink-soft); color: var(--pink); }
 .ts-btn:hover:not(.ts-active) { background: var(--bg-hover); color: var(--text-muted); }
 
+/* PG-Safe selector: at least as wide as the Yes/No/Auto switches above it */
+.toggle-row { gap: 16px; }
+.toggle-row .f-pg-safe { width: auto; min-width: 150px; flex-shrink: 0; }
+
 /* Inline warning under a field */
 .field-warning { color: var(--warning); font-size: 14px; line-height: 1.4; }
 
