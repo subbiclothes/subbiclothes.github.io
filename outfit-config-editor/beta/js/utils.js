@@ -11,20 +11,35 @@ function decodeColorFromInput(v) {
   });
 }
 
-function encodeTitleText(text, mode, scrollSize) {
+// Dynamic title header, as read by set_title() in the HUD's overhead.lsl:
+//   #SEQ:<time>#msg1|msg2     #SCROLL:<time>:l<visible characters>#text
+// <time> is a whole number of seconds, or t<N> in ticks of 0.1 s. The HUD drops the
+// decimals of a plain number, so fractions have to go out as ticks.
+function titleTimeParam(secs) {
+  return Number.isInteger(secs) ? String(secs) : 't' + Math.max(1, Math.round(secs * 10));
+}
+function encodeTitleText(d) {
+  const text = d.title_text;
   if (!text) return text;
-  if (mode === 'sequential') return '#SEQ#' + text;
-  if (mode === 'scroll') return `#SCROLL:${scrollSize || 5}#` + text;
+  if (d.title_mode === 'sequential') return `#SEQ:${titleTimeParam(d.title_seq_duration || 2)}#` + text;
+  if (d.title_mode === 'scroll') return `#SCROLL:${titleTimeParam(d.title_scroll_size || 5)}:l${d.title_scroll_length || 5}#` + text;
   return text;
 }
-
+// A missing param means the HUD's own default (3 s / 0.3 s / 20 characters), so
+// importing an older config keeps the title looking the way it did.
 function decodeTitleText(raw) {
-  if (!raw) return { text: raw, mode: null, scrollSize: null };
-  const seqMatch = /^#SEQ#([\s\S]*)$/.exec(raw);
-  if (seqMatch) return { text: seqMatch[1], mode: 'sequential', scrollSize: null };
-  const scrollMatch = /^#SCROLL:([\d.]+)#([\s\S]*)$/.exec(raw);
-  if (scrollMatch) return { text: scrollMatch[2], mode: 'scroll', scrollSize: parseFloat(scrollMatch[1]) };
-  return { text: raw, mode: null, scrollSize: null };
+  const m = /^#(SEQ|SCROLL)((?::[^:#|]*)*)#([\s\S]*)$/.exec(raw || '');
+  if (!m) return { text: raw, mode: null };
+  let secs = null, length = null;
+  m[2].split(':').filter(Boolean).forEach(tok => {
+    const n = parseFloat(tok.replace(/^[tl]/, ''));
+    if (!(n > 0)) return;
+    if (tok[0] === 'l') length = Math.round(n);
+    else secs = tok[0] === 't' ? n / 10 : n;
+  });
+  return m[1] === 'SEQ'
+    ? { text: m[3], mode: 'sequential', seqDuration: secs ?? 3 }
+    : { text: m[3], mode: 'scroll', scrollSize: secs ?? 0.3, scrollLength: length ?? 20 };
 }
 
 function esc(s) {

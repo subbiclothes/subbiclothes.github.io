@@ -285,7 +285,9 @@ function parseSettingsBlock(obj, d) {
     const decoded = decodeTitleText(obj.title_text);
     d.title_text = decoded.text;
     d.title_mode = decoded.mode;
-    if (decoded.scrollSize) d.title_scroll_size = decoded.scrollSize;
+    if (decoded.scrollSize)   d.title_scroll_size   = decoded.scrollSize;
+    if (decoded.scrollLength) d.title_scroll_length = decoded.scrollLength;
+    if (decoded.seqDuration)  d.title_seq_duration  = decoded.seqDuration;
   }
   if (obj.title_color)             { d.title_color   = decodeColorFromInput(obj.title_color); d.title_color_enabled = true; }
   if (obj.biography !== undefined)   d.biography     = obj.biography;

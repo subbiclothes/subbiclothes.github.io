@@ -158,8 +158,13 @@ header {
    rows carry inline `display:flex`, which would otherwise beat a `display:none`
    on the children and keep them visible. */
 .sidebar.sidebar-collapsed .sidebar-header,
-.sidebar.sidebar-collapsed .outfit-list,
-.sidebar.sidebar-collapsed .sidebar-footer { display: none; }
+.sidebar.sidebar-collapsed .outfit-list { display: none; }
+/* The footer stays, but only with the version (vertical, like the label) and the duck.
+   The mobile rail in the RESPONSIVE section repeats these rules. */
+.sidebar.sidebar-collapsed .sidebar-footer { padding: 10px 0; }
+.sidebar.sidebar-collapsed .sidebar-footer .btn { display: none; }
+.sidebar.sidebar-collapsed .version-tag { flex-direction: column-reverse; gap: 8px; margin-top: 0; }
+.sidebar.sidebar-collapsed .version-tag-lines { flex-flow: row nowrap; gap: 5px; writing-mode: vertical-rl; transform: rotate(180deg); }
 
 /* Quick-action rail shown only when collapsed: expand · add outfit · add group */
 .sidebar-collapsed-rail { display: none; }
@@ -246,12 +251,14 @@ header {
 
 .sidebar-footer { padding: 12px; border-top: 1px solid var(--border-dim); }
 .version-tag {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-top: 7px;
   font-family: 'Share Tech Mono', monospace; font-size: 12px;
   letter-spacing: 1.5px; color: var(--text-dim);
 }
-.version-tag-lines { display: flex; align-items: center; gap: 5px; }
+/* Wraps between the two spans, never inside "(DEV-5.2)" */
+.version-tag-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; line-height: 1.3; }
+.version-tag-lines span { white-space: nowrap; }
 
 /* ── SEARCH ── */
 .search-wrap { position: relative; }
@@ -419,11 +426,10 @@ emoji-picker {
 #sidebarToolbar .btn:hover { color: var(--pink); background: var(--bg-input); }
 
 /* Narrow (dragged small but not yet collapsed): trim the header so its buttons
-   stop getting clipped against the edges. Drop the "Outfits" title to free room
-   for the toolbar, and collapse the Add buttons to icon-only so both still fit. */
+   stop getting clipped against the edges. The "Outfits" title goes on its own line
+   when it no longer fits next to the toolbar, and the Add buttons become icon-only. */
 .sidebar.sidebar-narrow .sidebar-header { padding: 12px 8px; gap: 8px; }
-.sidebar.sidebar-narrow .sidebar-title { display: none; }
-.sidebar.sidebar-narrow .sidebar-title-row { justify-content: flex-end; }
+.sidebar.sidebar-narrow .sidebar-title-row { flex-wrap: wrap; gap: 6px; }
 .sidebar.sidebar-narrow #sidebarToolbar { gap: 4px; }
 .sidebar.sidebar-narrow .sidebar-add-row .btn { padding: 6px 8px; }
 .sidebar.sidebar-narrow .sidebar-add-row .btn span { display: none; }
@@ -592,30 +598,10 @@ textarea { resize: vertical; min-height: 60px; }
 }
 .bodypart-table td { padding: 5px 6px; vertical-align: middle; }
 .bodypart-table tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.03); }
-.bodypart-table.bp-anim-collapsed .bp-col-anim { display: none; }
-.bodypart-table.bp-folder-collapsed .bp-col-folder { display: none; }
 .bodypart-table .bp-col-part { width: 150px; }
 .bodypart-table .bp-col-time { width: 82px; }
 
-/* Toolbar row: hint on the left, animation toggle on the right */
-.bp-toolbar {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 12px; flex-wrap: wrap;
-}
-.bp-toolbar .editor-hint { margin: 0; flex: 1 1 220px; }
-.bp-anim-toggle {
-  display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
-  background: transparent; color: var(--text-muted);
-  border: 1px solid var(--border); border-radius: var(--radius);
-  font-family: 'Rajdhani', sans-serif; font-weight: 600;
-  font-size: 13px; letter-spacing: .5px;
-  padding: 6px 12px; cursor: pointer; white-space: nowrap;
-  transition: all .15s;
-}
-.bp-anim-toggle:hover { color: var(--text-bright); border-color: rgba(255,255,255,0.25); background: var(--bg-hover); }
-.bp-anim-toggle.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
-.bp-anim-toggle .bp-anim-chevron { font-size: 10px; transition: transform .2s; }
-.bp-anim-toggle.active .bp-anim-chevron { transform: rotate(180deg); }
+.bp-hint { margin-bottom: 12px; }
 
 .help-icon {
   display: inline-flex; align-items: center; justify-content: center;
@@ -836,6 +822,38 @@ textarea { resize: vertical; min-height: 60px; }
 .modal .form-group { margin-bottom: 14px; }
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
 .modal-actions-right { display: flex; gap: 10px; }
+
+/* ── HELP MODAL ── */
+.modal-help { width: 760px; max-width: 95vw; max-height: 90vh; display: flex; flex-direction: column; }
+.help-body { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; }
+.help-topic { border: 1px solid var(--border-dim); border-radius: var(--radius); background: var(--bg-card); margin-bottom: 10px; }
+.help-topic summary {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; list-style: none;
+  font-family: 'Orbitron', monospace; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-bright); user-select: none;
+}
+.help-topic summary::-webkit-details-marker { display: none; }
+.help-topic summary i { color: var(--pink); width: 16px; text-align: center; }
+.help-topic summary em {
+  font-family: 'Rajdhani', sans-serif; font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .5px;
+  color: var(--pink); background: var(--pink-soft); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px;
+}
+.help-topic summary::after {
+  content: ''; margin-left: auto; flex-shrink: 0;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--text-muted);
+  transition: transform .2s;
+}
+.help-topic[open] summary::after { transform: rotate(180deg); }
+.help-topic-body { padding: 2px 16px 14px; color: var(--text-muted); font-size: 16px; line-height: 1.5; }
+.help-topic-body h4 { color: var(--pink); font-size: 16px; font-weight: 600; margin: 12px 0 3px; }
+.help-topic-body ul, .help-topic-body ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.help-topic-body b { color: var(--text-bright); font-weight: 600; }
+.help-topic-body i { color: var(--text-bright); font-size: 13px; }
+.help-topic-body code {
+  font-family: 'Share Tech Mono', monospace; font-size: 13px; background: var(--bg-input); color: var(--pink);
+  padding: 1px 5px; border-radius: 3px; border: 1px solid var(--border-dim);
+}
+.help-other { margin: 16px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
 
 /* ── EXPORT MODAL (tall, fills the viewport height) ── */
 .modal-export {
@@ -1326,7 +1344,7 @@ body.no-wip .wip-row { display: none !important; }
    layout regardless of what width the user last dragged to on a bigger one. */
 
 /* MEDIUM: sidebar auto-compacts to the same look as a manually-dragged narrow
-   sidebar (icon-only Add buttons, no "Outfits" title); outfit action buttons
+   sidebar (icon-only Add buttons); outfit action buttons
    become an equal-size 2-column grid instead of one wide row; version number
    splits onto two lines; main tabs become a balanced 3x2 grid instead of
    5-small-+-1-huge; the bodyparts table turns into tap-to-expand cards (a
@@ -1335,8 +1353,6 @@ body.no-wip .wip-row { display: none !important; }
 @media (max-width: 1000px) {
   .sidebar { width: 210px !important; min-width: 210px !important; }
   .sidebar-header { padding: 12px 8px; gap: 8px; }
-  .sidebar-title { display: none; }
-  .sidebar-title-row { justify-content: flex-end; }
   #sidebarToolbar { gap: 4px; }
   .sidebar-add-row .btn { padding: 6px 8px; }
   .sidebar-add-row .btn span { display: none; }
@@ -1348,7 +1364,7 @@ body.no-wip .wip-row { display: none !important; }
   }
   .editor-title-actions .btn { width: 100%; justify-content: center; }
 
-  .version-tag-lines { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.3; }
+  .version-tag-lines { flex-direction: column; align-items: flex-start; }
 
   .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
   .main-tab { flex: none; }
@@ -1389,7 +1405,11 @@ body.no-wip .wip-row { display: none !important; }
 
   .sidebar-resizer { display: none; }
   .sidebar { width: 56px !important; min-width: 56px !important; }
-  .sidebar-header, .outfit-list, .sidebar-footer { display: none; }
+  .sidebar-header, .outfit-list { display: none; }
+  .sidebar:not(.sidebar-mobile-open) .sidebar-footer { padding: 10px 0; }
+  .sidebar:not(.sidebar-mobile-open) .sidebar-footer .btn { display: none; }
+  .sidebar:not(.sidebar-mobile-open) .version-tag { flex-direction: column-reverse; gap: 8px; margin-top: 0; }
+  .sidebar:not(.sidebar-mobile-open) .version-tag-lines { flex-flow: row nowrap; gap: 5px; writing-mode: vertical-rl; transform: rotate(180deg); }
   .sidebar-collapsed-rail {
     display: flex; flex-direction: column; align-items: center;
     gap: 8px; padding: 12px 0 6px; border-bottom: 1px solid var(--border-dim);

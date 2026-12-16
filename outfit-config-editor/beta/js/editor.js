@@ -314,8 +314,8 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
     </div>`;
 }
 
-// Hover + the behavior/permission toggles (minus animations_enabled, which has its
-// own small box in the Animations tab - see renderAnimToggleSectionHTML). This is
+// Hover + the behavior/permission toggles (minus animations_enabled, which lives in
+// the Animations section - see renderAnimationsSectionHTML). This is
 // the content of the "Settings" tab, besides Commands.
 function renderSettingsTogglesSectionHTML(d) {
   const wip = `<span class="wip-badge">${t('wip')}</span>`;
@@ -359,26 +359,6 @@ function renderSettingsTogglesSectionHTML(d) {
     </div>`;
 }
 
-// Just the animations_enabled toggle, in its own small box - this is the top of
-// the "Animations" tab, sitting above the Body Parts table (which the Animations
-// tab also shows, with only its wear/remove columns visible).
-function renderAnimToggleSectionHTML(d) {
-  return `
-    <div class="section" id="sec_anim_toggle" data-tab="animations">
-      <div class="section-header" onclick="toggleSection('sec_anim_toggle')">
-        <i class="fa-solid fa-film section-icon"></i>
-        <span class="section-label">${t('sec_anim_toggle')}${sectionHelp('sec_anim_toggle_help')}</span>
-        <i class="fa-solid fa-chevron-down section-chevron"></i>
-      </div>
-      <div class="section-body">
-        <div class="toggle-row" style="border-bottom:none;">
-          <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
-          ${tristateHTML('f-anim', d.animations_enabled)}
-        </div>
-      </div>
-    </div>`;
-}
-
 // Browser-only "memory" for clothing layer names, kept per body part: for each
 // part, the distinct Dressed / Underwear names already typed into that same part
 // across all outfits and groups, so a field only suggests names that belong to
@@ -400,81 +380,98 @@ function collectLayerNames() {
   return map;
 }
 
-function renderBodypartsSectionHTML(d) {
-  const bpRows = BODY_PARTS.map(p => {
-    const bp = d.bodyparts[p] || {};
-    const def = BP_DEFAULTS[p] || {};
-    return `<tr class="bp-row" data-part="${p}">
-      <td class="bp-col-head" onclick="toggleBpRow(this)"><div class="bodypart-row-toggle">
-        <span class="bp-status-dot${bp.enabled ? ' on' : ''}" data-part="${p}" aria-hidden="true"></span>
+/* ── BODY PARTS ──
+   Two sections share d.bodyparts: clothes names (Outfit tab) and wear/remove
+   animations (Animations tab). Each has its own status dots, which only look at
+   that section's fields. Both halves still export as a single line per part. */
+function bpHasTime(v) { return v !== '' && v !== null && v !== undefined && !isNaN(v); }
+function bpNamesOn(bp) { return !!(bp.normal || bp.underwear); }
+function bpAnimsOn(bp) { return !!(bp.wear_anim || bp.remove_anim || bpHasTime(bp.wear_time) || bpHasTime(bp.remove_time)); }
+
+function bpHeadCellHTML(p, scope, on) {
+  return `<td class="bp-col-head" onclick="toggleBpRow(this)"><div class="bodypart-row-toggle">
+        <span class="bp-status-dot${on ? ' on' : ''}" data-part="${p}" data-scope="${scope}" aria-hidden="true"></span>
         <span class="part-label">${p}</span>
         <i class="fa-solid fa-chevron-down bp-row-chevron" aria-hidden="true"></i>
-      </div></td>
-      <td class="bp-col-folder" data-label="${esc(t('col_normal'))}"><div class="bp-combo">
-        <input type="text" class="bp-normal" data-part="${p}" data-slot="normal" value="${esc(bp.normal||'')}" placeholder="${esc(def.normal||'')}" autocomplete="off" oninput="updatePartEnabled('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openBpCombo(this,'${p}','normal')}"/>
-        <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('bp_combo_show'))}" onclick="openBpCombo(this,'${p}','normal')"><i class="fa-solid fa-chevron-down"></i></button>
-      </div></td>
-      <td class="bp-col-folder" data-label="${esc(t('col_underwear'))}"><div class="bp-combo">
-        <input type="text" class="bp-underwear" data-part="${p}" data-slot="underwear" value="${esc(bp.underwear||'')}" placeholder="${esc(def.underwear||'')}" autocomplete="off" oninput="updatePartEnabled('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openBpCombo(this,'${p}','underwear')}"/>
-        <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('bp_combo_show'))}" onclick="openBpCombo(this,'${p}','underwear')"><i class="fa-solid fa-chevron-down"></i></button>
-      </div></td>
-      <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}"><input type="text" class="bp-wear-anim" data-part="${p}" value="${esc(bp.wear_anim||'')}"   placeholder="${esc(def.wear_anim||'-')}"        oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}"     placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}"><input type="text" class="bp-rem-anim"  data-part="${p}" value="${esc(bp.remove_anim||'')}" placeholder="${esc(def.remove_anim||'-')}"      oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time"  data-part="${p}" value="${bp.remove_time??''}"   placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      </div></td>`;
+}
+
+function bpTableHTML(partsHelpKey, cols, rows) {
+  const helpIcon = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
+  return `
+        <p class="editor-hint editor-hint-bare bp-hint">
+          <i class="fa-solid fa-circle-info"></i>&nbsp;${t('bodyparts_hint')}
+        </p>
+        <div class="bp-table-wrap">
+          <table class="bodypart-table">
+            <thead><tr>
+              <th class="bp-col-part">${t('enabled_parts')}${helpIcon(partsHelpKey)}</th>
+              ${cols.map(([key, cls]) => `<th class="${cls || ''}">${t(key)}${helpIcon(key + '_help')}</th>`).join('')}
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+}
+
+function renderBodypartNamesSectionHTML(d) {
+  const rows = BODY_PARTS.map(p => {
+    const bp = d.bodyparts[p] || {};
+    const def = BP_DEFAULTS[p] || {};
+    const nameCell = (slot, labelKey) => `<td data-label="${esc(t(labelKey))}"><div class="bp-combo">
+        <input type="text" class="bp-${slot}" data-part="${p}" data-slot="${slot}" value="${esc(bp[slot]||'')}" placeholder="${esc(def[slot]||'')}" autocomplete="off" oninput="updatePartEnabled('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openBpCombo(this,'${p}','${slot}')}"/>
+        <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('bp_combo_show'))}" onclick="openBpCombo(this,'${p}','${slot}')"><i class="fa-solid fa-chevron-down"></i></button>
+      </div></td>`;
+    return `<tr class="bp-row" data-part="${p}">
+      ${bpHeadCellHTML(p, 'names', bpNamesOn(bp))}
+      ${nameCell('normal', 'col_normal')}
+      ${nameCell('underwear', 'col_underwear')}
     </tr>`;
   }).join('');
 
-  const helpIcon = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
-
   return `
-    <div class="section section-wide" id="sec_bodyparts" data-tab="outfit animations">
+    <div class="section section-wide" id="sec_bodyparts" data-tab="outfit">
       <div class="section-header" onclick="toggleSection('sec_bodyparts')">
         <i class="fa-solid fa-person section-icon"></i>
-        <span class="section-label"><span id="bodypartsLabelText">${t('sec_bodyparts')}</span>${sectionHelp('sec_bodyparts_help')}</span>
+        <span class="section-label">${t('sec_bodyparts_names')}${sectionHelp('sec_bodyparts_names_help')}</span>
+        <i class="fa-solid fa-chevron-down section-chevron"></i>
+      </div>
+      <div class="section-body">${bpTableHTML('enabled_parts_names_help', [['col_normal'], ['col_underwear']], rows)}
+      </div>
+    </div>`;
+}
+
+// The animations_enabled toggle plus the per-part wear/remove animations and times.
+function renderAnimationsSectionHTML(d) {
+  const rows = BODY_PARTS.map(p => {
+    const bp = d.bodyparts[p] || {};
+    const def = BP_DEFAULTS[p] || {};
+    return `<tr class="bp-row" data-part="${p}">
+      ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp))}
+      <td data-label="${esc(t('col_wear_anim'))}"><input type="text" class="bp-wear-anim" data-part="${p}" value="${esc(bp.wear_anim||'')}" placeholder="${esc(def.wear_anim||'-')}" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      <td data-label="${esc(t('col_rem_anim'))}"><input type="text" class="bp-rem-anim" data-part="${p}" value="${esc(bp.remove_anim||'')}" placeholder="${esc(def.remove_anim||'-')}" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time" data-part="${p}" value="${bp.remove_time??''}" placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+    </tr>`;
+  }).join('');
+
+  return `
+    <div class="section section-wide" id="sec_animations" data-tab="animations">
+      <div class="section-header" onclick="toggleSection('sec_animations')">
+        <i class="fa-solid fa-film section-icon"></i>
+        <span class="section-label">${t('sec_bodyparts_animations')}${sectionHelp('sec_bodyparts_animations_help')}</span>
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        <div class="bp-toolbar">
-          <p class="editor-hint editor-hint-bare">
-            <i class="fa-solid fa-circle-info"></i>&nbsp;${t('bodyparts_hint')}
-          </p>
-          <button type="button" class="bp-anim-toggle${bpAnimColsVisible ? ' active' : ''}" id="bpAnimToggleBtn" data-tab="all" onclick="toggleBpAnimCols()">
-            <i class="fa-solid fa-film"></i>
-            <span id="bpAnimToggleLabel">${t(bpAnimColsVisible ? 'bp_hide_anim' : 'bp_show_anim')}</span>
-            <i class="fa-solid fa-chevron-down bp-anim-chevron"></i>
-          </button>
-        </div>
-        <div class="bp-table-wrap">
-          <table class="bodypart-table${bpAnimColsVisible ? '' : ' bp-anim-collapsed'}">
-            <thead><tr>
-              <th class="bp-col-part">${t('enabled_parts')}${helpIcon('enabled_parts_help')}</th>
-              <th class="bp-col-folder">${t('col_normal')}${helpIcon('col_normal_help')}</th>
-              <th class="bp-col-folder">${t('col_underwear')}${helpIcon('col_underwear_help')}</th>
-              <th class="bp-col-anim">${t('col_wear_anim')}${helpIcon('col_wear_anim_help')}</th>
-              <th class="bp-col-anim bp-col-time">${t('col_wear_time')}${helpIcon('col_wear_time_help')}</th>
-              <th class="bp-col-anim">${t('col_rem_anim')}${helpIcon('col_rem_anim_help')}</th>
-              <th class="bp-col-anim bp-col-time">${t('col_rem_time')}${helpIcon('col_rem_time_help')}</th>
-            </tr></thead>
-            <tbody>${bpRows}</tbody>
-          </table>
-        </div>
+        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
+          <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
+          ${tristateHTML('f-anim', d.animations_enabled)}
+        </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
           <div class="tip-content">${t('footer_hint')}</div>
         </details>
       </div>
     </div>`;
-}
-
-function toggleBpAnimCols() {
-  bpAnimColsVisible = !bpAnimColsVisible;
-  const table = document.querySelector('.bodypart-table');
-  if (table) table.classList.toggle('bp-anim-collapsed', !bpAnimColsVisible);
-  const btn = document.getElementById('bpAnimToggleBtn');
-  if (btn) btn.classList.toggle('active', bpAnimColsVisible);
-  const label = document.getElementById('bpAnimToggleLabel');
-  if (label) label.textContent = t(bpAnimColsVisible ? 'bp_hide_anim' : 'bp_show_anim');
 }
 
 /* ── ADVANCED PARTICLE CONTROLS ──
@@ -1280,7 +1277,7 @@ function refreshParticlesSection() {
   const tmp = document.createElement('div');
   tmp.innerHTML = renderParticlesSectionHTML(d);
   const neo = tmp.firstElementChild;
-  if (!expandedSections['sec_particles']) neo.classList.add('collapsed');
+  neo.classList.toggle('collapsed', !isSectionOpen('sec_particles'));
   neo.classList.toggle('tab-hidden', activeMainTab !== 'all' && activeMainTab !== 'particles');
   old.replaceWith(neo);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
@@ -1359,6 +1356,17 @@ function renderTitleSectionHTML(d) {
             </div>
             <textarea class="f-title-txt" id="titleTextArea" placeholder="♥ My title! ♥ (empty = auto)" style="display:${autoSplit ? 'none' : ''}">${esc((d.title_text||'').replace(/\\n/g, '\n'))}</textarea>
             <div class="title-segments" id="titleSegments" style="display:${autoSplit ? '' : 'none'}">${autoSplit ? segs.map(titleSegmentHTML).join('') : ''}</div>
+            <details class="tip-box">
+              <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('title_tokens_summary')}</summary>
+              <ul>
+                <li><code>{avatar}</code> - ${t('token_avatar')}</li>
+                <li><code>{outfit}</code> - ${t('token_outfit')}</li>
+                <li><code>{range}</code> - ${t('token_range')}</li>
+                <li><code>{me}</code> - ${t('token_me')} (<i class="fa-solid fa-egg" style="font-size:10px;opacity:0.7;"></i>)</li>
+                <li class="wip-row"><code>{access}</code> - ${t('token_access')} ${wip}</li>
+                <li class="wip-row"><code>{toucher}</code> - ${t('token_toucher')} ${wip}</li>
+              </ul>
+            </details>
           </div>
         </div>
         <div style="margin-top:14px;">
@@ -1396,9 +1404,9 @@ function renderTitleSectionHTML(d) {
               </span>
             </label>
           </div>
-          <div class="title-scroll-size-row wip-row" id="titleSeqDurationRow" style="display:${d.title_mode === 'sequential' ? '' : 'none'}">
+          <div class="title-scroll-size-row" id="titleSeqDurationRow" style="display:${d.title_mode === 'sequential' ? '' : 'none'}">
             <div class="title-scroll-field">
-              <label>${t('title_seq_duration')} ${wip}</label>
+              <label>${t('title_seq_duration')}</label>
               <input type="number" class="f-title-seq-duration" min="0.5" max="60" step="0.5" value="${d.title_seq_duration ?? 2}"/>
             </div>
           </div>
@@ -1415,22 +1423,11 @@ function renderTitleSectionHTML(d) {
             <label>${t('title_mode_scroll_size')}</label>
             <input type="number" class="f-title-scroll-size" min="0.1" max="10" step="0.1" value="${d.title_scroll_size ?? 5}"/>
           </div>
-          <div class="title-scroll-field wip-row">
-            <label>${t('title_scroll_length')} ${wip}</label>
-            <input type="number" class="f-title-scroll-length" min="1" max="255" step="1" value="${d.title_scroll_length ?? 20}"/>
+          <div class="title-scroll-field">
+            <label>${t('title_scroll_length')}</label>
+            <input type="number" class="f-title-scroll-length" min="1" max="255" step="1" value="${d.title_scroll_length ?? 5}"/>
           </div>
         </div>
-        <details class="tip-box" style="margin-top:12px;">
-          <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('title_tokens_summary')}</summary>
-          <ul>
-            <li><code>{avatar}</code> - ${t('token_avatar')}</li>
-            <li><code>{outfit}</code> - ${t('token_outfit')}</li>
-            <li><code>{range}</code> - ${t('token_range')}</li>
-            <li><code>{me}</code> - ${t('token_me')} (<i class="fa-solid fa-egg" style="font-size:10px;opacity:0.7;"></i>)</li>
-            <li class="wip-row"><code>{access}</code> - ${t('token_access')} ${wip}</li>
-            <li class="wip-row"><code>{toucher}</code> - ${t('token_toucher')} ${wip}</li>
-          </ul>
-        </details>
       </div>
     </div>`;
 }
@@ -1494,7 +1491,7 @@ function renderBiographySectionHTML(d) {
               <i class="fa-regular fa-face-smile"></i>
             </button>
           </div>
-          <textarea class="f-bio" placeholder="${t('biography_ph')}" style="min-height:100px;" oninput="updateBioCounter(this)">${esc((d.biography||'').replace(/\\n/g, '\n'))}</textarea>
+          <textarea class="f-bio" placeholder="${t('biography_ph')}" style="min-height:200px;" oninput="updateBioCounter(this)">${esc((d.biography||'').replace(/\\n/g, '\n'))}</textarea>
           <div class="bio-counter-row">
             <div class="toggle-desc" style="margin:0;">${t('biography_desc')}</div>
             <span class="bio-counter" id="bioCounter">${bioByteLen((d.biography||'').replace(/\\n/g,'\n'))} / 1023</span>
@@ -1610,10 +1607,7 @@ function serializeCommands() {
    box already carries a data-tab attribute (set where it's rendered above).
    Switching tabs never re-renders or unmounts anything - it only toggles a
    .tab-hidden class - so saveActiveEditor (which reads every f-* field from
-   the DOM regardless of which tab is open) keeps working unmodified. The
-   Body Parts table is a special case: it's shown in both "outfit" and
-   "animations" (data-tab="outfit animations"), with only its columns
-   swapping between the two via bp-anim-collapsed / bp-folder-collapsed.
+   the DOM regardless of which tab is open) keeps working unmodified.
    ══════════════════════════════════════════════════════════════════════ */
 const MAIN_TABS = [
   ['all',        'tab_all'],
@@ -1638,25 +1632,7 @@ function switchMainTab(tabKey) {
     const tabs = el.dataset.tab.split(' ');
     el.classList.toggle('tab-hidden', tabKey !== 'all' && !tabs.includes(tabKey));
   });
-  const table = editor.querySelector('.bodypart-table');
-  if (table) {
-    if (tabKey === 'outfit') {
-      table.classList.add('bp-anim-collapsed');
-      table.classList.remove('bp-folder-collapsed');
-    } else if (tabKey === 'animations') {
-      table.classList.remove('bp-anim-collapsed');
-      table.classList.add('bp-folder-collapsed');
-    } else {
-      table.classList.remove('bp-folder-collapsed');
-      table.classList.toggle('bp-anim-collapsed', !bpAnimColsVisible);
-    }
-  }
-  const bpLabel = editor.querySelector('#bodypartsLabelText');
-  if (bpLabel) {
-    bpLabel.textContent = tabKey === 'animations' ? t('sec_bodyparts_animations')
-                         : tabKey === 'outfit'     ? t('sec_bodyparts_names')
-                         : t('sec_bodyparts');
-  }
+  applySectionCollapse(editor);
   const bar = document.getElementById('mainTabs');
   if (bar) bar.querySelectorAll('.main-tab').forEach(b => b.classList.toggle('active', b.dataset.tabBtn === tabKey));
 }
@@ -1707,8 +1683,8 @@ function renderEditor(id) {
 
     ${renderOutfitGeneralSectionHTML(d, id, 'outfit', d.tags)}
     ${renderBiographySectionHTML(d)}
-    ${renderAnimToggleSectionHTML(d)}
-    ${renderBodypartsSectionHTML(d)}
+    ${renderBodypartNamesSectionHTML(d)}
+    ${renderAnimationsSectionHTML(d)}
     ${renderParticlesSectionHTML(d)}
     ${renderTitleSectionHTML(d)}
     ${renderSettingsTogglesSectionHTML(d)}
@@ -1716,7 +1692,6 @@ function renderEditor(id) {
 
   </div>`;
 
-  applySectionCollapse(ec);
   initTagWidget(id, 'outfit');
   switchMainTab(activeMainTab);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
@@ -1771,8 +1746,8 @@ function renderGroupEditor(id) {
 
     ${renderOutfitGeneralSectionHTML(d, id, 'group', g.groupTags)}
     ${renderBiographySectionHTML(d)}
-    ${renderAnimToggleSectionHTML(d)}
-    ${renderBodypartsSectionHTML(d)}
+    ${renderBodypartNamesSectionHTML(d)}
+    ${renderAnimationsSectionHTML(d)}
     ${renderParticlesSectionHTML(d)}
     ${renderTitleSectionHTML(d)}
     ${renderSettingsTogglesSectionHTML(d)}
@@ -1780,7 +1755,6 @@ function renderGroupEditor(id) {
 
   </div>`;
 
-  applySectionCollapse(ec);
   initTagWidget(id, 'group');
   switchMainTab(activeMainTab);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
@@ -1788,17 +1762,11 @@ function renderGroupEditor(id) {
 }
 
 function updatePartEnabled(part) {
-  const fields = [
-    document.querySelector(`.bp-normal[data-part="${part}"]`),
-    document.querySelector(`.bp-underwear[data-part="${part}"]`),
-    document.querySelector(`.bp-wear-anim[data-part="${part}"]`),
-    document.querySelector(`.bp-wear-time[data-part="${part}"]`),
-    document.querySelector(`.bp-rem-anim[data-part="${part}"]`),
-    document.querySelector(`.bp-rem-time[data-part="${part}"]`)
-  ];
-  const hasValue = fields.some(f => f && f.value.trim() !== '');
-  const dot = document.querySelector(`.bp-status-dot[data-part="${part}"]`);
-  if (dot) dot.classList.toggle('on', hasValue);
+  const val = cls => (document.querySelector(`.${cls}[data-part="${part}"]`)?.value || '').trim();
+  const setDot = (scope, on) =>
+    document.querySelector(`.bp-status-dot[data-part="${part}"][data-scope="${scope}"]`)?.classList.toggle('on', on);
+  setDot('names', !!(val('bp-normal') || val('bp-underwear')));
+  setDot('anims', !!(val('bp-wear-anim') || val('bp-wear-time') || val('bp-rem-anim') || val('bp-rem-time')));
 }
 
 // Expands/collapses a body-part row into a card on the mobile layout (bodyparts
@@ -1859,19 +1827,22 @@ function closeBpCombo() {
   _bpComboInput = null;
 }
 
-function toggleSection(id) {
-  const collapsed = document.getElementById(id).classList.toggle('collapsed');
-  expandedSections[id] = !collapsed;   // remember so it survives outfit switches / re-renders
+// Sections start folded in the All tab (an overview) and open in every other tab.
+// Whatever the user folds or opens is remembered separately for each of the two
+// cases, so it survives switching outfits, tabs and re-renders.
+function sectionScope() { return activeMainTab === 'all' ? 'all' : 'tab'; }
+function isSectionOpen(id) {
+  const scope = sectionScope();
+  return sectionOpen[scope][id] ?? (scope === 'tab');
 }
 
-// Panels start collapsed to cut visual noise. Once a user opens one it stays open
-// as they browse outfits. Only the top-level sections are tracked here, nested
-// blocks (Advanced, Subparticles) keep their own hardcoded "collapsed" default.
-function applySectionCollapse(container) {
-  container.querySelectorAll('.outfit-editor > .section').forEach(s => {
-    if (expandedSections[s.id]) s.classList.remove('collapsed');
-    else s.classList.add('collapsed');
-  });
+function toggleSection(id) {
+  const collapsed = document.getElementById(id).classList.toggle('collapsed');
+  sectionOpen[sectionScope()][id] = !collapsed;
+}
+
+function applySectionCollapse(editor) {
+  editor.querySelectorAll(':scope > .section').forEach(s => s.classList.toggle('collapsed', !isSectionOpen(s.id)));
 }
 
 function gateColorEnd(startCb) {
@@ -2296,8 +2267,6 @@ function saveActiveEditor() {
   d.title_mode              = get('.f-title-mode-seq') && get('.f-title-mode-seq').checked ? 'sequential'
                              : get('.f-title-mode-scroll') && get('.f-title-mode-scroll').checked ? 'scroll' : null;
   d.title_scroll_size       = get('.f-title-scroll-size') ? (parseFloat(get('.f-title-scroll-size').value) || 5) : 5;
-  // WIP scaffold (not yet read by the HUD, not exported): message duration for
-  // sequential mode and line length for scroll mode. Stored locally only.
   if (get('.f-title-scroll-length')) d.title_scroll_length = parseInt(get('.f-title-scroll-length').value) || d.title_scroll_length;
   if (get('.f-title-seq-duration'))  d.title_seq_duration  = parseFloat(get('.f-title-seq-duration').value) || d.title_seq_duration;
   d.title_color_enabled     = get('.f-title-col-en') ? get('.f-title-col-en').checked : false;

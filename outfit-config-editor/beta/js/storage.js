@@ -59,6 +59,7 @@ function loadFromStorage() {
   } catch(e) {}
   migrateGroups();
   migrateHover();
+  migrateTitleParams();
   return restored;
 }
 
@@ -74,6 +75,21 @@ function migrateHover() {
   outfits.forEach(o => fix(o.data));
   groups.forEach(g => fix(g.data));
   if (changed) saveToStorage();
+}
+
+// One-time migration: scroll length and seconds per message used to be stored but
+// never exported, so every title ran on the HUD defaults (20 characters / 3 s).
+// Titles already using a mode keep that look, the rest take the new default.
+function migrateTitleParams() {
+  const flag = 'subbi_title_params_v1' + KEY_SUFFIX;
+  try { if (localStorage.getItem(flag)) return; } catch (e) { return; }
+  [...outfits, ...groups].forEach(({ data: d }) => {
+    if (!d) return;
+    if ((d.title_scroll_length ?? 20) === 20) d.title_scroll_length = d.title_mode === 'scroll' ? 20 : 5;
+    if (d.title_mode === 'sequential' && (d.title_seq_duration ?? 2) === 2) d.title_seq_duration = 3;
+  });
+  saveToStorage();
+  try { localStorage.setItem(flag, '1'); } catch (e) {}
 }
 
 // One-time migration: legacy outfits carried a free-text "avatar" string instead

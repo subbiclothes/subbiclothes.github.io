@@ -132,7 +132,7 @@ function serializeSettingsBlock(key, d, opts) {
   });
   lines.push('');
   pushBool('title_enabled', d.title_enabled);
-  if (d.title_text) lines.push(`    "title_text": "${encodeTitleText(d.title_text, d.title_mode, d.title_scroll_size).replace(/\n/g, '\\n')}",`);
+  if (d.title_text) lines.push(`    "title_text": "${encodeTitleText(d).replace(/\n/g, '\\n')}",`);
   if (d.title_color_enabled) lines.push(`    "title_color": "${encodeColorForOutput(d.title_color)}",`);
   if (d.biography) lines.push(`    "biography": "${d.biography.replace(/\n/g, '\\n')}",`);
   if (d.commands && d.commands.trim()) lines.push(`    "commands": "${d.commands.trim().replace(/"/g, '')}",`);
@@ -202,7 +202,7 @@ const PASTE_CATEGORY_FIELDS = {
               'particles_emissive','particles_follow','particles_count','particles_rate','particles_life'],
   subparticles: ['subparticles_enabled','subparticles_texture',
               'subparticles_color_enabled','subparticles_color'],   // subLayers (incl. Sub 1's own extra params) handled below
-  title:     ['title_enabled','title_text','title_mode','title_scroll_size',
+  title:     ['title_enabled','title_text','title_mode','title_scroll_size','title_scroll_length','title_seq_duration',
               'title_color_enabled','title_color'],
   biography: ['biography'],
   commands:  ['commands'],

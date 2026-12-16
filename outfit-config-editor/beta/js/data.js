@@ -504,8 +504,8 @@ const DEFAULT_OUTFIT = () => ({
   title_text: '',
   title_mode: null,
   title_scroll_size: 5,
-  title_scroll_length: 20,   // WIP scaffold, not exported yet
-  title_seq_duration: 2,     // WIP scaffold, not exported yet
+  title_scroll_length: 5,    // visible characters (the HUD uses 20 when omitted)
+  title_seq_duration: 2,     // seconds per message (the HUD uses 3 when omitted)
   title_auto_split: false,
   title_color_enabled: false,
   title_color: '<1.0, 1.0, 1.0>',

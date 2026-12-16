@@ -14,10 +14,9 @@ let groupDeleteClickGroupId = null;
 let groupDeleteClickCount = 0;
 let groupByGroup = true;
 let compactSidebar = false;
-let bpAnimColsVisible = false;
 let tagColors = {};
 let favColors = [];   // up to 10 saved colour swatches (global quick palette)
-let expandedSections = {};   // section id -> true when the user has opened it (default: all collapsed)
+let sectionOpen = { all: {}, tab: {} };   // section id -> open, once the user toggles it (defaults: see isSectionOpen)
 let activeParticleLayer = 0; // which particle layer is being edited (0 = Principal, 1-4 = Sub 1-4)
 let particleView = 'basic';  // 'basic' | 'advanced' view of the Particles panel
 let activeMainTab = 'outfit'; // 'outfit' | 'title' | 'animations' | 'particles' | 'settings' | 'all'

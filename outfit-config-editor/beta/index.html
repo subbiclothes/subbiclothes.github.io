@@ -40,6 +40,9 @@
       <button class="active" onclick="setLang('en')" id="btn-en">EN</button>
       <button onclick="setLang('es')" id="btn-es">ES</button>
     </div>
+    <button class="btn btn-ghost oce-header-btn" onclick="openHelp()">
+      <i class="fa-solid fa-circle-question"></i> <span data-t="help">Help</span>
+    </button>
     <button class="btn btn-ghost oce-header-btn" id="headerLoadBtn" onclick="openUpload()">
       <i class="fa-solid fa-upload"></i> <span data-t="load">Load</span>
     </button>
@@ -51,6 +54,9 @@
     </button>
   </div>
   <div class="header-mobile-menu" id="headerMobileMenu">
+    <button class="btn btn-ghost" onclick="openHelp();closeHeaderMenu();">
+      <i class="fa-solid fa-circle-question"></i> <span data-t="help">Help</span>
+    </button>
     <button class="btn btn-ghost" onclick="openUpload();closeHeaderMenu();">
       <i class="fa-solid fa-upload"></i> <span data-t="load">Load</span>
     </button>
@@ -332,6 +338,17 @@
   </div>
 </div>
 
+<!-- HELP MODAL (content: i18n/help.js, built by openHelp in modals.js) -->
+<div class="modal-overlay" id="helpModal">
+  <div class="modal modal-help">
+    <h3 data-t="help_title">HELP</h3>
+    <div class="help-body" id="helpBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('helpModal')" data-t="close">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- OUTPUT MODAL -->
 <div class="modal-overlay" id="outputModal">
   <div class="modal modal-export">
@@ -392,6 +409,7 @@
 
 <!-- Scripts: load order matters - dependencies first -->
 <script src="i18n/strings.js"></script>
+<script src="i18n/help.js"></script>
 <script src="js/data.js"></script>
 <script src="js/state.js"></script>
 <script src="js/storage.js"></script>
