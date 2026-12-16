@@ -524,9 +524,9 @@ function advRadiusHTML(val, def) {
 // A WIP motion param (gravity / amount / speed) styled exactly like the life-curve
 // rows (slider + number + reset + min/max/def legend). `locked` greys it when the
 // current mode controls that value.
-function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locked) {
+function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locked, wipCls) {
   const v = (val === null || val === undefined || isNaN(val)) ? def : val;
-  return `<div class="adv-row adv-row-single wip-row${locked ? ' nwy-locked' : ''}" data-prop="${prop}">
+  return `<div class="adv-row adv-row-single${wipCls}${locked ? ' nwy-locked' : ''}" data-prop="${prop}">
     <div class="adv-row-head"><span class="adv-row-title">${t(titleKey)}</span><span class="adv-row-hint">${t(hintKey)}</span></div>
     <div class="adv-row-body">${advCtl(prop, cls, v, def, min, max, step, '')}</div>
   </div>`;
@@ -545,8 +545,7 @@ function advPreviewPanelHTML(d) {
   const mainChip = `<label class="adv-prev-chip adv-prev-chip-main"><input type="checkbox" value="0" ${previewLayers.has(0) ? 'checked' : ''} onchange="togglePreviewLayer(this)"/>${esc(layerName(0))}</label>`;
   let subChips = '';
   for (let i = 1; i < PART_LAYER_COUNT; i++) {
-    const nwy = i >= 2 ? ' wip-row' : '';
-    subChips += `<label class="adv-prev-chip${nwy}"><input type="checkbox" value="${i}" ${previewLayers.has(i) ? 'checked' : ''} onchange="togglePreviewLayer(this)"/>${esc(layerName(i))}</label>`;
+    subChips += `<label class="adv-prev-chip"><input type="checkbox" value="${i}" ${previewLayers.has(i) ? 'checked' : ''} onchange="togglePreviewLayer(this)"/>${esc(layerName(i))}</label>`;
   }
   return `<div class="adv-preview-combined" id="advCombinedPreview">
       <i class="fa-solid fa-person adv-person" aria-hidden="true"></i>
@@ -554,7 +553,7 @@ function advPreviewPanelHTML(d) {
     </div>
     <div class="adv-preview-layers">${mainChip}<div class="adv-prev-grid">${subChips}</div></div>
     <div class="adv-preview-note"><i class="fa-solid fa-triangle-exclamation"></i> ${t('adv_preview_note')}</div>
-    <div class="adv-side-toggles wip-row">
+    <div class="adv-side-toggles${layerFieldWorks(activeParticleLayer, 'emissive') ? '' : ' wip-row'}">
       <div class="toggle-row"><div><div class="toggle-label">${t('part_emissive')}</div><div class="toggle-desc">${t('part_emissive_desc')}</div></div>${tristateHTML('f-part-emissive', lay.emissive)}</div>
       <div class="toggle-row"><div><div class="toggle-label">${t('part_follow')}</div><div class="toggle-desc">${followLocked ? t('part_follow_mode') : t('part_follow_desc')}</div></div><div class="tristate-lock${followLocked ? ' locked' : ''}">${tristateHTML('f-part-follow', followVal)}</div></div>
     </div>`;
@@ -826,11 +825,10 @@ function applyParticleScript() {
 
 /* ══════════════════════════════════════════════════════════════════════
    PARTICLE LAYERS  (Principal + Sub 1-4)
-   Every layer exposes the same option set. Only what the HUD reads today is
-   exported: Principal -> particles_*, Sub 1 -> subparticles_* (enabled/texture/
-   colour). Everything else (Sub 2-4, and the pattern/accel/speed/emissive/follow/
-   count/rate/life params on every layer) is a WIP scaffold kept locally, hidden
-   unless the page is opened with ?wip. One layer is edited at a time, reusing the
+   Every layer exposes the same option set, exported as one compact line each
+   (pt_/sp1_/sp2_particles). Subparticle layers show every option. On the Principal
+   layer the pattern/accel/speed/emissive/follow/count/rate/life params are still
+   hidden unless the page is opened with ?wip. One layer is edited at a time, reusing the
    f-part-* classes, so switching layer saves then repaints the section.
    ══════════════════════════════════════════════════════════════════════ */
 const PART_LAYER_COUNT = 3;   // Principal + Sub 1-2
@@ -864,11 +862,11 @@ function partMode(v) { return PART_MODES[v || ''] || PART_MODES['']; }
 function onModeChange() { saveActiveEditor(); refreshParticlesSection(); }
 function layerName(i) { return i === 0 ? t('part_layer_principal') : t('part_layer_sub') + ' ' + i; }
 
-// Does the HUD read this field for this layer today? Everything else is WIP.
+// Is this field visible without ?wip? Subparticle layers show the full set. On the
+// Principal layer the emission/motion params are still WIP.
 function layerFieldWorks(i, field) {
-  if (i === 0) return !['pattern','accel','speed','emissive','follow','count','rate','life'].includes(field);
-  if (i === 1) return ['enabled','texture','colStart'].includes(field);
-  return false;   // Sub 2-4: nothing reaches the HUD yet
+  if (i > 0) return true;
+  return !['pattern','accel','speed','emissive','follow','count','rate','life'].includes(field);
 }
 
 // A uniform view of one layer's data, pulling each field from its real home.
@@ -1138,19 +1136,19 @@ function renderLayerControls(d, i, mode) {
     <div class="part-timing-row">
       <div class="form-group${wc('duration')}"><label>${t('particles_duration')}${wb('duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="4" step="1" min="0"/></div>
       ${adv
-        ? `<div class="form-group wip-row"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="0.3" step="0.05" min="0"/></div>
-           <div class="form-group wip-row"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="3" step="0.5" min="0"/></div>`
-        : `<div class="form-group wip-row"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
+        ? `<div class="form-group${wc('rate')}"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="0.3" step="0.05" min="0"/></div>
+           <div class="form-group${wc('life')}"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="3" step="0.5" min="0"/></div>`
+        : `<div class="form-group${wc('pattern')}"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
     </div>`;
 
   if (adv) {
     html += `
-    <div class="form-group wip-row part-mode-field"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
+    <div class="form-group part-mode-field${wc('pattern')}"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
     <div class="adv-motion-grid">
       <div class="${wc('radius').trim()}">${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
-      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked)}
-      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, 10, 1, 50, 1, false)}
-      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, 1, 0, 3, 0.1, false)}
+      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked, wc('accel'))}
+      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, 10, 1, 50, 1, false, wc('count'))}
+      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, 1, 0, 3, 0.1, false, wc('speed'))}
     </div>
     <p class="editor-hint editor-hint-bare" style="margin:16px 0 10px;"><i class="fa-solid fa-circle-info"></i>&nbsp;${t('adv_intro')}</p>
     <div class="adv-grid">
@@ -1165,8 +1163,7 @@ function renderLayerControls(d, i, mode) {
 function layerTabs() {
   let out = '';
   for (let i = 0; i < PART_LAYER_COUNT; i++) {
-    const nwy = i >= 2 ? ' wip-row' : '';
-    out += `<button type="button" class="part-layer-tab${i === activeParticleLayer ? ' active' : ''}${nwy}" onclick="selectParticleLayer(${i})">${esc(layerName(i))}</button>`;
+    out += `<button type="button" class="part-layer-tab${i === activeParticleLayer ? ' active' : ''}" onclick="selectParticleLayer(${i})">${esc(layerName(i))}</button>`;
   }
   return out;
 }
@@ -1174,9 +1171,8 @@ function layerTabs() {
 function layerAccordion(d) {
   let out = '';
   for (let i = 0; i < PART_LAYER_COUNT; i++) {
-    const nwy = i >= 2 ? ' wip-row' : '';
     const open = i === activeParticleLayer;
-    out += `<div class="part-layer-acc${open ? ' open' : ''}${nwy}">
+    out += `<div class="part-layer-acc${open ? ' open' : ''}">
       <div class="part-layer-acc-head" onclick="selectParticleLayer(${i})">
         <i class="fa-solid fa-chevron-${open ? 'down' : 'right'} part-layer-acc-chev"></i>
         <span class="part-layer-acc-name">${esc(layerName(i))}</span>
