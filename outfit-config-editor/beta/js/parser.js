@@ -271,12 +271,14 @@ function parseSettingsBlock(obj, d) {
     d.subparticles_color_enabled = true;
   }
 
-  // New compact per-layer format (pt_/sp1_/sp2_particles, 2026-12-12) - takes over
-  // from whatever the legacy particles_*/subparticles_* keys above set, field by
-  // field (an empty slot in the compact line just leaves that field untouched).
-  if (obj.pt_particles !== undefined)  layerSet(d, 0, parseLayerCompactString(obj.pt_particles));
-  if (obj.sp1_particles !== undefined) layerSet(d, 1, parseLayerCompactString(obj.sp1_particles));
-  if (obj.sp2_particles !== undefined) layerSet(d, 2, parseLayerCompactString(obj.sp2_particles));
+  // Compact per-layer format (pt_ / sp1_ / sp2_) - takes over from whatever the
+  // legacy particles_*/subparticles_* keys above set, field by field (an empty slot
+  // in the compact line just leaves that field untouched). The *_particles names
+  // are the earlier spelling of these keys, still read so older exports load.
+  ['pt_', 'sp1_', 'sp2_'].forEach((key, i) => {
+    const line = obj[key] !== undefined ? obj[key] : obj[key + 'particles'];
+    if (line !== undefined) layerSet(d, i, parseLayerCompactString(line));
+  });
 
   if (obj.title_enabled !== undefined) d.title_enabled = obj.title_enabled;
   if (obj.title_text !== undefined) {

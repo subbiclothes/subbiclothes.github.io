@@ -126,7 +126,7 @@ function serializeSettingsBlock(key, d, opts) {
   // per the HUD's pt_/sp1_/sp2_ format (2026-12-12). Empty slots inside that line
   // already mean "no override" - see layerExportString - so here we only skip the
   // whole key when the layer has nothing on it at all.
-  [['pt_particles', 0], ['sp1_particles', 1], ['sp2_particles', 2]].forEach(([key, i]) => {
+  [['pt_', 0], ['sp1_', 1], ['sp2_', 2]].forEach(([key, i]) => {
     const line = layerExportString(d, i);
     if (line.split(';').some(f => f !== '')) lines.push(`    "${key}": "${line}",`);
   });

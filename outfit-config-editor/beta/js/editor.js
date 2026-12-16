@@ -826,7 +826,7 @@ function applyParticleScript() {
 /* ══════════════════════════════════════════════════════════════════════
    PARTICLE LAYERS  (Principal + Sub 1-4)
    Every layer exposes the same option set, exported as one compact line each
-   (pt_/sp1_/sp2_particles). Subparticle layers show every option. On the Principal
+   (pt_/sp1_/sp2_). Subparticle layers show every option. On the Principal
    layer the pattern/accel/speed/emissive/follow/count/rate/life params are still
    hidden unless the page is opened with ?wip. One layer is edited at a time, reusing the
    f-part-* classes, so switching layer saves then repaints the section.
@@ -976,7 +976,7 @@ function saveActiveLayer(d) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════
-   COMPACT LAYER EXPORT/IMPORT  (pt_particles / sp1_particles / sp2_particles)
+   COMPACT LAYER EXPORT/IMPORT  (pt_ / sp1_ / sp2_)
    Spec from the HUD side (2026-12-12): one line per layer, 16 ";"-separated
    fields in a fixed order. An empty slot means "no override, use the HUD's
    own default" - we never invent a value for a field the user never touched,
