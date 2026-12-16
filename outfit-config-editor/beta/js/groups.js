@@ -141,4 +141,5 @@ function selectGroup(id) {
   activeId = id;
   renderSidebar();
   renderGroupEditor(id);
+  if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
 }

@@ -67,6 +67,25 @@ header {
 }
 .header-actions { display: flex; gap: 10px; align-items: center; }
 
+/* Hamburger + dropdown: hidden until the mobile breakpoint collapses Load/Export into it */
+.header-hamburger {
+  display: none;
+  background: none; border: 1px solid var(--border-dim); border-radius: var(--radius);
+  color: var(--text-muted); font-size: 16px; cursor: pointer;
+  width: 36px; height: 36px; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: color .15s, border-color .15s;
+}
+.header-hamburger:hover { color: var(--text-bright); border-color: var(--border); }
+.header-mobile-menu {
+  display: none; position: absolute; top: 68px; right: 16px; z-index: 150;
+  flex-direction: column; gap: 6px; padding: 8px;
+  background: var(--bg-panel); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: 0 8px 28px rgba(0,0,0,.6);
+  min-width: 160px;
+}
+.header-mobile-menu.open { display: flex; }
+.header-mobile-menu .btn { justify-content: center; }
+
 /* ── BUTTONS ── */
 .btn {
   font-family: 'Rajdhani', sans-serif; font-weight: 600;
@@ -124,6 +143,16 @@ header {
 .sidebar-resizer:hover,
 .sidebar.resizing .sidebar-resizer { background: var(--pink-dim); }
 
+/* Close button for the mobile "browse outfits" full-screen overlay (hidden
+   outside that state - see .sidebar-mobile-open in the RESPONSIVE section). */
+.sidebar-mobile-close {
+  display: none; position: absolute; top: 10px; right: 10px; z-index: 5;
+  width: 32px; height: 32px; align-items: center; justify-content: center;
+  background: var(--bg-hover); border: 1px solid var(--border-dim); border-radius: 50%;
+  color: var(--text-muted); cursor: pointer; font-size: 14px;
+}
+.sidebar-mobile-close:hover { color: var(--pink); border-color: var(--border); }
+
 /* Dragged narrow enough → collapse: hide everything, leave only the vertical
    label. We hide the whole header (not its children) because the toolbar / Add
    rows carry inline `display:flex`, which would otherwise beat a `display:none`
@@ -145,6 +174,9 @@ header {
 }
 .sidebar-collapsed-rail .rail-btn i { font-size: 15px; }
 .sidebar-collapsed-rail .rail-btn:hover { color: var(--pink); border-color: var(--border); }
+/* "Browse outfits" popup is a mobile-only affordance (desktop/medium can just
+   drag the sidebar back open) - hidden until the mobile breakpoint below. */
+.rail-browse-btn { display: none; }
 
 /* Vertical "OUTFITS" label shown only when collapsed */
 .sidebar-collapsed-label {
@@ -219,6 +251,7 @@ header {
   font-family: 'Share Tech Mono', monospace; font-size: 12px;
   letter-spacing: 1.5px; color: var(--text-dim);
 }
+.version-tag-lines { display: flex; align-items: center; gap: 5px; }
 
 /* ── SEARCH ── */
 .search-wrap { position: relative; }
@@ -307,10 +340,15 @@ emoji-picker {
 .add-many-toggle:hover { color: var(--text-muted); border-color: var(--border-dim); }
 .add-many-toggle.active { color: var(--pink); border-color: var(--pink); }
 
+/* ── HEADER LOGO (this page only - header.css is shared site-wide) ──
+   Flush the title's top edge with the S icon's top edge instead of the
+   shared header's default vertical centering (which centers the icon
+   against the full 3-line wordmark block, pushing the title above it). */
+.site-logo { align-items: flex-start; }
+
 /* ── TEST / SANDBOX ENVIRONMENT BADGE ──
    Kept small so it adds as little extra height as possible to the wordmark
-   block - .site-logo centers the icon against that block's full height, so a
-   bigger badge pushes the title further above the icon's top edge. */
+   block below the title. */
 .test-env-badge {
   display: inline-block;
   margin-left: 8px;
@@ -385,7 +423,7 @@ emoji-picker {
    for the toolbar, and collapse the Add buttons to icon-only so both still fit. */
 .sidebar.sidebar-narrow .sidebar-header { padding: 12px 8px; gap: 8px; }
 .sidebar.sidebar-narrow .sidebar-title { display: none; }
-.sidebar.sidebar-narrow .sidebar-title-row { justify-content: center; }
+.sidebar.sidebar-narrow .sidebar-title-row { justify-content: flex-end; }
 .sidebar.sidebar-narrow #sidebarToolbar { gap: 4px; }
 .sidebar.sidebar-narrow .sidebar-add-row .btn { padding: 6px 8px; }
 .sidebar.sidebar-narrow .sidebar-add-row .btn span { display: none; }
@@ -395,6 +433,16 @@ emoji-picker {
 .main {
   flex: 1; overflow-y: auto; padding: 28px;
   background: var(--bg-deep); position: relative;
+}
+/* On wide screens, the header's rightmost element is Export - but its right
+   edge sits further right than Load's. Give .main extra right padding so the
+   editor content (incl. the title-row action buttons) lines up with Load's
+   edge instead of stretching all the way to Export's / the viewport edge.
+   --main-right-inset is measured in init.js (Load button's actual rendered
+   edge, which varies with language/font) - the 150px is only a pre-JS/no-JS
+   fallback. */
+@media (min-width: 1001px) {
+  .main { padding-right: var(--main-right-inset, 150px); }
 }
 .empty-state {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -406,18 +454,28 @@ emoji-picker {
 .empty-state .hint { font-family: 'Rajdhani', sans-serif; font-size: 15px; letter-spacing: 1px; }
 
 /* ── OUTFIT EDITOR ──
-   Single column, one panel at a time, but wide so the action panels use the
-   horizontal space instead of leaving a big right-hand gutter. */
-.outfit-editor { max-width: 1400px; }
+   Single column, one panel at a time. No max-width: it fills .main's full
+   available width so the title-row action buttons line up with the header's
+   Load/Export edge on wide screens instead of stopping short of it. */
+.outfit-editor { max-width: none; }
+/* flex-wrap so the actions drop to their own (right-aligned) line rather than
+   crushing the name down to a couple of characters whenever the row doesn't
+   have room for both - happens at plenty of in-between widths the explicit
+   breakpoints below don't cover (e.g. ~1000-1300px with the default sidebar). */
 .editor-title-row {
-  display: flex; align-items: center; gap: 16px; margin-bottom: 24px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 24px;
   padding-bottom: 16px; border-bottom: 1px solid var(--border-dim);
 }
+.editor-title-main { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 260px; }
+.editor-title-main > div { min-width: 0; }
+.editor-title-actions { display: flex; gap: 8px; margin-left: auto; flex: 0 0 auto; flex-wrap: wrap; }
 .editor-title {
   font-family: 'Orbitron', monospace; font-size: 18px; font-weight: 600;
   color: var(--pink); letter-spacing: 2px;
+  display: flex; align-items: center; gap: 4px; min-width: 0;
 }
-.editor-subtitle { font-size: 16px; color: var(--text-dim); }
+.editor-title-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.editor-subtitle { font-size: 16px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ── MAIN TABS (Outfit / Title / Animations / Particles / Settings / All) ──
    Purely visual: switching tabs toggles .tab-hidden on the sections carrying
@@ -537,8 +595,7 @@ textarea { resize: vertical; min-height: 60px; }
 .bodypart-table.bp-anim-collapsed .bp-col-anim { display: none; }
 .bodypart-table.bp-folder-collapsed .bp-col-folder { display: none; }
 .bodypart-table .bp-col-part { width: 150px; }
-.bodypart-table .bp-col-time { width: 120px; }
-.bodypart-table th.bp-col-time { white-space: nowrap; }
+.bodypart-table .bp-col-time { width: 82px; }
 
 /* Toolbar row: hint on the left, animation toggle on the right */
 .bp-toolbar {
@@ -601,6 +658,9 @@ textarea { resize: vertical; min-height: 60px; }
   background: var(--pink); border-color: var(--pink);
   box-shadow: 0 0 6px var(--pink);
 }
+/* Per-row expand chevron: only meaningful once the mobile breakpoint turns
+   each row into a tap-to-expand card (see RESPONSIVE section below). */
+.bp-row-chevron { display: none; }
 
 /* ── BODY-PART NAME COMBOBOX (custom, opens only from the arrow) ── */
 .bp-combo { display: flex; align-items: stretch; gap: 2px; width: 100%; }
@@ -1259,11 +1319,103 @@ body.no-wip .wip-row { display: none !important; }
   color: var(--pink); margin-top: 7px; letter-spacing: 0.5px;
 }
 
-/* ── RESPONSIVE ── */
-@media(max-width: 680px) {
-  .sidebar { width: 200px; min-width: 200px; }
+/* ── RESPONSIVE ──
+   Two breakpoints, independent of the manual sidebar drag-resize (sidebar.js):
+   the viewport-driven rules below use !important to win over the inline width
+   that applySidebarWidth() sets, because a small window needs the compact
+   layout regardless of what width the user last dragged to on a bigger one. */
+
+/* MEDIUM: sidebar auto-compacts to the same look as a manually-dragged narrow
+   sidebar (icon-only Add buttons, no "Outfits" title); outfit action buttons
+   become an equal-size 2-column grid instead of one wide row; version number
+   splits onto two lines; main tabs become a balanced 3x2 grid instead of
+   5-small-+-1-huge; the bodyparts table turns into tap-to-expand cards (a
+   rigid 7-column table has no room to breathe once the sidebar eats part of
+   the width, even with the column-width trims below). */
+@media (max-width: 1000px) {
+  .sidebar { width: 210px !important; min-width: 210px !important; }
+  .sidebar-header { padding: 12px 8px; gap: 8px; }
+  .sidebar-title { display: none; }
+  .sidebar-title-row { justify-content: flex-end; }
+  #sidebarToolbar { gap: 4px; }
+  .sidebar-add-row .btn { padding: 6px 8px; }
+  .sidebar-add-row .btn span { display: none; }
+  .sidebar-add-row .btn i { font-size: 15px; }
+
+  .editor-title-actions {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; width: auto; max-width: 320px;
+  }
+  .editor-title-actions .btn { width: 100%; justify-content: center; }
+
+  .version-tag-lines { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.3; }
+
+  .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .main-tab { flex: none; }
+
   .form-grid { grid-template-columns: 1fr; }
+
+  /* Bodyparts table -> stacked, tap-to-expand cards (one per part) */
+  .bp-table-wrap { overflow-x: visible; }
   .bodypart-table { font-size: 13px; }
+  .bodypart-table, .bodypart-table tbody { display: block; width: 100%; }
+  .bodypart-table thead { display: none; }
+  .bodypart-table tr.bp-row {
+    display: block; margin-bottom: 8px;
+    border: 1px solid var(--border-dim); border-radius: var(--radius);
+    background: var(--bg-input); overflow: hidden;
+  }
+  .bodypart-table tr.bp-row td { display: block; width: auto; border-bottom: none; padding: 9px 12px; }
+  .bodypart-table tr.bp-row td.bp-col-head { cursor: pointer; background: var(--bg-hover); padding: 10px 12px; }
+  .bodypart-row-toggle { width: 100%; }
+  .bp-row-chevron { display: inline-block; margin-left: auto; font-size: 11px; color: var(--text-dim); transition: transform .2s; }
+  .bp-row-open .bp-row-chevron { transform: rotate(180deg); }
+  .bodypart-table tr.bp-row:not(.bp-row-open) td:not(.bp-col-head) { display: none; }
+  .bodypart-table td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 4px;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
+  }
+}
+
+/* SMALL / MOBILE: sidebar fully collapses to the icon rail (drag handle and
+   "expand" shortcut hidden - there's no room to usefully widen it here, use
+   the browse button instead, see .sidebar-mobile-open below); header's
+   Load/Export fold into a hamburger menu; outfit title stacks above its
+   (full-width) action grid so the name keeps one line. */
+@media (max-width: 640px) {
+  .oce-header-btn { display: none; }
+  .header-hamburger { display: inline-flex; }
+  header { padding: 0 14px; }
+
+  .sidebar-resizer { display: none; }
+  .sidebar { width: 56px !important; min-width: 56px !important; }
+  .sidebar-header, .outfit-list, .sidebar-footer { display: none; }
+  .sidebar-collapsed-rail {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; padding: 12px 0 6px; border-bottom: 1px solid var(--border-dim);
+  }
+  .sidebar-collapsed-rail .rail-expand-btn { display: none; }
+  .rail-browse-btn { display: inline-flex; }
+  .sidebar-collapsed-label { display: flex; flex: 1; align-items: center; justify-content: center; }
+
+  /* Browse button opens the real sidebar (with its full outfit list, search,
+     sort, everything) as a full-screen overlay - see .sidebar-mobile-open. */
+  .sidebar.sidebar-mobile-open {
+    position: fixed; inset: 0; z-index: 180;
+    width: 100vw !important; min-width: 100vw !important; height: 100vh;
+  }
+  .sidebar.sidebar-mobile-open .sidebar-header { display: flex !important; padding-top: 44px; }
+  .sidebar.sidebar-mobile-open .outfit-list,
+  .sidebar.sidebar-mobile-open .sidebar-footer { display: block !important; }
+  .sidebar.sidebar-mobile-open .sidebar-collapsed-rail,
+  .sidebar.sidebar-mobile-open .sidebar-collapsed-label { display: none !important; }
+  .sidebar.sidebar-mobile-open .sidebar-mobile-close { display: flex; }
+
+  .main { padding: 16px; }
+
+  .editor-title-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .editor-title-main { flex-basis: auto; min-width: 0; }
+  .editor-title-actions { width: 100%; max-width: none; margin-left: 0; }
 }
 
 /* ── TAG WIDGET ── */

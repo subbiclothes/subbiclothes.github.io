@@ -405,22 +405,23 @@ function renderBodypartsSectionHTML(d) {
     const bp = d.bodyparts[p] || {};
     const def = BP_DEFAULTS[p] || {};
     return `<tr class="bp-row" data-part="${p}">
-      <td><div class="bodypart-row-toggle">
+      <td class="bp-col-head" onclick="toggleBpRow(this)"><div class="bodypart-row-toggle">
         <span class="bp-status-dot${bp.enabled ? ' on' : ''}" data-part="${p}" aria-hidden="true"></span>
         <span class="part-label">${p}</span>
+        <i class="fa-solid fa-chevron-down bp-row-chevron" aria-hidden="true"></i>
       </div></td>
-      <td class="bp-col-folder"><div class="bp-combo">
+      <td class="bp-col-folder" data-label="${esc(t('col_normal'))}"><div class="bp-combo">
         <input type="text" class="bp-normal" data-part="${p}" data-slot="normal" value="${esc(bp.normal||'')}" placeholder="${esc(def.normal||'')}" autocomplete="off" oninput="updatePartEnabled('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openBpCombo(this,'${p}','normal')}"/>
         <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('bp_combo_show'))}" onclick="openBpCombo(this,'${p}','normal')"><i class="fa-solid fa-chevron-down"></i></button>
       </div></td>
-      <td class="bp-col-folder"><div class="bp-combo">
+      <td class="bp-col-folder" data-label="${esc(t('col_underwear'))}"><div class="bp-combo">
         <input type="text" class="bp-underwear" data-part="${p}" data-slot="underwear" value="${esc(bp.underwear||'')}" placeholder="${esc(def.underwear||'')}" autocomplete="off" oninput="updatePartEnabled('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openBpCombo(this,'${p}','underwear')}"/>
         <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('bp_combo_show'))}" onclick="openBpCombo(this,'${p}','underwear')"><i class="fa-solid fa-chevron-down"></i></button>
       </div></td>
-      <td class="bp-col-anim"><input type="text" class="bp-wear-anim" data-part="${p}" value="${esc(bp.wear_anim||'')}"   placeholder="${esc(def.wear_anim||'-')}"        oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim bp-col-time"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}"     placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim"><input type="text" class="bp-rem-anim"  data-part="${p}" value="${esc(bp.remove_anim||'')}" placeholder="${esc(def.remove_anim||'-')}"      oninput="updatePartEnabled('${p}')"/></td>
-      <td class="bp-col-anim bp-col-time"><input type="number" class="bp-rem-time"  data-part="${p}" value="${bp.remove_time??''}"   placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}"><input type="text" class="bp-wear-anim" data-part="${p}" value="${esc(bp.wear_anim||'')}"   placeholder="${esc(def.wear_anim||'-')}"        oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}"     placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}"><input type="text" class="bp-rem-anim"  data-part="${p}" value="${esc(bp.remove_anim||'')}" placeholder="${esc(def.remove_anim||'-')}"      oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time"  data-part="${p}" value="${bp.remove_time??''}"   placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
     </tr>`;
   }).join('');
 
@@ -1677,16 +1678,16 @@ function renderEditor(id) {
   ec.innerHTML = `
   <div class="outfit-editor" id="editor_${id}">
     <div class="editor-title-row">
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div class="editor-title-main">
         <button class="favorite-star-toggle ${o.favorite ? 'active' : ''}" onclick="toggleFavorite('${id}')" title="${t(o.favorite ? 'unmark_favorite' : 'mark_favorite')}">
           <i class="fa-${o.favorite ? 'solid' : 'regular'} fa-star"></i>
         </button>
         <div>
-          <div class="editor-title">${esc(groupName(o))} / ${esc(o.name)}<button type="button" class="name-edit-btn" onclick="openRenameModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
-          <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);">"${esc(groupName(o))}/${esc(o.name)}"</div>
+          <div class="editor-title"><span class="editor-title-text">${esc(groupName(o))} / ${esc(o.name)}</span><button type="button" class="name-edit-btn" onclick="openRenameModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
+          <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;">"${esc(groupName(o))}/${esc(o.name)}"</div>
         </div>
       </div>
-      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+      <div class="editor-title-actions">
         <button class="btn btn-ghost btn-sm" onclick="duplicateOutfit('${id}')">
           <i class="fa-solid fa-copy"></i> ${t('btn_duplicate')}
         </button>
@@ -1744,11 +1745,13 @@ function renderGroupEditor(id) {
   ec.innerHTML = `
   <div class="outfit-editor" id="group_editor_${id}">
     <div class="editor-title-row">
-      <div>
-        <div class="editor-title"><i class="fa-solid fa-users" style="font-size:14px;margin-right:6px;"></i>${esc(g.name)}<button type="button" class="name-edit-btn" onclick="openRenameGroupModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
-        <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--text-dim);">${t('group_editor_subtitle').replace('{n}', outfitCount)}</div>
+      <div class="editor-title-main">
+        <div>
+          <div class="editor-title"><span class="editor-title-text"><i class="fa-solid fa-users" style="font-size:14px;margin-right:6px;"></i>${esc(g.name)}</span><button type="button" class="name-edit-btn" onclick="openRenameGroupModal('${id}')" title="${esc(t('rename_tooltip'))}"><i class="fa-solid fa-pen"></i></button></div>
+          <div class="editor-subtitle" style="font-family:'Share Tech Mono',monospace;font-size:11px;">${t('group_editor_subtitle').replace('{n}', outfitCount)}</div>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;">
+      <div class="editor-title-actions">
         <button class="btn btn-ghost btn-sm" onclick="previewGroupConfig('${id}')">
           <i class="fa-solid fa-code"></i> ${t('preview_config')}
         </button>
@@ -1796,6 +1799,13 @@ function updatePartEnabled(part) {
   const hasValue = fields.some(f => f && f.value.trim() !== '');
   const dot = document.querySelector(`.bp-status-dot[data-part="${part}"]`);
   if (dot) dot.classList.toggle('on', hasValue);
+}
+
+// Expands/collapses a body-part row into a card on the mobile layout (bodyparts
+// table becomes block-stacked there - see the @media rules in app.css). A no-op
+// on wider layouts where the table stays a normal table and the class has no effect.
+function toggleBpRow(cell) {
+  cell.closest('.bp-row')?.classList.toggle('bp-row-open');
 }
 
 /* ── BODY-PART NAME COMBOBOX ──

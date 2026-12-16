@@ -11,6 +11,9 @@ function setLang(l) {
     else renderEditor(activeId);
   }
   renderSidebar();
+  // Load/Export button widths shift between languages, which moves Load's
+  // right edge - re-measure the panel alignment (see init.js).
+  if (typeof syncMainRightInset === 'function') syncMainRightInset();
 }
 
 function applyTranslations() {

@@ -40,10 +40,21 @@
       <button class="active" onclick="setLang('en')" id="btn-en">EN</button>
       <button onclick="setLang('es')" id="btn-es">ES</button>
     </div>
-    <button class="btn btn-ghost" onclick="openUpload()">
+    <button class="btn btn-ghost oce-header-btn" id="headerLoadBtn" onclick="openUpload()">
       <i class="fa-solid fa-upload"></i> <span data-t="load">Load</span>
     </button>
-    <button class="btn btn-primary" onclick="generateAll()">
+    <button class="btn btn-primary oce-header-btn" onclick="generateAll()">
+      <i class="fa-solid fa-download"></i> <span data-t="export">Export</span>
+    </button>
+    <button type="button" class="header-hamburger" id="headerHamburgerBtn" onclick="toggleHeaderMenu()" data-t-title="menu" title="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  <div class="header-mobile-menu" id="headerMobileMenu">
+    <button class="btn btn-ghost" onclick="openUpload();closeHeaderMenu();">
+      <i class="fa-solid fa-upload"></i> <span data-t="load">Load</span>
+    </button>
+    <button class="btn btn-primary" onclick="generateAll();closeHeaderMenu();">
       <i class="fa-solid fa-download"></i> <span data-t="export">Export</span>
     </button>
   </div>
@@ -55,6 +66,9 @@
   <!-- SIDEBAR -->
   <div class="sidebar" id="sidebarPanel">
     <div class="sidebar-resizer" id="sidebarResizer" data-t-title="resize_sidebar" title="Drag to resize"></div>
+    <button type="button" class="sidebar-mobile-close" id="sidebarMobileClose" onclick="closeMobileSidebar()" data-t-title="close" title="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
     <div class="sidebar-header">
       <div class="sidebar-title-row">
         <div class="sidebar-title" data-t="outfits_list">Outfits</div>
@@ -84,7 +98,10 @@
       </div>
     </div>
     <div class="sidebar-collapsed-rail">
-      <button class="btn btn-ghost btn-sm rail-btn" onclick="expandSidebar()" title="Expand">
+      <button class="btn btn-ghost btn-sm rail-btn rail-browse-btn" onclick="openMobileSidebar()" data-t-title="browse_outfits" title="Browse outfits">
+        <i class="fa-solid fa-list"></i>
+      </button>
+      <button class="btn btn-ghost btn-sm rail-btn rail-expand-btn" onclick="expandSidebar()" title="Expand">
         <i class="fa-solid fa-angles-right"></i>
       </button>
       <button class="btn btn-ghost btn-sm rail-btn" onclick="openAddModal()" data-t-title="add_outfit" title="Add outfit">
@@ -102,7 +119,7 @@
       </button>
       <div class="version-tag">
         <button class="duck-btn" onclick="duckClick()" tabindex="-1">🦆</button>
-        <span>v2.0.0.0 (DEV-5.2)</span>
+        <span class="version-tag-lines"><span>v2.0.0.0</span><span>(DEV-5.2)</span></span>
       </div>
     </div>
   </div>

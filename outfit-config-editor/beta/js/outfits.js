@@ -143,6 +143,7 @@ function selectOutfit(id) {
   activeId = id;
   renderSidebar();
   renderEditor(id);
+  if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
 }
 
 function duplicateOutfit(id) {

@@ -267,6 +267,8 @@ const I18N = {
     add_existing_tag: "Add an existing tag",
     insert_emoji: "Insert emoji",
     resize_sidebar: "Drag to resize",
+    menu: "Menu",
+    browse_outfits: "Browse outfits",
 
     add_multiple: "add multiple",
     add_multiple_outfit_hint: "Separate outfit names with commas",
@@ -595,6 +597,8 @@ const I18N = {
     add_existing_tag: "Añadir un tag existente",
     insert_emoji: "Insertar emoji",
     resize_sidebar: "Arrastra para redimensionar",
+    menu: "Menú",
+    browse_outfits: "Ver outfits",
 
     add_multiple: "añadir varios",
     add_multiple_outfit_hint: "Separa los nombres de outfit con comas",

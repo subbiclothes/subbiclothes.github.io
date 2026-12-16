@@ -34,11 +34,26 @@ function toggleSearchMode() {
    into a vertical "OUTFITS" label (content hidden). Width is persisted. The
    compact-names view stays a separate manual toggle (btnCompact). */
 const SIDEBAR_WIDTH_KEY = 'subbi_sidebar_width_v1';
-const SIDEBAR_MIN = 44;
+// Floor matches the mobile auto-collapsed rail width (app.css, ≤640px) - manual
+// drag shouldn't be able to go narrower than what the responsive layout itself
+// already considers "fully collapsed".
+const SIDEBAR_MIN = 56;
 const SIDEBAR_MAX = 460;
 const SIDEBAR_COLLAPSE_AT = 130;
 const SIDEBAR_NARROW_AT = 215;
 const SIDEBAR_DEFAULT = 260;
+
+// On a genuinely wide/large screen, a flat 260px default looks stuck/undersized
+// next to all the unused space. Scale the "no saved preference" default with
+// the viewport instead - only used when the user hasn't dragged/expanded the
+// sidebar themselves (see initSidebarResize/onresize below), so it never
+// fights a width the user actually picked.
+function computeResponsiveSidebarDefault() {
+  const w = window.innerWidth;
+  if (w >= 1800) return 340;
+  if (w > 1000) return 300;
+  return SIDEBAR_DEFAULT;
+}
 
 function applySidebarWidth(w) {
   w = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, Math.round(w)));
@@ -51,10 +66,24 @@ function applySidebarWidth(w) {
   return w;
 }
 
-// Quick expand from the collapsed rail - restores the default width.
+// Quick expand from the collapsed rail - restores a default sized for the
+// current window, not a flat constant.
 function expandSidebar() {
-  const w = applySidebarWidth(SIDEBAR_DEFAULT);
+  const w = applySidebarWidth(computeResponsiveSidebarDefault());
   try { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(w)); } catch (e) {}
+}
+
+// Mobile-only "browse outfits" overlay: the sidebar is squeezed down to a bare
+// icon rail below the 640px breakpoint (see app.css), so this opens the real
+// sidebar - same list, same search/sort/compact controls - full-screen on top
+// of everything. selectOutfit()/selectGroup() call closeMobileSidebar() once
+// a pick is made; harmless to call it anywhere else, it's a no-op without the
+// class present.
+function openMobileSidebar() {
+  document.querySelector('.sidebar')?.classList.add('sidebar-mobile-open');
+}
+function closeMobileSidebar() {
+  document.querySelector('.sidebar')?.classList.remove('sidebar-mobile-open');
 }
 
 function initSidebarResize() {
@@ -63,7 +92,17 @@ function initSidebarResize() {
   if (!sb || !handle) return;
 
   const saved = parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY), 10);
-  if (!isNaN(saved)) applySidebarWidth(saved);
+  if (!isNaN(saved)) {
+    applySidebarWidth(saved);
+  } else {
+    applySidebarWidth(computeResponsiveSidebarDefault());
+    // No saved preference yet - keep tracking the window so the default stays
+    // sized to it (e.g. maximizing the browser) until the user picks a width.
+    window.addEventListener('resize', () => {
+      if (localStorage.getItem(SIDEBAR_WIDTH_KEY) !== null) return;
+      applySidebarWidth(computeResponsiveSidebarDefault());
+    });
+  }
 
   let dragging = false, curW = null;
   const onMove = e => {

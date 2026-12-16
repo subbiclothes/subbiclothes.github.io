@@ -88,3 +88,36 @@ document.addEventListener('click', e => {
   if (icon) { e.stopPropagation(); showHelpTip(icon); return; }
   hideHelpTip();
 });
+
+// Header hamburger menu (Load / Export), shown only at the mobile breakpoint.
+function toggleHeaderMenu() {
+  document.getElementById('headerMobileMenu')?.classList.toggle('open');
+}
+function closeHeaderMenu() {
+  document.getElementById('headerMobileMenu')?.classList.remove('open');
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#headerMobileMenu') || e.target.closest('#headerHamburgerBtn')) return;
+  closeHeaderMenu();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHeaderMenu(); });
+
+// Keeps the editor panel's right edge lined up with the Load button's right
+// edge (not Export's, which sits further out) on wide screens - see the
+// --main-right-inset consumer in app.css. Measured instead of a fixed guess
+// because the Load/Export button widths shift with language (EN vs ES) and
+// font metrics. No-ops once Load collapses into the mobile hamburger menu -
+// there both header and panel just share the plain 28px padding again.
+function syncMainRightInset() {
+  const loadBtn = document.getElementById('headerLoadBtn');
+  if (!loadBtn || getComputedStyle(loadBtn).display === 'none') {
+    document.documentElement.style.removeProperty('--main-right-inset');
+    return;
+  }
+  const inset = Math.max(28, Math.round(window.innerWidth - loadBtn.getBoundingClientRect().right));
+  document.documentElement.style.setProperty('--main-right-inset', inset + 'px');
+}
+window.addEventListener('resize', syncMainRightInset);
+window.addEventListener('load', syncMainRightInset);
+document.fonts?.ready?.then(syncMainRightInset);
+syncMainRightInset();
