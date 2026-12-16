@@ -481,7 +481,7 @@ function toggleBpAnimCols() {
    card with: a looping preview of the particle, a (?) explainer, an "ignore limits"
    checkbox, and per-end slider + manual number + reset-to-default. The NUMBER input
    carries the f-part-* class (read by saveActiveEditor); the slider mirrors it.
-   Values equal to PARTICLE_LAYER_DEFAULTS are omitted on export (see output.js). */
+   Values the HUD already defaults to are omitted on export (see layerExportString). */
 function advHelpIcon(key) {
   return `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
 }
@@ -521,12 +521,12 @@ function advRadiusHTML(val, def) {
     </div>
   </div>`;
 }
-// A WIP motion param (gravity / amount / speed) styled exactly like the life-curve
+// A motion param (gravity / amount / speed) styled exactly like the life-curve
 // rows (slider + number + reset + min/max/def legend). `locked` greys it when the
 // current mode controls that value.
-function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locked, wipCls) {
+function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locked) {
   const v = (val === null || val === undefined || isNaN(val)) ? def : val;
-  return `<div class="adv-row adv-row-single${wipCls}${locked ? ' nwy-locked' : ''}" data-prop="${prop}">
+  return `<div class="adv-row adv-row-single${locked ? ' nwy-locked' : ''}" data-prop="${prop}">
     <div class="adv-row-head"><span class="adv-row-title">${t(titleKey)}</span><span class="adv-row-hint">${t(hintKey)}</span></div>
     <div class="adv-row-body">${advCtl(prop, cls, v, def, min, max, step, '')}</div>
   </div>`;
@@ -553,7 +553,7 @@ function advPreviewPanelHTML(d) {
     </div>
     <div class="adv-preview-layers">${mainChip}<div class="adv-prev-grid">${subChips}</div></div>
     <div class="adv-preview-note"><i class="fa-solid fa-triangle-exclamation"></i> ${t('adv_preview_note')}</div>
-    <div class="adv-side-toggles${layerFieldWorks(activeParticleLayer, 'emissive') ? '' : ' wip-row'}">
+    <div class="adv-side-toggles">
       <div class="toggle-row"><div><div class="toggle-label">${t('part_emissive')}</div><div class="toggle-desc">${t('part_emissive_desc')}</div></div>${tristateHTML('f-part-emissive', lay.emissive)}</div>
       <div class="toggle-row"><div><div class="toggle-label">${t('part_follow')}</div><div class="toggle-desc">${followLocked ? t('part_follow_mode') : t('part_follow_desc')}</div></div><div class="tristate-lock${followLocked ? ' locked' : ''}">${tristateHTML('f-part-follow', followVal)}</div></div>
     </div>`;
@@ -608,7 +608,7 @@ function openAdvImport() {
    in meters, projected flat. Still an approximation of the SL viewer. */
 const ADV_POOL = 360;          // DOM particles shared by all layers
 const ADV_LAYER_CAP = 120;     // most particles one layer draws
-const ADV_STAGE_METERS = 4.5;   // height of the preview in meters
+const ADV_STAGE_METERS = 3.2;   // height of the preview in meters
 function advLerpRGB(a, b, t) {
   const p = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const ca = p(a), cb = p(b);
@@ -655,7 +655,7 @@ function advLookFromDOM() {
     life: advNz(n('.f-part-life', stored.life), D.life),
     pattern: M.lsl || 'explode',
     emissive: advTsBool('f-part-emissive') !== false,
-    follow: M.follow !== null ? M.follow : (advTsBool('f-part-follow') !== false)
+    follow: M.follow !== null ? M.follow : (advTsBool('f-part-follow') ?? D.follow)
   });
 }
 function advLookFromData(d, i) {
@@ -675,7 +675,7 @@ function advLookFromData(d, i) {
     rate: advNz(L.rate, D.rate), life: advNz(L.life, D.life),
     pattern: M.lsl || 'explode',
     emissive: L.emissive !== false,
-    follow: M.follow !== null ? M.follow : (L.follow !== false)
+    follow: M.follow !== null ? M.follow : (L.follow ?? D.follow)
   });
 }
 function togglePreviewLayer(cb) { const i = +cb.value; if (cb.checked) previewLayers.add(i); else previewLayers.delete(i); }
@@ -849,9 +849,7 @@ function applyParticleScript() {
 /* ══════════════════════════════════════════════════════════════════════
    PARTICLE LAYERS  (Principal + Sub 1-4)
    Every layer exposes the same option set, exported as one compact line each
-   (pt_/sp1_/sp2_). Subparticle layers show every option. On the Principal
-   layer the pattern/accel/speed/emissive/follow/count/rate/life params are still
-   hidden unless the page is opened with ?wip. One layer is edited at a time, reusing the
+   (pt_/sp1_/sp2_). One layer is edited at a time, reusing the
    f-part-* classes, so switching layer saves then repaints the section.
    ══════════════════════════════════════════════════════════════════════ */
 const PART_LAYER_COUNT = 3;   // Principal + Sub 1-2
@@ -866,7 +864,7 @@ function ensureLayers(d) {
 // `lsl` = the LSL PSYS_SRC_PATTERN emitted for this mode (empty = the HUD default,
 // EXPLODE). `grav`/`follow` feed the accel and follow(target) export fields.
 const PART_MODES = {
-  '':         { shape: 'auto',     labelKey: 'part_mode_auto',     grav: null, follow: true,  lsl: ''       },
+  '':         { shape: 'auto',     labelKey: 'part_mode_auto',     grav: null, follow: null,  lsl: ''       },
   'orbit':    { shape: 'orbit',    labelKey: 'part_mode_orbit',    grav: 0,    follow: true,  lsl: 'angle'  },
   'softfall': { shape: 'orbit',    labelKey: 'part_mode_softfall', grav: -1.5, follow: true,  lsl: 'angle'  },
   'rise':     { shape: 'orbit',    labelKey: 'part_mode_rise',     grav: 1.5,  follow: true,  lsl: 'angle'  },
@@ -884,13 +882,6 @@ function partMode(v) { return PART_MODES[v || ''] || PART_MODES['']; }
 // the new mode's locked state.
 function onModeChange() { saveActiveEditor(); refreshParticlesSection(); }
 function layerName(i) { return i === 0 ? t('part_layer_principal') : t('part_layer_sub') + ' ' + i; }
-
-// Is this field visible without ?wip? Subparticle layers show the full set. On the
-// Principal layer the emission/motion params are still WIP.
-function layerFieldWorks(i, field) {
-  if (i > 0) return true;
-  return !['pattern','accel','speed','emissive','follow','count','rate','life'].includes(field);
-}
 
 // A uniform view of one layer's data, pulling each field from its real home.
 function layerGet(d, i) {
@@ -974,6 +965,9 @@ function saveActiveLayer(d) {
   if (!get('.f-part-en') && !get('.f-part-tex')) return;   // particle controls not on screen
   const getTs = field => { const a = document.querySelector(`.tristate[data-field="${field}"] .ts-active`); if (!a) return undefined; const x = a.dataset.val; return x === 'auto' ? null : x === 'true'; };
   const nf = sel => { const el = get(sel); if (!el) return undefined; return el.value.trim() !== '' ? parseFloat(el.value) : null; };
+  // A slider sitting on its default is stored as unset (null), not as a fixed value.
+  const D = PARTICLE_LAYER_DEFAULTS[activeParticleLayer];
+  const sl = (sel, def) => { const v = nf(sel); return v !== undefined && v !== null && Math.abs(v - def) < 1e-6 ? null : v; };
   const txt = sel => { const el = get(sel); return el ? el.value : undefined; };
   // When the mode locks gravity/follow, don't persist the shown value, so the user's
   // own free-mode value survives switching to a locked mode and back.
@@ -986,15 +980,15 @@ function saveActiveLayer(d) {
     colStart: get('.f-part-col-start') ? colorInputValue(get('.f-part-col-start')) : undefined,
     colEnd:   get('.f-part-col-end')   ? colorInputValue(get('.f-part-col-end'))   : undefined,
     duration: get('.f-part-dur') ? (get('.f-part-dur').value.trim() === '' ? null : parseFloat(get('.f-part-dur').value)) : undefined,
-    sizeS: nf('.f-part-size-start'), sizeE: nf('.f-part-size-end'),
-    alphaS: nf('.f-part-alpha-start'), alphaE: nf('.f-part-alpha-end'),
-    glowS: nf('.f-part-glow-start'), glowE: nf('.f-part-glow-end'), radius: nf('.f-part-radius'),
+    sizeS: sl('.f-part-size-start', D.size_start), sizeE: sl('.f-part-size-end', D.size_end),
+    alphaS: sl('.f-part-alpha-start', D.alpha_start), alphaE: sl('.f-part-alpha-end', D.alpha_end),
+    glowS: sl('.f-part-glow-start', D.glow_start), glowE: sl('.f-part-glow-end', D.glow_end), radius: sl('.f-part-radius', D.radius),
     pattern: txt('.f-part-pattern'),
-    accel: mode.grav !== null ? undefined : nf('.f-part-accel'),   // easy "gravity" slider (number)
-    speedMax: nf('.f-part-speed'),         // single easy "speed" slider
+    accel: mode.grav !== null ? undefined : sl('.f-part-accel', D.gravity),   // easy "gravity" slider (number)
+    speedMax: sl('.f-part-speed', D.speed),         // single easy "speed" slider
     emissive: getTs('f-part-emissive'),
     follow: mode.follow !== null ? undefined : getTs('f-part-follow'),
-    count: nf('.f-part-count'), rate: nf('.f-part-rate'), life: nf('.f-part-life')
+    count: sl('.f-part-count', D.count), rate: nf('.f-part-rate'), life: nf('.f-part-life')
   });
 }
 
@@ -1002,10 +996,8 @@ function saveActiveLayer(d) {
    COMPACT LAYER EXPORT/IMPORT  (pt_ / sp1_ / sp2_)
    Spec from the HUD side (2026-12-12): one line per layer, 16 ";"-separated
    fields in a fixed order. An empty slot means "no override, use the HUD's
-   own default" - we never invent a value for a field the user never touched,
-   so every field below is compared against its real HUD default and omitted
-   when it matches (same principle the legacy particles_* export already used
-   for size/alpha/glow/radius - see PARTICLE_LAYER_DEFAULTS).
+   own default", so a field is written only when its value differs from that
+   default (PARTICLE_HUD_DEFAULTS).
    Order: enable;texture;color;duration;pattern;rate;life;radius;accel;count;
           speed;size;alpha;glow;emissive;follow
    ══════════════════════════════════════════════════════════════════════ */
@@ -1013,12 +1005,37 @@ function fmtF(v, dp) { return Number(v).toFixed(dp); }
 function isDef(v, def, eps) { return v === null || v === undefined || Math.abs(Number(v) - def) < (eps ?? 1e-6); }
 function compactVec(v) { return String(v || '').replace(/\s+/g, ''); }
 
+// layerGet() with the editor's defaults filled in wherever they differ from what the
+// HUD would do on its own. A layer that is off or untouched is returned as is, so it
+// still exports nothing.
+function layerFilled(d, i) {
+  const lay = layerGet(d, i), D = PARTICLE_LAYER_DEFAULTS[i], H = PARTICLE_HUD_DEFAULTS[i];
+  const isSet = v => v !== null && v !== undefined && v !== '' && v !== false;
+  const inUse = lay.enabled === true || lay.colStartEn || lay.colEndEn || ['texture','duration','sizeS','sizeE','alphaS','alphaE',
+    'glowS','glowE','radius','pattern','accel','speedMax','emissive','count','rate','life'].some(k => isSet(lay[k]))
+    || lay.emissive === false || typeof lay.follow === 'boolean';
+  if (lay.enabled === false || !inUse) return lay;
+  [['duration','duration'],['rate','rate'],['life','life'],['radius','radius'],['count','count'],['speedMax','speed'],
+   ['sizeS','size_start'],['sizeE','size_end'],['alphaS','alpha_start'],['alphaE','alpha_end'],
+   ['glowS','glow_start'],['glowE','glow_end'],['follow','follow']].forEach(([k, dk]) => {
+    if ((lay[k] === null || lay[k] === undefined) && D[dk] !== H[dk]) lay[k] = D[dk];
+  });
+  // Start/end pairs travel together in one slot, so fill the missing half too.
+  [['sizeS','sizeE','size'],['alphaS','alphaE','alpha'],['glowS','glowE','glow']].forEach(([a, b, k]) => {
+    lay[a] = lay[a] ?? D[k + '_start']; lay[b] = lay[b] ?? D[k + '_end'];
+  });
+  return lay;
+}
+
 // Build the 16-field string for one layer, or '' if nothing on it overrides the
 // HUD defaults (so the caller can skip emitting the key entirely).
 function layerExportString(d, i) {
-  const lay = layerGet(d, i);
+  const lay = layerFilled(d, i);
   const mode = partMode(lay.pattern);
-  const A = PARTICLE_LAYER_DEFAULTS[i];
+  // A slot may stay empty only when the HUD and the editor agree on its default. If
+  // they differ, NaN never matches, so the value is always written and reimports as is.
+  const D = PARTICLE_LAYER_DEFAULTS[i], H = PARTICLE_HUD_DEFAULTS[i], A = {};
+  Object.keys(H).forEach(k => { A[k] = D[k] === H[k] ? H[k] : NaN; });
 
   const enable  = lay.enabled === true ? '1' : lay.enabled === false ? '0' : '';
   const texture = (lay.texture || '').trim();
@@ -1038,27 +1055,30 @@ function layerExportString(d, i) {
   const count = isDef(lay.count, A.count) ? '' : String(Math.round(lay.count));
   // Speed is a single "how fast" slider in the UI; the HUD wants a min:max pair, so
   // the minimum stays at the HUD's own minimum for that layer and only the max varies.
-  const speed = isDef(lay.speedMax, A.speed) ? '' : `${fmtF(A.speed_min, 2)}:${fmtF(lay.speedMax, 2)}`;
+  const speed = isDef(lay.speedMax, A.speed) ? '' : `${fmtF(D.speed_min, 2)}:${fmtF(lay.speedMax, 2)}`;
   const size = (() => {
-    const s = lay.sizeS ?? A.size_start, e = lay.sizeE ?? A.size_end;
+    if (lay.sizeS == null && lay.sizeE == null) return '';
+    const s = lay.sizeS ?? D.size_start, e = lay.sizeE ?? D.size_end;
     if (isDef(s, A.size_start) && isDef(e, A.size_end)) return '';
     return `<${fmtF(s, 2)},${fmtF(s, 2)},0.000>:<${fmtF(e, 2)},${fmtF(e, 2)},0.000>`;
   })();
   const alpha = (() => {
-    const s = lay.alphaS ?? A.alpha_start, e = lay.alphaE ?? A.alpha_end;
+    if (lay.alphaS == null && lay.alphaE == null) return '';
+    const s = lay.alphaS ?? D.alpha_start, e = lay.alphaE ?? D.alpha_end;
     if (isDef(s, A.alpha_start) && isDef(e, A.alpha_end)) return '';
     return Math.abs(s - e) < 1e-6 ? fmtF(s, 2) : `${fmtF(s, 2)}:${fmtF(e, 2)}`;
   })();
   const glow = (() => {
-    const s = lay.glowS ?? A.glow_start, e = lay.glowE ?? A.glow_end;
+    if (lay.glowS == null && lay.glowE == null) return '';
+    const s = lay.glowS ?? D.glow_start, e = lay.glowE ?? D.glow_end;
     if (isDef(s, A.glow_start) && isDef(e, A.glow_end)) return '';
     const gs = s * 0.01, ge = e * 0.01;   // UI 0-100 scale -> LSL 0-1 scale (matches legacy export)
     return Math.abs(gs - ge) < 1e-6 ? fmtF(gs, 4) : `${fmtF(gs, 4)}:${fmtF(ge, 4)}`;
   })();
   const emissive = lay.emissive === true ? '1' : lay.emissive === false ? '0' : '';
-  // Follow is fully mode-driven (every mode locks it, see PART_MODES) - only emit
-  // when the mode turns it off, since "on" is already the HUD's own default.
-  const follow = mode.follow === false ? '0' : '';
+  // Most modes lock follow, Auto leaves it to the toggle (or the layer's default).
+  const fo = mode.follow !== null ? mode.follow : lay.follow;
+  const follow = (fo === null || fo === undefined || fo === A.follow) ? '' : (fo ? '1' : '0');
 
   return [enable, texture, color, duration, pattern, rate, life, radius, accel, count, speed, size, alpha, glow, emissive, follow].join(';');
 }
@@ -1112,7 +1132,7 @@ function parseLayerCompactString(str) {
   const glow = pick(13);
   if (glow !== undefined) { const parts = glow.split(':'); v.glowS = parseFloat(parts[0]) * 100; v.glowE = (parts[1] !== undefined ? parseFloat(parts[1]) : parseFloat(parts[0])) * 100; }
   const em = pick(14); if (em !== undefined) v.emissive = em === '1';
-  const fo = pick(15); if (fo !== undefined) v.follow = fo === '1';
+  const fo = pick(15); if (fo !== undefined && partMode(resolvedMode).follow === null) v.follow = fo === '1';
   return v;
 }
 
@@ -1122,8 +1142,6 @@ function parseLayerCompactString(str) {
 function renderLayerControls(d, i, mode) {
   const lay = layerGet(d, i);
   const adv = mode === 'advanced';
-  const wc = f => layerFieldWorks(i, f) ? '' : ' wip-row';
-  const wb = () => '';   // particle options no longer show a "Not yet working" badge
   const A = PARTICLE_LAYER_DEFAULTS[i];
   const curMode = partMode(lay.pattern);
   const modeOpts = PART_MODE_ORDER.map(v => `<option value="${v}" ${(lay.pattern || '') === v ? 'selected' : ''}>${t(partMode(v).labelKey)}</option>`).join('');
@@ -1131,52 +1149,52 @@ function renderLayerControls(d, i, mode) {
   const gravShown = gravLocked ? curMode.grav : lay.accel;
 
   let html = `
-    <div class="toggle-row${wc('enabled')}" style="margin-bottom:14px;">
-      <div><div class="toggle-label">${t('particles_enabled')}${wb('enabled')}</div></div>
+    <div class="toggle-row" style="margin-bottom:14px;">
+      <div><div class="toggle-label">${t('particles_enabled')}</div></div>
       ${tristateHTML('f-part-en', lay.enabled)}
     </div>
-    <div class="form-group full${wc('texture')}">
-      <label>${t('particles_texture')}${wb('texture')}</label>
+    <div class="form-group full">
+      <label>${t('particles_texture')}</label>
       ${textureFieldHTML('f-part-tex', lay.texture, t('texture_ph'))}
     </div>
     <div class="part-colors-grid">
-      <div class="${wc('colStart').trim()}">
+      <div>
         <div class="toggle-row" style="padding:4px 0 8px;border-bottom:none;">
-          <div><div class="toggle-label">${t('particles_color_start')}${wb('colStart')}</div></div>
+          <div><div class="toggle-label">${t('particles_color_start')}</div></div>
           <label class="toggle"><input type="checkbox" class="f-part-col-start-en" ${lay.colStartEn ? 'checked' : ''} onchange="toggleColorEnable(this,'partColStartFields');gateColorEnd(this)"><span class="toggle-track"></span></label>
         </div>
         <div id="partColStartFields" style="${lay.colStartEn ? '' : 'opacity:0.35;pointer-events:none;'}">${colorFieldHTML('f-part-col-start', lay.colStart || '<1.0, 1.0, 1.0>', 'particles_color_hint', ['RGB'])}</div>
       </div>
-      <div class="${wc('colEnd').trim()}">
+      <div>
         <div class="toggle-row" style="padding:4px 0 8px;border-bottom:none;">
-          <div><div class="toggle-label">${t('particles_color_end')}${wb('colEnd')}</div></div>
+          <div><div class="toggle-label">${t('particles_color_end')}</div></div>
           <label class="toggle" id="partColEndToggle" style="${!lay.colStartEn ? 'opacity:0.4;pointer-events:none;' : ''}"><input type="checkbox" class="f-part-col-end-en" ${lay.colEndEn ? 'checked' : ''} ${!lay.colStartEn ? 'disabled' : ''} onchange="toggleColorEnable(this,'partColEndFields')"><span class="toggle-track"></span></label>
         </div>
         <div id="partColEndFields" style="${lay.colEndEn ? '' : 'opacity:0.35;pointer-events:none;'}">${colorFieldHTML('f-part-col-end', lay.colEnd || '<1.0, 1.0, 1.0>', 'particles_color_hint', ['RGB'])}</div>
       </div>
     </div>
     <div class="part-timing-row">
-      <div class="form-group${wc('duration')}"><label>${t('particles_duration')}${wb('duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="${A.duration}" step="1" min="0"/></div>
+      <div class="form-group"><label>${t('particles_duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="${A.duration}" step="1" min="0"/></div>
       ${adv
-        ? `<div class="form-group${wc('rate')}"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="${A.rate}" step="0.05" min="0"/></div>
-           <div class="form-group${wc('life')}"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="${A.life}" step="0.5" min="0"/></div>`
-        : `<div class="form-group${wc('pattern')}"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
+        ? `<div class="form-group"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="${A.rate}" step="0.05" min="0"/></div>
+           <div class="form-group"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="${A.life}" step="0.5" min="0"/></div>`
+        : `<div class="form-group"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
     </div>`;
 
   if (adv) {
     html += `
-    <div class="form-group part-mode-field${wc('pattern')}"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
+    <div class="form-group part-mode-field"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
     <div class="adv-motion-grid">
-      <div class="${wc('radius').trim()}">${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
-      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked, wc('accel'))}
-      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, A.count, 1, 50, 1, false, wc('count'))}
-      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, A.speed, 0, 3, 0.1, false, wc('speed'))}
+      <div>${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
+      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked)}
+      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, A.count, 1, 50, 1, false)}
+      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, A.speed, 0, 3, 0.1, false)}
     </div>
     <p class="editor-hint editor-hint-bare" style="margin:16px 0 10px;"><i class="fa-solid fa-circle-info"></i>&nbsp;${t('adv_intro')}</p>
     <div class="adv-grid">
-      <div class="${wc('size').trim()}">${advPairHTML('size',  'adv_size',  'adv_size_hint',  'adv_size_help',  'f-part-size-start',  'f-part-size-end',  lay.sizeS ?? A.size_start, lay.sizeE ?? A.size_end, A.size_start, A.size_end, 0, 2.0, 0.05)}</div>
-      <div class="${wc('alpha').trim()}">${advPairHTML('alpha', 'adv_alpha', 'adv_alpha_hint', 'adv_alpha_help', 'f-part-alpha-start', 'f-part-alpha-end', lay.alphaS ?? A.alpha_start, lay.alphaE ?? A.alpha_end, A.alpha_start, A.alpha_end, 0, 1.0, 0.05)}</div>
-      <div class="${wc('glow').trim()}">${advPairHTML('glow',  'adv_glow',  'adv_glow_hint2', 'adv_glow_help',  'f-part-glow-start',  'f-part-glow-end',  lay.glowS ?? A.glow_start, lay.glowE ?? A.glow_end, A.glow_start, A.glow_end, 0, 1.0, 0.05)}</div>
+      <div>${advPairHTML('size',  'adv_size',  'adv_size_hint',  'adv_size_help',  'f-part-size-start',  'f-part-size-end',  lay.sizeS ?? A.size_start, lay.sizeE ?? A.size_end, A.size_start, A.size_end, 0, 2.0, 0.05)}</div>
+      <div>${advPairHTML('alpha', 'adv_alpha', 'adv_alpha_hint', 'adv_alpha_help', 'f-part-alpha-start', 'f-part-alpha-end', lay.alphaS ?? A.alpha_start, lay.alphaE ?? A.alpha_end, A.alpha_start, A.alpha_end, 0, 1.0, 0.05)}</div>
+      <div>${advPairHTML('glow',  'adv_glow',  'adv_glow_hint2', 'adv_glow_help',  'f-part-glow-start',  'f-part-glow-end',  lay.glowS ?? A.glow_start, lay.glowE ?? A.glow_end, A.glow_start, A.glow_end, 0, 1.0, 0.05)}</div>
     </div>`;
   }
   return html;

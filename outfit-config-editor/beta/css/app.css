@@ -1060,7 +1060,7 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
   border: 1px solid var(--border-dim); border-radius: var(--radius-lg);
   background: radial-gradient(circle at center, rgba(255,255,255,0.06), rgba(0,0,0,0.3) 78%);
 }
-.adv-person { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); font-size: 92px; color: rgba(255,255,255,0.35); z-index: 0; pointer-events: none; }
+.adv-person { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 150px; color: rgba(255,255,255,0.35); z-index: 0; pointer-events: none; }
 .adv-particle { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #fff; will-change: transform, opacity; pointer-events: none; }
 .adv-preview-note { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; font-weight: 500; color: var(--warning); line-height: 1.4; }
 .adv-preview-note i { color: var(--warning); margin-top: 2px; }

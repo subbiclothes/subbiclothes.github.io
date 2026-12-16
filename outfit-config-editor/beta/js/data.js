@@ -15,27 +15,38 @@ const BP_DEFAULTS = {
   bodysuit: { normal: 'bodysuit', underwear: 'midwear',       wear_anim: '',             wear_time: 1.0, remove_anim: '',               remove_time: 1.0 },
 };
 
-// Default values for the advanced particle controls (the HUD's own defaults).
-// A control left at its default is omitted from the export so the HUD keeps using
-// its default - this is what lets the Advanced sliders always have a position
-// without bloating every config.
-// What the HUD does with an empty slot, per layer (0 Principal, 1 Sub 1, 2 Sub 2).
-// Mirrors L_int in the HUD's subparticles.lsl. Glow is in UI units (x100), size is
-// in meters, accel is the z component. Export omits any value equal to these.
+// Particle defaults, per layer (0 Principal, 1 Sub 1, 2 Sub 2). Glow is in UI units
+// (x100), size in meters, gravity is the z component of accel.
+//
+// PARTICLE_HUD_DEFAULTS is what the HUD does with an empty slot: it mirrors L_int in
+// the HUD's subparticles.lsl. PARTICLE_LAYER_DEFAULTS is what the editor shows and
+// previews for an unset field. Where the two differ, export writes the value out, so
+// the result in SL matches the editor whatever the HUD's own default is. Once L_int
+// carries the new values, copy them here and those slots go back to being empty.
 const PARTICLE_PRINCIPAL_DEFAULTS = {
-  enabled: true, color_start: '#00ffff', color_end: '#ff00ff', duration: 6,
+  enabled: true, color_start: '#00ffff', color_end: '#ff00ff', duration: 6, follow: true,
   rate: 0.3, life: 3, radius: 0.5, gravity: 0, count: 10, speed: 1, speed_min: 0.1,
   size_start: 0.3, size_end: 1.0, alpha_start: 0.8, alpha_end: 1.0, glow_start: 0.0, glow_end: 0.1,
 };
-const PARTICLE_SUB_DEFAULTS = Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
+const PARTICLE_HUD_SUB_DEFAULTS = Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
   color_start: '#ffffff', color_end: '#ffffff',
   rate: 0.5, life: 8, radius: 0.7, count: 3, speed: 0.5, speed_min: 0.05,
   size_start: 0.1, size_end: 0.5, alpha_start: 1.0, alpha_end: 1.0,
 });
+const PARTICLE_HUD_DEFAULTS = [
+  PARTICLE_PRINCIPAL_DEFAULTS,
+  PARTICLE_HUD_SUB_DEFAULTS,
+  Object.assign({}, PARTICLE_HUD_SUB_DEFAULTS, { enabled: false }),   // Sub 2 is off unless enabled
+];
+// Subs are smaller than Principal. Sub 1 ends before it, Sub 2 outlasts it.
 const PARTICLE_LAYER_DEFAULTS = [
   PARTICLE_PRINCIPAL_DEFAULTS,
-  PARTICLE_SUB_DEFAULTS,
-  Object.assign({}, PARTICLE_SUB_DEFAULTS, { enabled: false }),   // Sub 2 is off unless enabled
+  Object.assign({}, PARTICLE_HUD_DEFAULTS[1], {
+    duration: 4, life: 4, speed: 1, size_start: 0.05, size_end: 0.2, glow_end: 0,
+  }),
+  Object.assign({}, PARTICLE_HUD_DEFAULTS[2], {
+    duration: 7, life: 4, radius: 0.3, count: 2, speed: 0.2, size_start: 0.1, size_end: 0.2, follow: false,
+  }),
 ];
 
 const COLOR_PRESETS = [
