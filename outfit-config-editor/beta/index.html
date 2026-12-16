@@ -98,6 +98,9 @@
       <div class="search-wrap">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
         <input type="text" id="searchInput" data-t-ph="search_name_ph" placeholder="Search name…" oninput="renderSidebar()"/>
+        <button class="search-tag-toggle search-fav-toggle" id="searchFavToggle" onclick="toggleFavoritesOnly()" data-t-title="favorites_only" title="Show only favorites">
+          <i class="fa-solid fa-star"></i>
+        </button>
         <button class="search-tag-toggle" id="searchTagToggle" onclick="toggleSearchMode()" title="Search by tags">
           <i class="fa-solid fa-tag"></i>
         </button>

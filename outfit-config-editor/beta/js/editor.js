@@ -243,6 +243,16 @@ function rgbSpeedSliderHTML(cls, value) {
       </div>
       <span class="rgb-speed-label">${esc(RGB_SPEEDS[idx].label)}</span>
     </div>
+    <details class="tip-box">
+      <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('rgb_info_summary')}</summary>
+      <div class="tip-content">${t('rgb_info_intro')}</div>
+      <ul>
+        <li><b>x1</b> - ${t('rgb_info_x1')}</li>
+        <li><b>x2</b> - ${t('rgb_info_fast')}</li>
+        <li><b>x0.5</b> - ${t('rgb_info_slow')}</li>
+      </ul>
+      <div class="tip-content">${t('rgb_info_smooth')} ${t('rgb_info_egg')} (<i class="fa-solid fa-egg" style="font-size:10px;opacity:0.7;"></i>)</div>
+    </details>
   </div>`;
 }
 

@@ -6,6 +6,7 @@ const HELP = {
     general: { icon: 'fa-compass', title: 'OCE basics', html: `
       <h4>What is this?</h4>
       <p>The Outfit Config Editor writes the settings file that your Subbi Clothes HUD reads. Here you choose the title, particles, animations and permissions of each outfit, without editing the file by hand.</p>
+      <p><b>It is not required.</b> Subbi Clothes works without the OCE, using the HUD's default settings. We do highly recommend it, because it is the easiest way to give each outfit its own style.</p>
       <h4>From here to Second Life</h4>
       <ol>
         <li>Already have a config? Press <b>Load</b> and paste your <code>!outfits_settings.config</code> notecard. If not, just add your first outfit.</li>
@@ -19,11 +20,12 @@ const HELP = {
         <li><i class="fa-solid fa-plus"></i> adds an outfit. You can create its group in the same window.</li>
         <li><i class="fa-solid fa-users"></i> adds an empty group.</li>
         <li><b>Add multiple</b> creates several at once, separated by commas.</li>
-        <li>Click a group name in the list to edit the group. Click its arrow to fold it.</li>
+        <li><b>Click a group name</b> in the list to edit the group's general settings. They apply to every outfit inside it, except where an outfit has its own setting, which takes priority.</li>
+        <li>The arrow next to a group name folds it.</li>
         <li><i class="fa-solid fa-pen"></i> next to the title renames it. For an outfit, it also moves it to another group.</li>
       </ul>
       <h4>Favorites</h4>
-      <p>Open an outfit and click the <i class="fa-solid fa-star"></i> next to its name. Your favorites get their own list in the HUD.</p>
+      <p>Open an outfit and click the <i class="fa-solid fa-star"></i> next to its name. Your favorites get their own list in the HUD. To see only your favorites here, click the star in the search box.</p>
       <h4>What does "Auto" mean?</h4>
       <p><b>Auto</b> means "don't decide it here". For each option the HUD looks in this order and uses the first value it finds:</p>
       <ol>
@@ -62,7 +64,7 @@ const HELP = {
       <ul>
         <li><code>{avatar}</code> the avatar (group) you are wearing</li>
         <li><code>{outfit}</code> the outfit you are wearing</li>
-        <li><code>{range}</code> the distance</li>
+        <li><code>{range}</code> how close someone has to be to interact with you</li>
         <li><code>{me}</code> your name</li>
       </ul>
       <p>Example: <code>♥ {outfit} ♥</code></p>
@@ -116,6 +118,7 @@ const HELP = {
     general: { icon: 'fa-compass', title: 'Lo básico del OCE', html: `
       <h4>¿Qué es esto?</h4>
       <p>El Outfit Config Editor escribe el archivo de ajustes que lee tu HUD de Subbi Clothes. Aquí eliges el título, las partículas, las animaciones y los permisos de cada outfit, sin editar el archivo a mano.</p>
+      <p><b>No es obligatorio.</b> Subbi Clothes funciona sin el OCE, con los ajustes por defecto del HUD. Aun así es muy recomendable, porque es la forma más fácil de darle a cada outfit su propio estilo.</p>
       <h4>De aquí a Second Life</h4>
       <ol>
         <li>¿Ya tienes una config? Pulsa <b>Cargar</b> y pega tu notecard <code>!outfits_settings.config</code>. Si no, añade tu primer outfit y listo.</li>
@@ -129,11 +132,12 @@ const HELP = {
         <li><i class="fa-solid fa-plus"></i> añade un outfit. Puedes crear su grupo en la misma ventana.</li>
         <li><i class="fa-solid fa-users"></i> añade un grupo vacío.</li>
         <li><b>Añadir varios</b> crea unos cuantos de golpe, separados por comas.</li>
-        <li>Haz clic en el nombre de un grupo de la lista para editarlo. Su flecha lo pliega.</li>
+        <li><b>Haz clic en el nombre de un grupo</b> de la lista para editar sus ajustes generales. Se aplican a todos los outfits que contiene, salvo donde un outfit tenga su propio ajuste, que tiene prioridad.</li>
+        <li>La flecha junto al nombre de un grupo lo pliega.</li>
         <li><i class="fa-solid fa-pen"></i> junto al título cambia el nombre. En un outfit, también sirve para moverlo a otro grupo.</li>
       </ul>
       <h4>Favoritos</h4>
-      <p>Abre un outfit y haz clic en la <i class="fa-solid fa-star"></i> junto a su nombre. Los favoritos tienen su propia lista en el HUD.</p>
+      <p>Abre un outfit y haz clic en la <i class="fa-solid fa-star"></i> junto a su nombre. Los favoritos tienen su propia lista en el HUD. Para ver aquí solo los favoritos, pulsa la estrella del buscador.</p>
       <h4>¿Qué significa "Auto"?</h4>
       <p><b>Auto</b> quiere decir "no lo decido aquí". Para cada opción, el HUD busca en este orden y usa el primer valor que encuentra:</p>
       <ol>
@@ -172,7 +176,7 @@ const HELP = {
       <ul>
         <li><code>{avatar}</code> el avatar (grupo) que llevas</li>
         <li><code>{outfit}</code> el outfit que llevas</li>
-        <li><code>{range}</code> la distancia</li>
+        <li><code>{range}</code> lo cerca que hay que estar para interactuar contigo</li>
         <li><code>{me}</code> tu nombre</li>
       </ul>
       <p>Ejemplo: <code>♥ {outfit} ♥</code></p>

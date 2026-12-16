@@ -1,5 +1,6 @@
 let dragSrcId = null;
 let searchByTag = false;
+let favoritesOnly = false;
 let collapsedGroups = new Set();
 
 function toggleGroup(id) {
@@ -10,21 +11,29 @@ function toggleGroup(id) {
 
 function getFiltered() {
   const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
-  if (!q) return outfits;
+  const pool = favoritesOnly ? outfits.filter(o => o.favorite) : outfits;
+  if (!q) return pool;
   if (searchByTag) {
     const queryTags = q.split(/\s+/).filter(Boolean);
-    return outfits.filter(o => {
+    return pool.filter(o => {
       const outfitTags = (o.data.tags || '').toLowerCase().split(/\s+/).filter(Boolean);
       return queryTags.every(qt => outfitTags.some(ot => ot.includes(qt)));
     });
   }
-  return outfits.filter(o => o.name.toLowerCase().includes(q) || groupName(o).toLowerCase().includes(q));
+  return pool.filter(o => o.name.toLowerCase().includes(q) || groupName(o).toLowerCase().includes(q));
 }
 
 function toggleSearchMode() {
   searchByTag = !searchByTag;
   document.getElementById('searchTagToggle').classList.toggle('active', searchByTag);
   document.getElementById('searchInput').placeholder = searchByTag ? 'Search tags…' : 'Search name…';
+  renderSidebar();
+}
+
+// Star in the search box: narrows the list to favorites. Combines with the text search.
+function toggleFavoritesOnly() {
+  favoritesOnly = !favoritesOnly;
+  document.getElementById('searchFavToggle').classList.toggle('active', favoritesOnly);
   renderSidebar();
 }
 
@@ -176,10 +185,17 @@ function renderSidebar() {
     return;
   }
 
+  if (favoritesOnly && !filtered.length) {
+    list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:13px;">${t('no_favorites')}</div>`;
+    return;
+  }
+
   if (groupByGroup) {
     const byGroup = {};
     filtered.forEach(o => { (byGroup[o.groupId] = byGroup[o.groupId] || []).push(o); });
-    const sortedGroups = [...groups].sort((a, b) => a.name.localeCompare(b.name));
+    const sortedGroups = [...groups]
+      .filter(g => !favoritesOnly || byGroup[g.id])   // groups without favorites would only add noise
+      .sort((a, b) => a.name.localeCompare(b.name));
     if (!sortedGroups.length) {
       list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text-dim);font-size:12px;">No results</div>`;
       return;

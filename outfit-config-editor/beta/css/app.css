@@ -266,7 +266,7 @@ header {
   width: 100%; background: var(--bg-input);
   border: 1px solid var(--border-dim); border-radius: var(--radius);
   color: var(--text-bright); font-family: 'Rajdhani', sans-serif;
-  font-size: 14px; padding: 6px 32px 6px 32px !important;
+  font-size: 14px; padding: 6px 52px 6px 32px !important;
   transition: border-color .15s;
 }
 .search-wrap input:focus { outline: none; border-color: var(--pink); }
@@ -282,6 +282,8 @@ header {
 }
 .search-tag-toggle:hover { color: var(--text-muted); }
 .search-tag-toggle.active { color: var(--pink); }
+.search-fav-toggle { right: 28px; }
+.search-fav-toggle.active { color: var(--warning); }
 
 /* ── BIOGRAPHY COUNTER ── */
 .bio-counter-row { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; }
@@ -558,8 +560,10 @@ textarea { resize: vertical; min-height: 60px; }
 .f-part-dur::-webkit-inner-spin-button,
 .f-part-dur::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* ── TOGGLE ── */
+/* ── TOGGLE ──
+   Capped so the switch stays near its label on wide screens. */
 .toggle-row {
+  max-width: 520px;
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 0; border-bottom: 1px solid var(--border-dim);
 }
