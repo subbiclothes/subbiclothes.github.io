@@ -19,12 +19,24 @@ const BP_DEFAULTS = {
 // A control left at its default is omitted from the export so the HUD keeps using
 // its default - this is what lets the Advanced sliders always have a position
 // without bloating every config.
-const PARTICLE_ADV_DEFAULTS = {
-  radius: 0.5,
-  alpha_start: 0.8, alpha_end: 1.0,
-  glow_start: 0.0,  glow_end: 0.1,
-  size_start: 0.3,  size_end: 1.0,
+// What the HUD does with an empty slot, per layer (0 Principal, 1 Sub 1, 2 Sub 2).
+// Mirrors L_int in the HUD's subparticles.lsl. Glow is in UI units (x100), size is
+// in meters, accel is the z component. Export omits any value equal to these.
+const PARTICLE_PRINCIPAL_DEFAULTS = {
+  enabled: true, color_start: '#00ffff', color_end: '#ff00ff', duration: 6,
+  rate: 0.3, life: 3, radius: 0.5, gravity: 0, count: 10, speed: 1, speed_min: 0.1,
+  size_start: 0.3, size_end: 1.0, alpha_start: 0.8, alpha_end: 1.0, glow_start: 0.0, glow_end: 0.1,
 };
+const PARTICLE_SUB_DEFAULTS = Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
+  color_start: '#ffffff', color_end: '#ffffff',
+  rate: 0.5, life: 8, radius: 0.7, count: 3, speed: 0.5, speed_min: 0.05,
+  size_start: 0.1, size_end: 0.5, alpha_start: 1.0, alpha_end: 1.0,
+});
+const PARTICLE_LAYER_DEFAULTS = [
+  PARTICLE_PRINCIPAL_DEFAULTS,
+  PARTICLE_SUB_DEFAULTS,
+  Object.assign({}, PARTICLE_SUB_DEFAULTS, { enabled: false }),   // Sub 2 is off unless enabled
+];
 
 const COLOR_PRESETS = [
   { label: 'Rainbow',       value: 'Rainbow' },

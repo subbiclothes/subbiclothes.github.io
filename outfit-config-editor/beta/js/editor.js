@@ -481,7 +481,7 @@ function toggleBpAnimCols() {
    card with: a looping preview of the particle, a (?) explainer, an "ignore limits"
    checkbox, and per-end slider + manual number + reset-to-default. The NUMBER input
    carries the f-part-* class (read by saveActiveEditor); the slider mirrors it.
-   Values equal to PARTICLE_ADV_DEFAULTS are omitted on export (see output.js). */
+   Values equal to PARTICLE_LAYER_DEFAULTS are omitted on export (see output.js). */
 function advHelpIcon(key) {
   return `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
 }
@@ -541,7 +541,7 @@ function advPreviewPanelHTML(d) {
   const followLocked = _m.follow !== null;
   const followVal = followLocked ? _m.follow : lay.follow;
   let dots = '';
-  for (let i = 0; i < 72; i++) dots += '<span class="adv-particle"></span>';   // shared pool
+  for (let i = 0; i < ADV_POOL; i++) dots += '<span class="adv-particle"></span>';   // shared pool
   const mainChip = `<label class="adv-prev-chip adv-prev-chip-main"><input type="checkbox" value="0" ${previewLayers.has(0) ? 'checked' : ''} onchange="togglePreviewLayer(this)"/>${esc(layerName(0))}</label>`;
   let subChips = '';
   for (let i = 1; i < PART_LAYER_COUNT; i++) {
@@ -603,8 +603,12 @@ function openAdvImport() {
 
 /* ── Combined live preview ──
    Shows several layers at once (whichever are ticked under the preview). The layer
-   being edited reads its live on-screen values; the others read their stored data,
-   so you see Principal + the subs you picked together. Symbolic, not pixel-accurate. */
+   being edited reads its live on-screen values, the others their stored data. It
+   replays the HUD's llParticleSystem rules (bursts, pattern, speed, accel, target)
+   in meters, projected flat. Still an approximation of the SL viewer. */
+const ADV_POOL = 360;          // DOM particles shared by all layers
+const ADV_LAYER_CAP = 120;     // most particles one layer draws
+const ADV_STAGE_METERS = 4.5;   // height of the preview in meters
 function advLerpRGB(a, b, t) {
   const p = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const ca = p(a), cb = p(b);
@@ -623,110 +627,129 @@ function advTsBool(field) {
   if (!a) return undefined;
   return a.dataset.val === 'true' ? true : a.dataset.val === 'false' ? false : null;
 }
-// "Look" = everything the preview needs for one layer, defaulted to the HUD reference
-// values. advLookFromDOM reads the layer currently on screen (live); advLookFromData
-// reads a stored layer so it can be shown alongside without being the active one.
+// "Look" = everything the preview needs for one layer, with the HUD defaults of that
+// layer for whatever is unset.
+function advColors(cs, ce, D) {
+  return (cs || ce) ? { colStart: cs || ce, colEnd: ce || cs } : { colStart: D.color_start, colEnd: D.color_end };
+}
 function advLookFromDOM() {
   const g = s => document.querySelector(s);
-  const A = PARTICLE_ADV_DEFAULTS;
-  const n = s => { const el = g(s); return el && el.value.trim() !== '' ? parseFloat(el.value) : NaN; };
+  const i = activeParticleLayer, D = PARTICLE_LAYER_DEFAULTS[i];
+  const stored = advLookFromData(activeEntityData(), i);
+  if (!g('.f-part-tex')) return stored;                     // controls not on screen
+  const n = (s, fb) => { const el = g(s); if (!el) return fb; return el.value.trim() !== '' ? parseFloat(el.value) : NaN; };
   const col = (c, e) => { const en = g(e); if (en && !en.checked) return null; const inp = g(c); return inp ? slVecToHex(colorInputValue(inp)) : null; };
-  const cs = col('.f-part-col-start', '.f-part-col-start-en');
-  const ce = col('.f-part-col-end', '.f-part-col-end-en');
-  const pat = g('.f-part-pattern') ? g('.f-part-pattern').value : '';
-  const M = partMode(pat);
-  return {
-    enabled: advTsBool('f-part-en'),
+  const M = partMode(g('.f-part-pattern') ? g('.f-part-pattern').value : '');
+  const enabled = advTsBool('f-part-en');
+  return Object.assign(advColors(col('.f-part-col-start', '.f-part-col-start-en'), col('.f-part-col-end', '.f-part-col-end-en'), D), {
+    enabled: enabled === true || enabled === false ? enabled : D.enabled,
     tex: advResolveTexture(),
-    colStart: cs || '#00ffff', colEnd: ce || cs || '#ff00ff',
-    sizeS: advNz(n('.f-part-size-start'), A.size_start), sizeE: advNz(n('.f-part-size-end'), A.size_end),
-    alphaS: advNz(n('.f-part-alpha-start'), A.alpha_start), alphaE: advNz(n('.f-part-alpha-end'), A.alpha_end),
-    glowS: advNz(n('.f-part-glow-start'), A.glow_start), glowE: advNz(n('.f-part-glow-end'), A.glow_end),
-    radius: advNz(n('.f-part-radius'), A.radius),
-    count: Math.max(1, Math.min(16, Math.round(advNz(n('.f-part-count'), 10)))),
-    speed: advNz(n('.f-part-speed'), 1),
-    gravity: M.grav !== null ? M.grav : advNz(n('.f-part-accel'), 0),
-    life: advNz(n('.f-part-life'), 3), shape: M.shape,
-    // Match the HUD default: EMISSIVE on and TARGET on the wearer (inward pull).
+    sizeS: advNz(n('.f-part-size-start', stored.sizeS), D.size_start), sizeE: advNz(n('.f-part-size-end', stored.sizeE), D.size_end),
+    alphaS: advNz(n('.f-part-alpha-start', stored.alphaS), D.alpha_start), alphaE: advNz(n('.f-part-alpha-end', stored.alphaE), D.alpha_end),
+    glowS: advNz(n('.f-part-glow-start', stored.glowS), D.glow_start), glowE: advNz(n('.f-part-glow-end', stored.glowE), D.glow_end),
+    radius: advNz(n('.f-part-radius', stored.radius), D.radius),
+    count: advNz(n('.f-part-count', stored.count), D.count),
+    speed: advNz(n('.f-part-speed', stored.speed), D.speed), speedMin: D.speed_min,
+    gravity: M.grav !== null ? M.grav : advNz(n('.f-part-accel', stored.gravity), D.gravity),
+    rate: advNz(n('.f-part-rate', stored.rate), D.rate),
+    life: advNz(n('.f-part-life', stored.life), D.life),
+    pattern: M.lsl || 'explode',
     emissive: advTsBool('f-part-emissive') !== false,
     follow: M.follow !== null ? M.follow : (advTsBool('f-part-follow') !== false)
-  };
+  });
 }
 function advLookFromData(d, i) {
-  const L = layerGet(d, i), A = PARTICLE_ADV_DEFAULTS;
+  const L = layerGet(d, i), D = PARTICLE_LAYER_DEFAULTS[i];
   const M = partMode(L.pattern);
   const hex = (en, v) => (en && v) ? slVecToHex(v) : null;
-  const cs = hex(L.colStartEn, L.colStart), ce = hex(L.colEndEn, L.colEnd);
-  return {
-    enabled: L.enabled,
+  return Object.assign(advColors(hex(L.colStartEn, L.colStart), hex(L.colEndEn, L.colEnd), D), {
+    enabled: L.enabled === true || L.enabled === false ? L.enabled : D.enabled,
     tex: advTexUrl(L.texture),
-    colStart: cs || '#00ffff', colEnd: ce || cs || '#ff00ff',
-    sizeS: advNz(L.sizeS, A.size_start), sizeE: advNz(L.sizeE, A.size_end),
-    alphaS: advNz(L.alphaS, A.alpha_start), alphaE: advNz(L.alphaE, A.alpha_end),
-    glowS: advNz(L.glowS, A.glow_start), glowE: advNz(L.glowE, A.glow_end),
-    radius: advNz(L.radius, A.radius),
-    count: Math.max(1, Math.min(16, Math.round(advNz(L.count, 10)))),
-    speed: advNz(L.speedMax, 1),
+    sizeS: advNz(L.sizeS, D.size_start), sizeE: advNz(L.sizeE, D.size_end),
+    alphaS: advNz(L.alphaS, D.alpha_start), alphaE: advNz(L.alphaE, D.alpha_end),
+    glowS: advNz(L.glowS, D.glow_start), glowE: advNz(L.glowE, D.glow_end),
+    radius: advNz(L.radius, D.radius),
+    count: advNz(L.count, D.count),
+    speed: advNz(L.speedMax, D.speed), speedMin: D.speed_min,
     gravity: M.grav !== null ? M.grav : (Number(L.accel) || 0),
-    life: advNz(L.life, 3), shape: M.shape,
+    rate: advNz(L.rate, D.rate), life: advNz(L.life, D.life),
+    pattern: M.lsl || 'explode',
     emissive: L.emissive !== false,
     follow: M.follow !== null ? M.follow : (L.follow !== false)
-  };
+  });
 }
 function togglePreviewLayer(cb) { const i = +cb.value; if (cb.checked) previewLayers.add(i); else previewLayers.delete(i); }
 
-function styleAdvParticle(dot, L, k, li, now) {
-  dot.style.display = '';
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const cycle = Math.max(700, Math.min(8, L.life || 3) * 750);
-  const t = ((now / cycle) + k / Math.max(1, L.count) + li * 0.37) % 1;
-  const ang = k * 2.39996 + li * 1.3;
-  const spread = (8 + L.radius * 60) * (L.speed || 1) * (0.2 + 0.9 * t);
-  const shape = L.shape || 'auto';
-  let x, y;
-  if (shape === 'auto') {
-    // Default: EXPLODE out, but with target on the wearer the follow pulls them inward.
-    if (L.follow) { const R = 34 + L.radius * 40, dd = R * (1 - t * 0.85); x = Math.cos(ang) * dd; y = Math.sin(ang) * dd * 0.92; }
-    else { x = Math.cos(ang) * spread; y = Math.sin(ang) * spread; }
-    y += -(L.gravity || 0) * t * 26;                    // +gravity floats up (screen up = -y)
-  } else if (shape === 'orbit') {
-    // Float around the avatar; the mode's gravity makes it a soft fall / slow rise.
-    const puls = 0.82 + 0.18 * Math.sin(now / 520 + k);
-    const R = (24 + L.radius * 34) * puls;
-    x = Math.cos(ang) * R; y = Math.sin(ang) * R * 0.82;
-    y += -(L.gravity || 0) * t * 24;
-  } else if (shape === 'fountain') {
-    x = Math.cos(ang) * spread * 0.55; y = -Math.abs(spread) * 0.8;
-  } else if (shape === 'rain') {
-    x = Math.cos(ang) * spread * 0.45; y = -24 + t * 62;
-  } else {                                              // burst
-    x = Math.cos(ang) * spread; y = Math.sin(ang) * spread; y += -(L.gravity || 0) * t * 26;
+// Repeatable pseudo-random 0..1, so a particle keeps its path from frame to frame.
+function advRand(a, b, c, salt) {
+  const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7 + salt * 19.3) * 43758.5453;
+  return x - Math.floor(x);
+}
+// The particles of one layer alive at `now` (seconds), oldest burst first.
+function advAlive(look, li, now) {
+  const rate = Math.max(0.05, look.rate), life = Math.max(0.1, Math.min(30, look.life));
+  const bursts = Math.min(ADV_LAYER_CAP, Math.ceil(life / rate));
+  const perBurst = Math.max(1, Math.min(Math.round(look.count), Math.floor(ADV_LAYER_CAP / bursts)));
+  const last = Math.floor(now / rate), out = [];
+  for (let j = bursts - 1; j >= 0; j--) {
+    const age = now - (last - j) * rate;
+    if (age > life) continue;
+    for (let p = 0; p < perBurst; p++) out.push({ age, u: age / life, burst: (last - j) % 9973, p });
   }
-  const sz = Math.max(3, lerp(L.sizeS, L.sizeE, t) * 55 * (li === 0 ? 1 : 0.6));
+  return out;
+}
+// Position in meters (x right, y up) relative to the emitter.
+function advPosition(look, li, q) {
+  const r1 = advRand(li, q.burst, q.p, 1), r2 = advRand(li, q.burst, q.p, 2) * Math.PI * 2;
+  let dx = 0, dy = 0;
+  if (look.pattern === 'explode') {                 // any direction on a sphere
+    const z = r1 * 2 - 1; dx = Math.sqrt(1 - z * z) * Math.cos(r2); dy = z;
+  } else if (look.pattern === 'angle') {            // flat fan, a ring seen from the front
+    dx = Math.sin(r1 * Math.PI * 2); dy = Math.cos(r1 * Math.PI * 2);
+  } else if (look.pattern === 'cone') {             // upward cone, PI/6 wide
+    const a = r1 * Math.PI / 6; dx = Math.sin(a) * Math.cos(r2); dy = Math.cos(a);
+  }                                                 // drop: no direction, no speed
+  const speed = look.speedMin + (look.speed - look.speedMin) * advRand(li, q.burst, q.p, 3);
+  const dist = look.radius + speed * q.age;
+  let x = dx * dist, y = dy * dist + 0.5 * look.gravity * q.age * q.age;
+  if (look.follow) {                                // target = emitter, the viewer pulls hard
+    const k = (1 - q.u) * (1 - q.u); x *= k; y *= k;
+  }
+  return { x, y };
+}
+
+function styleAdvParticle(dot, L, li, q, scale) {
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const t = q.u, pos = advPosition(L, li, q);
+  const sz = Math.max(2, lerp(L.sizeS, L.sizeE, t) * scale);
   const al = Math.max(0, Math.min(1, lerp(L.alphaS, L.alphaE, t)));
-  const gl = Math.max(0, lerp(L.glowS, L.glowE, t)) + (L.emissive ? 0.4 : 0);
+  const gl = Math.max(0, lerp(L.glowS, L.glowE, t)) + (L.emissive ? 0.1 : 0);
   const rgb = advLerpRGB(L.colStart, L.colEnd, t);
-  const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`, cFade = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`;
+  const c = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+  dot.style.display = '';
   dot.style.width = sz + 'px'; dot.style.height = sz + 'px';
-  dot.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
-  dot.style.boxShadow = 'none';
+  dot.style.transform = `translate(calc(-50% + ${(pos.x * scale).toFixed(1)}px), calc(-50% + ${(-pos.y * scale).toFixed(1)}px))`;
   dot.style.opacity = al.toFixed(2);
+  dot.style.zIndex = 1 + Math.floor(advRand(li, q.burst, q.p, 4) * 9);   // mix the layers in depth
+  dot.style.filter = `brightness(${(1 + gl * 0.9).toFixed(2)})`;
   if (L.tex) {
-    dot.style.backgroundImage = `url("${L.tex}")`;
-    dot.style.backgroundSize = 'contain'; dot.style.backgroundPosition = 'center';
-    dot.style.backgroundColor = c; dot.style.backgroundBlendMode = 'multiply';
-    dot.style.webkitMaskImage = `url("${L.tex}")`; dot.style.maskImage = `url("${L.tex}")`;
-    dot.style.webkitMaskSize = 'contain'; dot.style.maskSize = 'contain';
-    dot.style.webkitMaskPosition = 'center'; dot.style.maskPosition = 'center';
-    dot.style.webkitMaskRepeat = 'no-repeat'; dot.style.maskRepeat = 'no-repeat';
-    dot.style.borderRadius = '0';
-    dot.style.filter = `brightness(${(1 + gl * 0.9).toFixed(2)}) saturate(${(1 + gl * 0.4).toFixed(2)})`;
+    if (dot.dataset.tex !== L.tex) {
+      dot.dataset.tex = L.tex;
+      const url = `url("${L.tex}")`;
+      Object.assign(dot.style, {
+        backgroundImage: url, backgroundSize: 'contain', backgroundPosition: 'center', backgroundBlendMode: 'multiply',
+        webkitMaskImage: url, maskImage: url, webkitMaskSize: 'contain', maskSize: 'contain',
+        webkitMaskPosition: 'center', maskPosition: 'center', webkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+        borderRadius: '0'
+      });
+    }
+    dot.style.backgroundColor = c;
   } else {
-    dot.style.backgroundImage = `radial-gradient(circle, ${c} 8%, ${cFade} 70%)`;
-    dot.style.backgroundColor = 'transparent'; dot.style.backgroundBlendMode = 'normal';
-    dot.style.webkitMaskImage = 'none'; dot.style.maskImage = 'none';
-    dot.style.borderRadius = '50%';
-    dot.style.filter = `brightness(${(1 + gl * 0.8).toFixed(2)})`;
+    if (dot.dataset.tex !== '') {
+      dot.dataset.tex = '';
+      Object.assign(dot.style, { backgroundColor: 'transparent', backgroundBlendMode: 'normal', webkitMaskImage: 'none', maskImage: 'none', borderRadius: '50%' });
+    }
+    dot.style.backgroundImage = `radial-gradient(circle, ${c} 8%, rgba(${rgb[0]},${rgb[1]},${rgb[2]},0) 70%)`;
   }
 }
 
@@ -735,16 +758,16 @@ function advTick() {
   const stage = document.getElementById('advCombinedPreview');
   if (!stage) { _advRAF = null; return; }        // no editor with particles on screen → stop
   if (stage.offsetParent) {                        // visible (advanced expanded)
-    const now = Date.now();
+    const now = Date.now() / 1000;
     const d = activeEntityData();
     const spans = stage.querySelectorAll('.adv-particle');
+    const scale = stage.clientHeight / ADV_STAGE_METERS;
     const layers = [...previewLayers].filter(i => i >= 0 && i < PART_LAYER_COUNT).sort((a, b) => a - b);
     let idx = 0;
     layers.forEach(li => {
       const look = d ? (li === activeParticleLayer ? advLookFromDOM() : advLookFromData(d, li)) : null;
-      if (!look) return;
-      if (look.enabled === false) return;            // layer set to "No" -> hidden even if ticked
-      for (let k = 0; k < look.count && idx < spans.length; k++, idx++) styleAdvParticle(spans[idx], look, k, li, now);
+      if (!look || look.enabled === false) return;   // off in the HUD -> hidden even if ticked
+      advAlive(look, li, now).forEach(q => { if (idx < spans.length) styleAdvParticle(spans[idx++], look, li, q, scale); });
     });
     for (; idx < spans.length; idx++) spans[idx].style.display = 'none';
   }
@@ -982,11 +1005,10 @@ function saveActiveLayer(d) {
    own default" - we never invent a value for a field the user never touched,
    so every field below is compared against its real HUD default and omitted
    when it matches (same principle the legacy particles_* export already used
-   for size/alpha/glow/radius - see PARTICLE_ADV_DEFAULTS).
+   for size/alpha/glow/radius - see PARTICLE_LAYER_DEFAULTS).
    Order: enable;texture;color;duration;pattern;rate;life;radius;accel;count;
           speed;size;alpha;glow;emissive;follow
    ══════════════════════════════════════════════════════════════════════ */
-const PART_FIELD_DEFAULTS = { rate: 0.3, life: 3.0, count: 10, speed: 1, speedMin: 0.1, gravity: 0 };
 function fmtF(v, dp) { return Number(v).toFixed(dp); }
 function isDef(v, def, eps) { return v === null || v === undefined || Math.abs(Number(v) - def) < (eps ?? 1e-6); }
 function compactVec(v) { return String(v || '').replace(/\s+/g, ''); }
@@ -996,7 +1018,7 @@ function compactVec(v) { return String(v || '').replace(/\s+/g, ''); }
 function layerExportString(d, i) {
   const lay = layerGet(d, i);
   const mode = partMode(lay.pattern);
-  const A = PARTICLE_ADV_DEFAULTS;
+  const A = PARTICLE_LAYER_DEFAULTS[i];
 
   const enable  = lay.enabled === true ? '1' : lay.enabled === false ? '0' : '';
   const texture = (lay.texture || '').trim();
@@ -1007,16 +1029,16 @@ function layerExportString(d, i) {
   })();
   const duration = (lay.duration === null || lay.duration === undefined) ? '' : fmtF(lay.duration, 1);
   const pattern  = mode.lsl || '';
-  const rate  = isDef(lay.rate, PART_FIELD_DEFAULTS.rate) ? '' : fmtF(lay.rate, 2);
-  const life  = isDef(lay.life, PART_FIELD_DEFAULTS.life) ? '' : fmtF(lay.life, 1);
+  const rate  = isDef(lay.rate, A.rate) ? '' : fmtF(lay.rate, 2);
+  const life  = isDef(lay.life, A.life) ? '' : fmtF(lay.life, 1);
   const radius = isDef(lay.radius, A.radius) ? '' : fmtF(lay.radius, 2);
   // Gravity: the mode may lock it (orbit family); otherwise it's the free slider.
   const effGrav = mode.grav !== null ? mode.grav : lay.accel;
-  const accel = isDef(effGrav, PART_FIELD_DEFAULTS.gravity) ? '' : `<0.000,0.000,${fmtF(effGrav, 3)}>`;
-  const count = isDef(lay.count, PART_FIELD_DEFAULTS.count) ? '' : String(Math.round(lay.count));
+  const accel = isDef(effGrav, A.gravity) ? '' : `<0.000,0.000,${fmtF(effGrav, 3)}>`;
+  const count = isDef(lay.count, A.count) ? '' : String(Math.round(lay.count));
   // Speed is a single "how fast" slider in the UI; the HUD wants a min:max pair, so
-  // the minimum stays at the HUD's own reference minimum (0.1) and only the max varies.
-  const speed = isDef(lay.speedMax, PART_FIELD_DEFAULTS.speed) ? '' : `${fmtF(PART_FIELD_DEFAULTS.speedMin, 2)}:${fmtF(lay.speedMax, 2)}`;
+  // the minimum stays at the HUD's own minimum for that layer and only the max varies.
+  const speed = isDef(lay.speedMax, A.speed) ? '' : `${fmtF(A.speed_min, 2)}:${fmtF(lay.speedMax, 2)}`;
   const size = (() => {
     const s = lay.sizeS ?? A.size_start, e = lay.sizeE ?? A.size_end;
     if (isDef(s, A.size_start) && isDef(e, A.size_end)) return '';
@@ -1067,7 +1089,7 @@ function parseLayerCompactString(str) {
   if (pat !== undefined) {
     v.pattern = (pat === 'angle')
       ? (accelZ === undefined || Math.abs(accelZ) < 1e-6 ? 'orbit' : (accelZ < 0 ? 'softfall' : 'rise'))
-      : (PART_PATTERN_TO_MODE[pat] || '');
+      : (pat === 'explode' && pick(15) !== '0') ? '' : (PART_PATTERN_TO_MODE[pat] || '');
   }
   const rate = pick(5); if (rate !== undefined) v.rate = parseFloat(rate);
   const life = pick(6); if (life !== undefined) v.life = parseFloat(life);
@@ -1102,7 +1124,7 @@ function renderLayerControls(d, i, mode) {
   const adv = mode === 'advanced';
   const wc = f => layerFieldWorks(i, f) ? '' : ' wip-row';
   const wb = () => '';   // particle options no longer show a "Not yet working" badge
-  const A = PARTICLE_ADV_DEFAULTS;
+  const A = PARTICLE_LAYER_DEFAULTS[i];
   const curMode = partMode(lay.pattern);
   const modeOpts = PART_MODE_ORDER.map(v => `<option value="${v}" ${(lay.pattern || '') === v ? 'selected' : ''}>${t(partMode(v).labelKey)}</option>`).join('');
   const gravLocked = curMode.grav !== null;
@@ -1134,10 +1156,10 @@ function renderLayerControls(d, i, mode) {
       </div>
     </div>
     <div class="part-timing-row">
-      <div class="form-group${wc('duration')}"><label>${t('particles_duration')}${wb('duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="4" step="1" min="0"/></div>
+      <div class="form-group${wc('duration')}"><label>${t('particles_duration')}${wb('duration')}</label><input type="number" class="f-part-dur" value="${lay.duration ?? ''}" placeholder="${A.duration}" step="1" min="0"/></div>
       ${adv
-        ? `<div class="form-group${wc('rate')}"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="0.3" step="0.05" min="0"/></div>
-           <div class="form-group${wc('life')}"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="3" step="0.5" min="0"/></div>`
+        ? `<div class="form-group${wc('rate')}"><label>${t('part_rate')}</label><input type="number" class="f-part-rate" value="${lay.rate ?? ''}" placeholder="${A.rate}" step="0.05" min="0"/></div>
+           <div class="form-group${wc('life')}"><label>${t('part_life')}</label><input type="number" class="f-part-life" value="${lay.life ?? ''}" placeholder="${A.life}" step="0.5" min="0"/></div>`
         : `<div class="form-group${wc('pattern')}"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>`}
     </div>`;
 
@@ -1147,8 +1169,8 @@ function renderLayerControls(d, i, mode) {
     <div class="adv-motion-grid">
       <div class="${wc('radius').trim()}">${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
       ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked, wc('accel'))}
-      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, 10, 1, 50, 1, false, wc('count'))}
-      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, 1, 0, 3, 0.1, false, wc('speed'))}
+      ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, A.count, 1, 50, 1, false, wc('count'))}
+      ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, A.speed, 0, 3, 0.1, false, wc('speed'))}
     </div>
     <p class="editor-hint editor-hint-bare" style="margin:16px 0 10px;"><i class="fa-solid fa-circle-info"></i>&nbsp;${t('adv_intro')}</p>
     <div class="adv-grid">
