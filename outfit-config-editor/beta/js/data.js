@@ -459,6 +459,7 @@ const DEFAULT_OUTFIT = () => ({
   nudity_permission: null,
   hairstyle_permission: null,
   clothes_permission: null,
+  accessories_permission: null,
   lock_ankles: null,
   pg_safe_mode: '',
   hover_enabled: false,

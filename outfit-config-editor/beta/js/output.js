@@ -102,6 +102,7 @@ function serializeSettingsBlock(key, d, opts) {
   pushBool('nudity_permission',    d.nudity_permission);
   pushBool('hairstyle_permission', d.hairstyle_permission);
   pushBool('clothes_permission',   d.clothes_permission);
+  pushBool('accessories_permission', d.accessories_permission);
   pushBool('lock_ankles',          d.lock_ankles);
   if (d.pg_safe_mode) lines.push(`    "pg_safe_mode": "${d.pg_safe_mode}",`);
   if (d.hover_enabled && d.hover !== null && d.hover !== undefined && d.hover !== '') {
@@ -190,7 +191,7 @@ function previewGroupConfig(id) {
 // separately since it's a nested object.
 const PASTE_CATEGORY_FIELDS = {
   settings:  ['gender','animations_enabled','skelfix_change','skelfix_reload',
-              'nudity_permission','hairstyle_permission','clothes_permission',
+              'nudity_permission','hairstyle_permission','clothes_permission','accessories_permission',
               'lock_ankles','pg_safe_mode','hover_enabled','hover'],
   tags:      ['tags'],
   particles: ['particles_enabled','particles_texture','particles_duration',

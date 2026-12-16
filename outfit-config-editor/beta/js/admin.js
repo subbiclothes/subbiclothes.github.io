@@ -53,8 +53,9 @@
     d.nudity_permission = _tri();
     d.hairstyle_permission = _tri();
     d.clothes_permission = _tri();
+    d.accessories_permission = _tri();
     d.lock_ankles = _tri();
-    d.pg_safe_mode = _ar(['','Dress me','Replace Avatar','Block Nudity']);
+    d.pg_safe_mode = _ar(['','Dress me','Replace Avatar','Back Home','Block Nudity']);
     if (_ac(0.5)) { d.hover_enabled = true; d.hover = _af(-3, 3, 3); }
 
     BODY_PARTS.forEach(p => {

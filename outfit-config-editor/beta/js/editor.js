@@ -269,7 +269,6 @@ function rgbSpeedSliderHTML(cls, value) {
 // `kind` is 'outfit' or 'group' since tags live in a different field/class for
 // each (d.tags/.f-tags vs g.groupTags/.f-group-tags).
 function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
-  const wip = `<span class="wip-badge">${t('wip')}</span>`;
   const tagsClass   = kind === 'group' ? 'f-group-tags' : 'f-tags';
   const tagsLabel   = kind === 'group' ? 'sec_group_tags' : 'sec_tags';
   const tagsHelp    = kind === 'group' ? 'sec_group_tags_help' : 'sec_tags_help';
@@ -295,12 +294,13 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
             </div>
             <div class="toggle-desc">${t('gender_desc')}</div>
           </div>
-          <div class="form-group wip-row">
-            <label>${t('pg_safe_mode')} ${wip}</label>
+          <div class="form-group">
+            <label>${t('pg_safe_mode')}</label>
             <select class="f-pg-safe">
               <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
               <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
               <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
+              <option value="Back Home"      ${d.pg_safe_mode==='Back Home'?'selected':''}>${t('pg_opt_home')}</option>
               <option value="Block Nudity"   ${d.pg_safe_mode==='Block Nudity'?'selected':''}>${t('pg_opt_block')}</option>
             </select>
             <div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
@@ -328,7 +328,6 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
 // the Animations section - see renderAnimationsSectionHTML). This is
 // the content of the "Settings" tab, besides Commands.
 function renderSettingsTogglesSectionHTML(d) {
-  const wip = `<span class="wip-badge">${t('wip')}</span>`;
   return `
     <div class="section" id="sec_toggles" data-tab="settings">
       <div class="section-header" onclick="toggleSection('sec_toggles')">
@@ -350,16 +349,20 @@ function renderSettingsTogglesSectionHTML(d) {
           <div><div class="toggle-label">${t('nudity')}</div><div class="toggle-desc">${t('nudity_desc')}</div></div>
           ${tristateHTML('f-nudity', d.nudity_permission)}
         </div>
-        <div class="toggle-row wip-row">
-          <div><div class="toggle-label">${t('hairstyle_perm')} ${wip}</div><div class="toggle-desc">${t('hairstyle_perm_desc')}</div></div>
-          ${tristateHTML('f-hairstyle', d.hairstyle_permission)}
-        </div>
-        <div class="toggle-row wip-row">
-          <div><div class="toggle-label">${t('clothes_perm')} ${wip}</div><div class="toggle-desc">${t('clothes_perm_desc')}</div></div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('clothes_perm')}</div><div class="toggle-desc">${t('clothes_perm_desc')}</div></div>
           ${tristateHTML('f-clothes', d.clothes_permission)}
         </div>
-        <div class="toggle-row wip-row">
-          <div><div class="toggle-label">${t('lock_ankles')} ${wip}</div><div class="toggle-desc">${t('lock_ankles_desc')}</div></div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('accessories_perm')}</div><div class="toggle-desc">${t('accessories_perm_desc')}</div></div>
+          ${tristateHTML('f-accessories', d.accessories_permission)}
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('hairstyle_perm')}</div><div class="toggle-desc">${t('hairstyle_perm_desc')}</div></div>
+          ${tristateHTML('f-hairstyle', d.hairstyle_permission)}
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('lock_ankles')}</div><div class="toggle-desc">${t('lock_ankles_desc')}</div></div>
           ${tristateHTML('f-lock-ankles', d.lock_ankles)}
         </div>
         <p class="editor-hint editor-hint-bare" style="margin-top:14px;">
@@ -2243,6 +2246,7 @@ function saveActiveEditor() {
   d.nudity_permission    = getTs('f-nudity');
   d.hairstyle_permission = getTs('f-hairstyle');
   d.clothes_permission   = getTs('f-clothes');
+  d.accessories_permission = getTs('f-accessories');
   d.lock_ankles          = getTs('f-lock-ankles');
   d.pg_safe_mode         = get('.f-pg-safe').value;
   d.hover_enabled        = get('.f-hover-en') ? get('.f-hover-en').checked : false;

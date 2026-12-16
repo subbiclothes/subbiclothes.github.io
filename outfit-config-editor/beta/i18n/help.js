@@ -46,6 +46,7 @@ const HELP = {
       <ul>
         <li><b>Gender</b> changes the pronouns used in the HUD's messages.</li>
         <li><b>Tags</b> are words for finding outfits from the HUD, like <code>summer</code> or <code>formal</code>. Type one and press Enter. Click a tag to rename it or give it a color.</li>
+        <li><b>PG-Safe mode</b> is what the HUD does if PG-Safe triggers, for example in a region where nudity is not allowed. <b>Dress me</b> puts your clothes back on, <b>Replace Avatar</b> changes you into your safe outfit, <b>Back Home</b> teleports you to your safe place, and <b>Block Nudity</b> removes the permission to undress you.</li>
         <li>Group tags are separate. Outfits don't inherit them.</li>
       </ul>
       <h4>Biography</h4>
@@ -107,7 +108,10 @@ const HELP = {
         <li><b>Hover height</b> raises or lowers your avatar with this outfit. Useful when shoes or a body leave you floating or sunk in the ground.</li>
         <li><b>Skeleton fix</b> corrects a deformed body after changing avatar or reloading the outfit.</li>
         <li><b>Nudity permission</b> decides if other people can undress you down to the last layer.</li>
+        <li><b>Clothes, Accessories and Hairstyle permission</b> decide if other people can change each of those.</li>
+        <li><b>Lock ankles</b> keeps your ankles still.</li>
       </ul>
+      <p>Permissions here are the <b>Public</b> ones, for everyone. What you gave to friends, your group or your whitelist stays the same.</p>
       <p>On <b>Auto</b>, the group or the HUD decides.</p>
       <h4>Commands</h4>
       <p>Chat commands sent when you put on the outfit, for example to turn on an accessory. Each one has a channel and a text: channel <code>85</code> with <code>on</code> is the same as typing <code>/85 on</code>.</p>
@@ -158,6 +162,7 @@ const HELP = {
       <ul>
         <li><b>Género</b> cambia los pronombres que usa el HUD en sus mensajes.</li>
         <li><b>Etiquetas</b> son palabras para encontrar outfits desde el HUD, como <code>verano</code> o <code>formal</code>. Escribe una y pulsa Enter. Haz clic en ella para renombrarla o darle color.</li>
+        <li><b>Modo PG-Safe</b> es lo que hace el HUD si PG-Safe se activa, por ejemplo en una región donde no se permite la desnudez. <b>Vestirme</b> te vuelve a poner la ropa, <b>Reemplazar Avatar</b> te cambia a tu outfit seguro, <b>Volver a casa</b> te teletransporta a tu lugar seguro, y <b>Bloquear desnudez</b> quita el permiso para desvestirte.</li>
         <li>Las etiquetas de grupo van aparte. Los outfits no las heredan.</li>
       </ul>
       <h4>Biografía</h4>
@@ -219,7 +224,10 @@ const HELP = {
         <li><b>Altura (hover)</b> sube o baja tu avatar con este outfit. Útil cuando unos zapatos o un cuerpo te dejan flotando o hundido en el suelo.</li>
         <li><b>Fix esqueleto</b> corrige un cuerpo deformado al cambiar de avatar o recargar el outfit.</li>
         <li><b>Permiso de desnudez</b> decide si otras personas pueden desvestirte hasta la última capa.</li>
+        <li><b>Permiso de ropa, accesorios y peinado</b> deciden si otras personas pueden cambiarte cada cosa.</li>
+        <li><b>Bloquear tobillos</b> los mantiene quietos.</li>
       </ul>
+      <p>Estos permisos son los <b>públicos</b>, para todo el mundo. Lo que hayas dado a amigos, a tu grupo o a tu whitelist no cambia.</p>
       <p>En <b>Auto</b> decide el grupo o el HUD.</p>
       <h4>Comandos</h4>
       <p>Comandos de chat que se envían al ponerte el outfit, por ejemplo para encender un accesorio. Cada uno tiene un canal y un texto: canal <code>85</code> con <code>on</code> es lo mismo que escribir <code>/85 on</code>.</p>

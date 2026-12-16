@@ -210,6 +210,7 @@ function parseSettingsBlock(obj, d) {
   if (obj.nudity_permission !== undefined) d.nudity_permission = obj.nudity_permission;
   if (obj.hairstyle_permission !== undefined) d.hairstyle_permission = obj.hairstyle_permission;
   if (obj.clothes_permission !== undefined)   d.clothes_permission = obj.clothes_permission;
+  if (obj.accessories_permission !== undefined) d.accessories_permission = obj.accessories_permission;
   if (obj.lock_ankles !== undefined)          d.lock_ankles = obj.lock_ankles;
   if (obj.pg_safe_mode !== undefined)         d.pg_safe_mode = obj.pg_safe_mode;
   if (obj.hover !== undefined) {
