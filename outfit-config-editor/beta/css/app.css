@@ -1262,6 +1262,9 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
 .ts-btn.ts-active { background: var(--pink-soft); color: var(--pink); }
 .ts-btn:hover:not(.ts-active) { background: var(--bg-hover); color: var(--text-muted); }
 
+/* Inline warning under a field */
+.field-warning { color: var(--warning); font-size: 14px; line-height: 1.4; }
+
 /* ── WIP BADGE ── */
 .wip-badge {
   display: inline-block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;

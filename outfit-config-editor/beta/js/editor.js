@@ -296,14 +296,14 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
           </div>
           <div class="form-group">
             <label>${t('pg_safe_mode')}</label>
-            <select class="f-pg-safe">
+            <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
               <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
               <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
               <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
-              <option value="Back Home"      ${d.pg_safe_mode==='Back Home'?'selected':''}>${t('pg_opt_home')}</option>
               <option value="Block Nudity"   ${d.pg_safe_mode==='Block Nudity'?'selected':''}>${t('pg_opt_block')}</option>
             </select>
             <div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
+            <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
           </div>
         </div>
         <div class="form-group" style="margin-top:12px;">
