@@ -331,11 +331,11 @@
       'Lock Avatar','Notifications','Keep Undies','Safe Undress','Sounds','Animations',
       'Local BP','Short Names','R.Notifs','Anims onsit','Lock Ankles','SkelFix (C)',
       'SkelFix (R)','Reload Avatar','Rem Accessories','Block Access','cmdWarning',
-      '(G)eneral','(M)ature','(A)dult','Auto Outfit Pick','Only Outfits','Stop w/o Notifs'
-    ]; // 35  (32 Auto Outfit Pick · 33 Only Outfits · 34 Stop w/o Notifs)
+      '(G)eneral','(M)ature','(A)dult','Auto Outfit Pick','Only Outfits','Stop w/o Notifs','Block Public'
+    ]; // 36  (32 Auto Outfit Pick · 33 Only Outfits · 34 Stop w/o Notifs · 35 Block Public)
     // Factory value of each option (Settings.lsl general_options), used to fill
     // the options an older, shorter backup doesn't carry.
-    const OPT_DEFAULTS = '01011100100101001101100000110100100';
+    const OPT_DEFAULTS = '010111001001010011011000001101001001';
 
     const NUM_FIELDS = [
       { label: lc('Gender', 'Género'),                     map: ['Neutral','Male','Female'] },
@@ -348,7 +348,7 @@
       { label: lc('Volume', 'Volumen'),                    unit: '%', min: 0, max: 100, int: true },
     ]; // 8 (v1 backups carry only the first 5)
     // HUD factory values (Settings.lsl), used to fill missing numeric fields.
-    const NUM_DEFAULTS = ['0','0','0','5.000000','0.000000','1','1','100'];
+    const NUM_DEFAULTS = ['0','0','0','5.000000','2.000000','1','1','100'];
 
     const PERM_NAMES = [
       'Clothes','Outfits','Accessories','Hairstyle','Nudity','Remote','Random',
@@ -358,16 +358,16 @@
 
     /* HUD Settings-menu grouping (mirrors the submenus in Settings.lsl) so the
        editor matches how the HUD itself organizes these. `opts`/`ratings` index
-       OPT_NAMES; `nums` index NUM_FIELDS. All 35 options appear in one group. */
+       OPT_NAMES; `nums` index NUM_FIELDS. All 36 options appear in one group. */
     const CATEGORIES = [
       { label: lc('Access', 'Acceso'),                icon: 'fa-key',              opts: [0, 6, 7] },
-      { label: 'PG-Safe',                             icon: 'fa-shield-halved',    nums: [2], opts: [1, 2, 26, 27], ratings: [29, 30, 31] },
+      { label: 'PG-Safe',                             icon: 'fa-shield-halved',    nums: [2], opts: [1, 2, 26, 35], ratings: [29, 30, 31] },
       { label: lc('Range', 'Rango'),                  icon: 'fa-ruler-horizontal', nums: [3, 4], opts: [3, 20] },
       { label: lc('Clothes', 'Ropa'),                 icon: 'fa-shirt',            opts: [14, 15, 18, 32, 33] },
       { label: lc('Messages', 'Mensajes'),            icon: 'fa-comment',          nums: [1, 0], opts: [13, 19, 34] },
       { label: lc('Animations', 'Animaciones'),       icon: 'fa-film',             opts: [17, 21, 22, 23, 24] },
       { label: lc('Sounds', 'Sonidos'),               icon: 'fa-volume-high',      nums: [5, 6, 7], opts: [16] },
-      { label: lc('Others', 'Otros'),                 icon: 'fa-gears',            opts: [12, 25, 28] },
+      { label: lc('Others', 'Otros'),                 icon: 'fa-gears',            opts: [12, 25, 28, 27] },
     ];
 
     // The 6 legacy "*Prm" option bits in the o-block duplicate their Public
@@ -401,7 +401,8 @@
       24: ['Fix a broken skeleton when reloading the outfit.', 'Corrige el esqueleto roto al recargar el outfit.'],
       25: ['Auto-restore your avatar when the HUD starts.', 'Restaura tu avatar automáticamente al iniciar el HUD.'],
       26: ['When PG-Safe triggers, also remove accessories / items.', 'Cuando se dispara PG-Safe, también quita accesorios/objetos.'],
-      27: ['When PG-Safe triggers, lock the HUD to the owner only.', 'Cuando se dispara PG-Safe, bloquea el HUD solo para el dueño.'],
+      35: ['When PG-Safe triggers, turn off Public Access.', 'Cuando se dispara PG-Safe, desactiva el Acceso Público.'],
+      27: ['Block remote commands (/55, /65, /45). The inverse of the HUD Remote switch.', 'Bloquea los comandos remotos (/55, /65, /45). Es el inverso del interruptor Remote del HUD.'],
       28: ['Notify you when an unknown command is sent.', 'Te avisa cuando se envía un comando desconocido.'],
       29: ['Trigger PG-Safe in General-rated regions.', 'Dispara PG-Safe en regiones con rating General.'],
       30: ['Trigger PG-Safe in Mature-rated regions.', 'Dispara PG-Safe en regiones con rating Mature.'],
@@ -420,7 +421,7 @@
       7: ['Volume of the HUD sounds (0 to 100).', 'Volumen de los sonidos del HUD (0 a 100).'],
     };
 
-    const OPT_LEN = 35, PERM_LEN = 56, NUM_LEN = 5;
+    const OPT_LEN = 36, PERM_LEN = 56, NUM_LEN = 5;
     // v1 = 5 numerics, v2 = 8 (adds the sound settings). Edits are always written as v2.
     const KNOWN_VERSIONS = ['1', '2'], SCHEMA_V = '2';
 
@@ -653,7 +654,7 @@
 
     /* ── Working model ── */
     let current = null;   // the {v,o,n,p} currently displayed (or null)
-    let oBits = '';       // 35-char options bitstring - editable working copy
+    let oBits = '';       // 36-char options bitstring - editable working copy
     let pBits = '';       // 56-char permissions bitstring - editable
     let nParts = [];      // numeric values (NUM_FIELDS); any extra the HUD sends is preserved
     let currentCsv = '';  // the SC1|… line for the current state
