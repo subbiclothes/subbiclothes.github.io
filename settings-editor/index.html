@@ -300,6 +300,9 @@
       'SkelFix (R)','Reload Avatar','Rem Accessories','Block Access','cmdWarning',
       '(G)eneral','(M)ature','(A)dult','Auto Outfit Pick','Only Outfits','Stop w/o Notifs'
     ]; // 35  (32 Auto Outfit Pick · 33 Only Outfits · 34 Stop w/o Notifs)
+    // Factory value of each option (Settings.lsl general_options), used to fill
+    // the options an older, shorter backup doesn't carry.
+    const OPT_DEFAULTS = '01011100100101001101100000110100100';
 
     const NUM_FIELDS = [
       { label: lc('Gender', 'Género'),                     map: ['Neutral','Male','Female'] },
@@ -307,7 +310,12 @@
       { label: lc('PG-Safe mode', 'Modo PG-Safe'),         map: ['Dress me','Replace Avatar','Back Home','Block Nudity'] },
       { label: lc('Min. range', 'Rango mínimo'),           unit: 'm', min: 1 },
       { label: lc('Range notif cooldown', 'Cooldown notif. de rango'), unit: 's', min: 0 },
-    ]; // 5
+      { label: 'Dress SFX',                                 map: ['Off','On'] },
+      { label: 'Avatar SFX',                                map: ['Off','On'] },
+      { label: lc('Volume', 'Volumen'),                    unit: '%', min: 0, max: 100, int: true },
+    ]; // 8 (v1 backups carry only the first 5)
+    // HUD factory values (Settings.lsl), used to fill missing numeric fields.
+    const NUM_DEFAULTS = ['0','0','0','5.000000','0.000000','1','1','100'];
 
     const PERM_NAMES = [
       'Clothes','Outfits','Accessories','Hairstyle','Nudity','Remote','Random',
@@ -325,7 +333,8 @@
       { label: lc('Clothes', 'Ropa'),                 icon: 'fa-shirt',            opts: [14, 15, 18, 32, 33] },
       { label: lc('Messages', 'Mensajes'),            icon: 'fa-comment',          nums: [1, 0], opts: [13, 19, 34] },
       { label: lc('Animations', 'Animaciones'),       icon: 'fa-film',             opts: [17, 21, 22, 23, 24] },
-      { label: lc('Others', 'Otros'),                 icon: 'fa-gears',            opts: [12, 25, 16, 28] },
+      { label: lc('Sounds', 'Sonidos'),               icon: 'fa-volume-high',      nums: [5, 6, 7], opts: [16] },
+      { label: lc('Others', 'Otros'),                 icon: 'fa-gears',            opts: [12, 25, 28] },
     ];
 
     // The 6 legacy "*Prm" option bits in the o-block duplicate their Public
@@ -373,16 +382,20 @@
       2: ['How PG-Safe responds when it triggers.', 'Cómo responde PG-Safe cuando se dispara.'],
       3: ['Minimum distance (metres) required to interact.', 'Distancia mínima (metros) para poder interactuar.'],
       4: ['Cooldown (seconds) between out-of-range notifications.', 'Cooldown (segundos) entre notificaciones de fuera de rango.'],
+      5: ['Dress / undress sounds.', 'Sonidos al vestir / desvestir.'],
+      6: ['Sound when the avatar is replaced.', 'Sonido al reemplazar el avatar.'],
+      7: ['Volume of the HUD sounds (0 to 100).', 'Volumen de los sonidos del HUD (0 a 100).'],
     };
 
     const OPT_LEN = 35, PERM_LEN = 56, NUM_LEN = 5;
 
     /* ── Helpers ── */
     function onlyBits(s) { return String(s || '').replace(/[^01]/g, ''); }
-    function fixLen(bits, len) { // pad-right / truncate; returns {bits, changed}
+    // pad-right (from `defaults`, else '0') / truncate; returns {bits, changed}
+    function fixLen(bits, len, defaults) {
       const clean = onlyBits(bits);
       let out = clean;
-      if (out.length < len) out = out.padEnd(len, '0');
+      if (out.length < len) out = out + (defaults || '').slice(out.length, len).padEnd(len - out.length, '0');
       else if (out.length > len) out = out.slice(0, len);
       return { bits: out, changed: clean.length !== len };
     }
@@ -605,9 +618,9 @@
 
     /* ── Working model ── */
     let current = null;   // the {v,o,n,p} currently displayed (or null)
-    let oBits = '';       // 34-char options bitstring - editable working copy
+    let oBits = '';       // 35-char options bitstring - editable working copy
     let pBits = '';       // 56-char permissions bitstring - editable
-    let nParts = [];      // numeric values - first 5 are editable; any extra (e.g. sound settings) are preserved
+    let nParts = [];      // numeric values (NUM_FIELDS); any extra the HUD sends is preserved
     let currentCsv = '';  // the SC1|… line for the current state
 
     /* ── Backups: 1 auto slot + 2 named manual slots, in localStorage ── */
@@ -762,13 +775,13 @@
         ));
       }
 
-      const oFix = fixLen(o, OPT_LEN);
+      const oFix = fixLen(o, OPT_LEN, OPT_DEFAULTS);
       const pFix = fixLen(p, PERM_LEN);
       const nSplit = String(n || '').split('_');
 
       if (oFix.changed) warns.push(lc(
-        `The options block should be ${OPT_LEN} bits - it was adjusted to fit.`,
-        `El bloque de opciones debería tener ${OPT_LEN} bits - se ajustó para encajar.`));
+        `The options block should be ${OPT_LEN} bits - it was adjusted to fit (missing options take the HUD default).`,
+        `El bloque de opciones debería tener ${OPT_LEN} bits - se ajustó para encajar (las opciones que faltan toman el valor por defecto del HUD).`));
       if (pFix.changed) warns.push(lc(
         `The permissions block should be ${PERM_LEN} bits - it was adjusted to fit.`,
         `El bloque de permisos debería tener ${PERM_LEN} bits - se ajustó para encajar.`));
@@ -804,12 +817,11 @@
     function buildCsv() {
       return 'SC1|' + oBits.split('').join(',') + '|' + nParts.join(',') + '|' + pBits.split('').join(',');
     }
-    // Keep every numeric the HUD sent - including the trailing sound fields this
-    // editor doesn't render - so a round-trip never drops them. Only pad up when
-    // some of the first NUM_LEN editable fields are missing.
+    // Keep every numeric the HUD sent, so a round-trip never drops any. Missing
+    // fields (e.g. the sound settings of a v1 backup) get the HUD's factory value.
     function padNums(arr) {
       const out = arr.slice();
-      while (out.length < NUM_LEN) out.push('0');
+      while (out.length < NUM_FIELDS.length) out.push(NUM_DEFAULTS[out.length]);
       return out;
     }
     function flipBit(str, i) {
@@ -857,6 +869,8 @@
       const editor = document.createElement('input');
       editor.type = 'number'; editor.step = '0.1';
       editor.min = (f.min != null ? f.min : 0);
+      if (f.max != null) editor.max = f.max;
+      if (f.int) editor.step = '1';
       editor.className = 'dx-inline-input';
       const cur = parseFloat(raw);
       editor.value = isNaN(cur) ? 0 : cur;
@@ -864,7 +878,8 @@
         let val = parseFloat(editor.value);
         if (isNaN(val)) val = 0;
         if (f.min != null && val < f.min) val = f.min;
-        nParts[ni] = val.toFixed(6);
+        if (f.max != null && val > f.max) val = f.max;
+        nParts[ni] = f.int ? String(Math.round(val)) : val.toFixed(6);
         finishNumEdit(span, ni);
       };
       editor.addEventListener('blur', commit);
