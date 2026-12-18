@@ -42,6 +42,12 @@ function decodeTitleText(raw) {
     : { text: m[3], mode: 'scroll', scrollSize: secs ?? 0.3, scrollLength: length ?? 20 };
 }
 
+// The HUD reads a JSON string value up to the next '"', so straight double quotes
+// in free text are written as typographic ones.
+function smartQuotes(s) {
+  return String(s || '').replace(/"/g, (q, i, str) => (i === 0 || /[\s(\[{]/.test(str[i - 1])) ? '\u201C' : '\u201D');
+}
+
 function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }

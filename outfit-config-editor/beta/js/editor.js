@@ -2274,9 +2274,9 @@ function saveActiveEditor() {
   d.title_auto_split        = get('.f-title-autosplit') ? get('.f-title-autosplit').checked : false;
   const _segCont            = document.getElementById('titleSegments');
   if (_segCont && _segCont.style.display !== 'none') {
-    d.title_text = [...document.querySelectorAll('.f-title-seg')].map(i => i.value).join('|').replace(/\n/g, '\\n');
+    d.title_text = smartQuotes([...document.querySelectorAll('.f-title-seg')].map(i => i.value).join('|')).replace(/\n/g, '\\n');
   } else {
-    d.title_text = get('.f-title-txt').value.replace(/\n/g, '\\n');
+    d.title_text = smartQuotes(get('.f-title-txt').value).replace(/\n/g, '\\n');
   }
   d.title_mode              = get('.f-title-mode-seq') && get('.f-title-mode-seq').checked ? 'sequential'
                              : get('.f-title-mode-scroll') && get('.f-title-mode-scroll').checked ? 'scroll' : null;
@@ -2285,7 +2285,7 @@ function saveActiveEditor() {
   if (get('.f-title-seq-duration'))  d.title_seq_duration  = parseFloat(get('.f-title-seq-duration').value) || d.title_seq_duration;
   d.title_color_enabled     = get('.f-title-col-en') ? get('.f-title-col-en').checked : false;
   d.title_color             = colorInputValue(get('.f-title-col'));
-  if (get('.f-bio')  !== null) d.biography = get('.f-bio').value.replace(/\n/g, '\\n');
+  if (get('.f-bio')  !== null) d.biography = smartQuotes(get('.f-bio').value).replace(/\n/g, '\\n');
   const _cmds = serializeCommands();
   if (_cmds !== null) d.commands = _cmds;
 
@@ -2304,6 +2304,11 @@ const BIO_LIMIT = 1023;
 function bioByteLen(s) { return new TextEncoder().encode(s || '').length; }
 
 function updateBioCounter(ta) {
+  if (ta.value.indexOf('"') !== -1) {                // typographic quotes cost 3 bytes: convert before counting
+    const pos = ta.selectionStart;
+    ta.value = smartQuotes(ta.value);
+    try { ta.selectionStart = ta.selectionEnd = pos; } catch (e) {}
+  }
   if (bioByteLen(ta.value) > BIO_LIMIT) {
     const arr = Array.from(ta.value);                 // split by code point so emoji stay whole
     while (arr.length && bioByteLen(arr.join('')) > BIO_LIMIT) arr.pop();

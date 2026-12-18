@@ -133,9 +133,9 @@ function serializeSettingsBlock(key, d, opts) {
   });
   lines.push('');
   pushBool('title_enabled', d.title_enabled);
-  if (d.title_text) lines.push(`    "title_text": "${encodeTitleText(d).replace(/\n/g, '\\n')}",`);
+  if (d.title_text) lines.push(`    "title_text": "${smartQuotes(encodeTitleText(d)).replace(/\n/g, '\\n')}",`);
   if (d.title_color_enabled) lines.push(`    "title_color": "${encodeColorForOutput(d.title_color)}",`);
-  if (d.biography) lines.push(`    "biography": "${d.biography.replace(/\n/g, '\\n')}",`);
+  if (d.biography) lines.push(`    "biography": "${smartQuotes(d.biography).replace(/\n/g, '\\n')}",`);
   if (d.commands && d.commands.trim()) lines.push(`    "commands": "${d.commands.trim().replace(/"/g, '')}",`);
   // Close the block JSON-style: drop trailing blank lines, strip the comma off the
   // last field so the object is valid JSON, then emit "}," before the END marker.

@@ -111,6 +111,23 @@
     }
     .dx-arch-rename:focus { outline: none; }
 
+    /* Lists (SCL1) */
+    .dx-ls-text { width: 100%; min-height: 86px; resize: vertical; line-height: 1.5; }
+    .dx-ls-sec { margin-top: 20px; }
+    .dx-ls-sec .dx-subhead { display: flex; align-items: center; gap: 8px; margin-top: 0; }
+    .dx-ls-count { color: var(--pink); }
+    .dx-ls-empty { font-size: var(--fs-meta); color: var(--text-dim); font-style: italic; padding: 4px 2px; }
+    .dx-ls-add { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .dx-ls-add .dx-input { min-width: 150px; padding: 8px 10px; }
+    .dx-ls-add .dx-ls-coords { flex: 0 1 130px; min-width: 110px; }
+    .dx-ls-err { font-size: var(--fs-meta); color: #ff8a8a; margin-top: 6px; }
+    .dx-ls-err:empty { display: none; }
+    .dx-ls-excl { margin-bottom: 8px; max-width: 340px; }
+    .dx-pp-box { padding: 12px; margin: -2px 0 4px; background: var(--bg-deep); border: 1px solid var(--border-dim); border-radius: var(--radius); }
+    .dx-pp-box .dx-sub { margin-bottom: 10px; }
+    .dx-opt.locked { cursor: not-allowed; opacity: .45; }
+    .dx-ls-line { margin-top: 8px; }
+
     /* Options grid */
     .dx-opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
     .dx-opt {
@@ -265,7 +282,7 @@
       <p class="dx-sub"><span data-lc="en">Paste a backup URL or an <code>SC1|&hellip;</code> line and load it.</span><span data-lc="es">Pega una URL de copia o una línea <code>SC1|&hellip;</code> y cárgala.</span></p>
       <div class="dx-input-row">
         <input type="text" id="dx-url-input" class="dx-input" spellcheck="false" autocomplete="off"
-               placeholder="https://subbiclothes.com/settings-editor/?v=1&o=…   ·   or   ·   SC1|0,1,…|…|…">
+               placeholder="https://subbiclothes.com/settings-editor/?v=2&o=…   ·   or   ·   SC1|0,1,…|…|…">
         <button class="btn-primary" id="dx-decode-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load</span><span data-lc="es">Cargar</span></button>
       </div>
       <p class="dx-example-link"><button type="button" class="btn-ghost btn-sm dx-sample-btn" id="dx-example"><i class="fa-solid fa-flask"></i> <span data-lc="en">Load a sample</span><span data-lc="es">Cargar un ejemplo</span></button></p>
@@ -280,6 +297,22 @@
 
     <!-- EXPORT (bottom) -->
     <div id="dx-export-slot"></div>
+
+    <!-- LISTS (SCL1) -->
+    <div class="dx-card" id="dx-lists-card">
+      <div class="dx-h"><i class="fa-solid fa-address-book"></i> <span data-lc="en">Lists</span><span data-lc="es">Listas</span></div>
+      <p class="dx-sub">
+        <span data-lc="en">Paste the <code>SCL1&hellip;</code> lines your HUD prints on <code>export</code> to review your Whitelist, Blacklist, Masters and regions, or start an empty set. Lists are never saved in this browser or put in a link.</span>
+        <span data-lc="es">Pega las líneas <code>SCL1&hellip;</code> que imprime tu HUD con <code>export</code> para revisar tu Whitelist, Blacklist, Masters y regiones, o empieza un conjunto vacío. Las listas nunca se guardan en este navegador ni van en un enlace.</span>
+      </p>
+      <textarea id="dx-ls-input" class="dx-input dx-ls-text" spellcheck="false" autocomplete="off" placeholder="SCL1··wl_name_uuid··bl_…"></textarea>
+      <div class="dx-btn-row">
+        <button class="btn-primary btn-sm" id="dx-ls-load"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load lists</span><span data-lc="es">Cargar listas</span></button>
+        <button class="btn-ghost btn-sm" id="dx-ls-new"><i class="fa-solid fa-plus"></i> <span data-lc="en">Start empty</span><span data-lc="es">Empezar vacío</span></button>
+      </div>
+      <div class="dx-ls-err" id="dx-ls-load-err"></div>
+      <div id="dx-ls-body"></div>
+    </div>
   </main>
 
   <script src="/js/shell.js"></script>
@@ -388,6 +421,8 @@
     };
 
     const OPT_LEN = 35, PERM_LEN = 56, NUM_LEN = 5;
+    // v1 = 5 numerics, v2 = 8 (adds the sound settings). Edits are always written as v2.
+    const KNOWN_VERSIONS = ['1', '2'], SCHEMA_V = '2';
 
     /* ── Helpers ── */
     function onlyBits(s) { return String(s || '').replace(/[^01]/g, ''); }
@@ -732,7 +767,7 @@
       const parts = text.split('|');
       if ((parts[0] || '').trim().toUpperCase() !== 'SC1') return null;
       return {
-        v: '1',
+        v: (parts[2] || '').split(',').length >= 8 ? '2' : '1',
         o: (parts[1] || '').split(',').map(s => s.trim()).join(''),
         n: (parts[2] || '').split(',').map(s => s.trim()).join('_'),
         p: (parts[3] || '').split(',').map(s => s.trim()).join(''),
@@ -746,6 +781,12 @@
       if (sc1i !== -1) {
         const rec = recFromSC1(text.slice(sc1i));
         if (rec && (rec.o || rec.n || rec.p)) { decodeRecord(rec); return; }
+      }
+      if (text.indexOf('SCL1') !== -1) {
+        document.getElementById('dx-ls-input').value = text;
+        loadListsText(text);
+        document.getElementById('dx-lists-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
       }
       const params = getParams(text);
       const rec = { v: params.get('v'), o: params.get('o'), n: params.get('n'), p: params.get('p') };
@@ -768,10 +809,10 @@
 
       // Warnings (non-fatal)
       const warns = [];
-      if (v !== null && v !== '1') {
+      if (v !== null && !KNOWN_VERSIONS.includes(v)) {
         warns.push(lc(
-          `This link uses schema version <strong>${esc(v)}</strong>. This page decodes version 1 - some fields may be off.`,
-          `Este enlace usa la versión de esquema <strong>${esc(v)}</strong>. Esta página decodifica la versión 1 - algunos campos pueden no coincidir.`
+          `This link uses schema version <strong>${esc(v)}</strong>. This page decodes versions 1 and 2 - some fields may be off.`,
+          `Este enlace usa la versión de esquema <strong>${esc(v)}</strong>. Esta página decodifica las versiones 1 y 2 - algunos campos pueden no coincidir.`
         ));
       }
 
@@ -795,7 +836,7 @@
       oBits  = oFix.bits;
       pBits  = pFix.bits;
       nParts = padNums(nSplit);
-      current = { v: v, o: oBits, n: nParts.join('_'), p: pBits };
+      current = { v: SCHEMA_V, o: oBits, n: nParts.join('_'), p: pBits };
       currentCsv = buildCsv();
 
       document.getElementById('dx-editor').innerHTML =
@@ -804,7 +845,7 @@
       document.getElementById('dx-export-slot').innerHTML =
         `<div class="dx-export-lead"><i class="fa-solid fa-file-export"></i> ${lc('Export', 'Exportar')}</div>`
         + renderImport(currentCsv)
-        + renderRaw(v === null ? '-' : v, oBits, current.n, pBits, currentCsv);
+        + renderRaw(SCHEMA_V, oBits, current.n, pBits, currentCsv);
 
       wireCopy('dx-copy-csv', () => currentCsv);
       wireCopy('dx-copy-cmd', () => '/55 import ' + currentCsv);
@@ -828,12 +869,12 @@
       return str.substring(0, i) + (str[i] === '1' ? '0' : '1') + str.substring(i + 1);
     }
     function refresh() {
-      current = { v: current ? current.v : null, o: oBits, n: nParts.join('_'), p: pBits };
+      current = { v: SCHEMA_V, o: oBits, n: nParts.join('_'), p: pBits };
       currentCsv = buildCsv();
       const csvEl = document.getElementById('dx-csv');
       if (csvEl) csvEl.textContent = currentCsv;
       const rawEl = document.getElementById('dx-raw-grid');
-      if (rawEl) rawEl.innerHTML = rawGridInner(current.v === null ? '-' : current.v, oBits, current.n, pBits, currentCsv);
+      if (rawEl) rawEl.innerHTML = rawGridInner(SCHEMA_V, oBits, current.n, pBits, currentCsv);
       touchAuto();
       renderArchiveCard();
     }
@@ -916,9 +957,227 @@
 
     function decodeFromInput() { decode(document.getElementById('dx-url-input').value); }
 
+    /* ── Lists (SCL1) - mirrors Memory.lsl import_lists_line / export_req ── */
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const LIST_SECS = [
+      { tag: 'wl',  label: 'Whitelist',                                icon: 'fa-star' },
+      { tag: 'bl',  label: 'Blacklist',                                icon: 'fa-ban' },
+      { tag: 'ml',  label: 'Masters',                                  icon: 'fa-crown' },
+      { tag: 'rsl', label: lc('Safe regions', 'Regiones seguras'),     icon: 'fa-earth-americas',       region: true },
+      { tag: 'rdl', label: lc('Dangerous regions', 'Regiones peligrosas'), icon: 'fa-triangle-exclamation', region: true },
+    ];
+    // SL truncates notecard lines past 1024 bytes ('··' alone is 4 bytes).
+    const SCL1_MAX_BYTES = 900;
+    const PP_ROWS = PERM_ROW_ORDER.filter(k => k !== 11);
+    let lists = null;   // { wl:[{name,uuid,mask}], bl, ml:[{name,uuid}], rsl, rdl:[{name,coords}], ppExcl, other:[raw] }
+    let ppOpen = -1;    // whitelist row whose per-person editor is open
+
+    function emptyLists() { return { wl: [], bl: [], ml: [], rsl: [], rdl: [], ppExcl: false, other: [] }; }
+    function cleanListText(v) { return String(v || '').replace(/[·=\r\n]/g, '').trim(); }
+    function utf8Len(str) { return new TextEncoder().encode(str).length; }
+
+    function parseSCL1(text) {
+      const out = emptyLists();
+      const seen = new Set();
+      let found = 0;
+      String(text || '').split(/\r?\n/).forEach(line => {
+        const at = line.indexOf('SCL1');
+        if (at === -1) return;
+        found++;
+        line.slice(at).trim().split('··').slice(1).forEach(raw => {
+          const e = raw.trim();
+          if (!e) return;
+          if (e === 'pp_excl=1') { out.ppExcl = true; return; }
+          let m = e.match(/^(wl|bl|ml)_(.+)_([0-9a-fA-F-]{36})(?:=(.*))?$/);
+          if (m && UUID_RE.test(m[3])) {
+            const id = m[1] + '|' + m[3].toLowerCase();
+            if (seen.has(id)) return;
+            seen.add(id);
+            const mask = (m[1] === 'wl' && /^[01]{14}$/.test(m[4] || '')) ? m[4] : null;
+            out[m[1]].push({ name: m[2], uuid: m[3], mask: mask });
+            return;
+          }
+          m = e.match(/^(rsl|rdl)_([^=]+)=(.*)$/);
+          if (m) {
+            const id = m[1] + '|' + m[2];
+            if (seen.has(id)) return;
+            seen.add(id);
+            out[m[1]].push({ name: m[2], coords: m[3] });
+            return;
+          }
+          if (!seen.has(e)) { seen.add(e); out.other.push(e); }   // unknown entries are passed through untouched
+        });
+      });
+      return found ? out : null;
+    }
+
+    function listEntries() {
+      const e = [];
+      lists.wl.forEach(r => e.push('wl_' + r.name + '_' + r.uuid + (r.mask ? '=' + r.mask : '')));
+      ['bl', 'ml'].forEach(t => lists[t].forEach(r => e.push(t + '_' + r.name + '_' + r.uuid)));
+      ['rsl', 'rdl'].forEach(t => lists[t].forEach(r => e.push(t + '_' + r.name + '=' + r.coords)));
+      if (lists.ppExcl) e.push('pp_excl=1');
+      return e.concat(lists.other);
+    }
+    function buildSCL1Lines() {
+      const lines = [];
+      let chunk = 'SCL1';
+      listEntries().forEach(e => {
+        if (chunk !== 'SCL1' && utf8Len(chunk + '··' + e) > SCL1_MAX_BYTES) { lines.push(chunk); chunk = 'SCL1'; }
+        chunk += '··' + e;
+      });
+      if (chunk !== 'SCL1') lines.push(chunk);
+      return lines;
+    }
+
+    // Base for a person with no own mask: the Whitelist column, as the HUD does when it creates one.
+    function wlColumnMask() {
+      return (pBits && pBits.length === PERM_LEN) ? pBits.slice(14, 28) : '00000000000000';
+    }
+
+    function ppEditor(r, i) {
+      const mask = r.mask || wlColumnMask();
+      const chips = PP_ROWS.map(k => {
+        const on = mask[k] === '1';
+        if (isBlockedPerm(k, 1)) {
+          return `<div class="dx-opt dx-off locked" aria-disabled="true"><span class="dx-ic"><i class="fa-solid fa-lock"></i></span><span class="dx-name">${esc(PERM_NAMES[k])}</span></div>`;
+        }
+        return `<div class="dx-opt ${on ? 'dx-on' : 'dx-off'}" data-ls="ppbit" data-i="${i}" data-k="${k}" role="button" tabindex="0"><span class="dx-ic">${icon(on)}</span><span class="dx-name">${esc(PERM_NAMES[k])}</span></div>`;
+      }).join('');
+      const note = r.mask
+        ? lc('This person has their own permissions.', 'Esta persona tiene sus propios permisos.')
+        : lc('No own permissions yet: showing the Whitelist column. Change any of them to give this person their own set.',
+             'Aún sin permisos propios: se muestra la columna Whitelist. Cambia cualquiera para darle a esta persona su propio conjunto.');
+      const clear = r.mask
+        ? `<div class="dx-btn-row"><button class="dx-arch-btn" data-ls="ppclear" data-i="${i}"><i class="fa-solid fa-eraser"></i> ${lc('Clear (use the Whitelist column)', 'Quitar (usar la columna Whitelist)')}</button></div>`
+        : '';
+      return `<div class="dx-pp-box"><p class="dx-sub">${note}</p><div class="dx-opt-grid">${chips}</div>${clear}</div>`;
+    }
+
+    function lsRow(sec, r, i) {
+      let extra = '';
+      if (sec.tag === 'wl') {
+        extra = `<button class="dx-arch-btn${r.mask ? ' primary' : ''}" data-ls="pp" data-i="${i}" title="${isES() ? 'Permisos por persona' : 'Per-person permissions'}"><i class="fa-solid fa-user-gear"></i> ${r.mask ? lc('Own perms', 'Permisos propios') : lc('Perms', 'Permisos')}</button>`;
+      }
+      let html = `<div class="dx-arch-row">
+        <span class="dx-arch-name">${esc(r.name)}</span>
+        <span class="dx-arch-when">${esc(sec.region ? r.coords : r.uuid)}</span>
+        <span class="dx-arch-actions">${extra}<button class="dx-arch-btn" data-ls="del" data-tag="${sec.tag}" data-i="${i}" title="${isES() ? 'Eliminar' : 'Remove'}"><i class="fa-solid fa-trash"></i></button></span>
+      </div>`;
+      if (sec.tag === 'wl' && ppOpen === i) html += ppEditor(r, i);
+      return html;
+    }
+
+    function lsSection(sec) {
+      const rows = lists[sec.tag];
+      let head = `<div class="dx-subhead"><i class="fa-solid ${sec.icon}"></i> ${sec.label} <span class="dx-ls-count">${rows.length}</span></div>`;
+      if (sec.tag === 'wl') {
+        head += `<div class="dx-opt ${lists.ppExcl ? 'dx-on' : 'dx-off'} dx-ls-excl" data-ls="excl" role="button" tabindex="0"><span class="dx-ic">${icon(lists.ppExcl)}</span><span class="dx-name">${lc('Exclusive per-person perms', 'Permisos por persona exclusivos')}</span>${helpIcon([
+          'On: a person with their own permissions gets only those (Public and categories are ignored for them). Off: their own permissions add to the rest.',
+          'Activado: quien tenga permisos propios solo recibe esos (se ignoran Public y las categorías). Desactivado: sus permisos propios se suman al resto.'])}</div>`;
+      }
+      const items = rows.length ? rows.map((r, i) => lsRow(sec, r, i)).join('') : `<div class="dx-ls-empty">${lc('Empty', 'Vacía')}</div>`;
+      const inputs = sec.region
+        ? `<input class="dx-input" data-f="name" placeholder="${isES() ? 'Nombre exacto de la región' : 'Exact region name'}"><input class="dx-input dx-ls-coords" data-f="coords" placeholder="128/128/25">`
+        : `<input class="dx-input" data-f="name" placeholder="${isES() ? 'Nombre de usuario' : 'Username'}"><input class="dx-input" data-f="uuid" placeholder="UUID">`;
+      const add = `<div class="dx-ls-add" data-tag="${sec.tag}">${inputs}<button class="dx-arch-btn primary" data-ls="add" data-tag="${sec.tag}"><i class="fa-solid fa-plus"></i> ${lc('Add', 'Añadir')}</button></div><div class="dx-ls-err" data-err="${sec.tag}"></div>`;
+      return `<div class="dx-ls-sec">${head}<div class="dx-arch-list">${items}</div>${add}</div>`;
+    }
+
+    function renderListsBody() {
+      const body = document.getElementById('dx-ls-body');
+      if (!lists) { body.innerHTML = ''; return; }
+      const lines = buildSCL1Lines();
+      let out = LIST_SECS.map(lsSection).join('');
+      if (lists.other.length) {
+        out += `<p class="dx-sub" style="margin-top:14px;">${lc(
+          `${lists.other.length} unrecognized entr${lists.other.length === 1 ? 'y is' : 'ies are'} kept as they were.`,
+          `${lists.other.length} entrada${lists.other.length === 1 ? ' no reconocida se mantiene' : 's no reconocidas se mantienen'} tal cual.`)}</p>`;
+      }
+      out += `<div class="dx-ls-sec"><div class="dx-subhead"><i class="fa-solid fa-file-import"></i> ${lc('Lines to import', 'Líneas para importar')} <span class="dx-ls-count">${lines.length}</span></div>`;
+      if (lines.length) {
+        out += lines.map(l => `<div class="dx-code dx-ls-line">${esc(l)}</div>`).join('');
+        out += `<div class="dx-btn-row"><button class="btn-primary btn-sm" data-ls="copy"><i class="fa-solid fa-copy"></i> ${lc('Copy all lines', 'Copiar todas las líneas')}</button></div>`;
+      } else {
+        out += `<div class="dx-ls-empty">${lc('Nothing to export yet.', 'Aún no hay nada que exportar.')}</div>`;
+      }
+      out += `<div class="dx-import-methods" style="grid-template-columns:1fr;"><div class="dx-method">
+          <b>${lc('Via notecard', 'Por notecard')}</b>
+          ${lc('Paste every line into a notecard named ', 'Pega todas las líneas en una notecard llamada ')}<code>!sc_import</code>${lc(
+            ' inside your HUD (your SC1 line can go in the same notecard), then say ',
+            ' dentro de tu HUD (tu línea SC1 puede ir en la misma notecard) y escribe ')}<code>/55 import</code>.
+          ${lc('Importing adds and updates entries; it never removes anyone already in your HUD. To remove someone, remove them in the HUD too.',
+               'Importar añade y actualiza entradas; nunca quita a nadie que ya esté en tu HUD. Para quitar a alguien, quítalo también en el HUD.')}
+        </div></div></div>`;
+      body.innerHTML = out;
+    }
+
+    function loadListsText(text) {
+      const err = document.getElementById('dx-ls-load-err');
+      const parsed = parseSCL1(text);
+      if (!parsed) {
+        err.innerHTML = lc('No SCL1 line found.', 'No se encontró ninguna línea SCL1.');
+        return;
+      }
+      err.innerHTML = '';
+      lists = parsed;
+      ppOpen = -1;
+      renderListsBody();
+    }
+
+    function lsAdd(tag) {
+      const box = document.querySelector(`.dx-ls-add[data-tag="${tag}"]`);
+      const errEl = document.querySelector(`.dx-ls-err[data-err="${tag}"]`);
+      const val = f => { const el = box.querySelector(`[data-f="${f}"]`); return el ? el.value : ''; };
+      const name = cleanListText(val('name'));
+      const fail = (en, es) => { errEl.innerHTML = lc(en, es); };
+      if (!name) return fail('Enter a name.', 'Escribe un nombre.');
+      if (tag === 'rsl' || tag === 'rdl') {
+        const coords = cleanListText(val('coords')) || '128/128/25';
+        if (!/^\d+\/\d+\/\d+$/.test(coords)) return fail('Coordinates must look like 128/128/25.', 'Las coordenadas deben tener la forma 128/128/25.');
+        if (lists[tag].some(r => r.name === name)) return fail('That region is already in this list.', 'Esa región ya está en esta lista.');
+        lists[tag].push({ name: name, coords: coords });
+      } else {
+        const uuid = cleanListText(val('uuid')).toLowerCase();
+        if (!UUID_RE.test(uuid)) return fail('Enter a valid UUID (the web cannot look names up).', 'Escribe un UUID válido (la web no puede buscar nombres).');
+        if (lists[tag].some(r => r.uuid.toLowerCase() === uuid)) return fail('That person is already in this list.', 'Esa persona ya está en esta lista.');
+        lists[tag].push(tag === 'wl' ? { name: name, uuid: uuid, mask: null } : { name: name, uuid: uuid });
+      }
+      renderListsBody();
+    }
+
+    function lsClick(e) {
+      const t = e.target.closest('[data-ls]');
+      if (!t || !lists) return;
+      const act = t.dataset.ls, i = +t.dataset.i;
+      if (act === 'del') {
+        lists[t.dataset.tag].splice(i, 1);
+        if (t.dataset.tag === 'wl') ppOpen = -1;
+      }
+      else if (act === 'pp')      ppOpen = (ppOpen === i) ? -1 : i;
+      else if (act === 'ppbit') {
+        const r = lists.wl[i], k = +t.dataset.k;
+        const m = r.mask || wlColumnMask();
+        r.mask = m.substring(0, k) + (m[k] === '1' ? '0' : '1') + m.substring(k + 1);
+      }
+      else if (act === 'ppclear') lists.wl[i].mask = null;
+      else if (act === 'excl')    lists.ppExcl = !lists.ppExcl;
+      else if (act === 'add')     return lsAdd(t.dataset.tag);
+      else if (act === 'copy') {
+        const original = t.innerHTML;
+        navigator.clipboard.writeText(buildSCL1Lines().join('\n')).then(() => {
+          t.innerHTML = `<i class="fa-solid fa-check"></i> ${isES() ? '¡Copiado!' : 'Copied!'}`;
+          setTimeout(() => { t.innerHTML = original; }, 1600);
+        });
+        return;
+      }
+      else return;
+      renderListsBody();
+    }
+
     /* ── Sample link (matches the spec's worked example) ── */
-    const SAMPLE = 'https://subbiclothes.com/settings-editor/?v=1&o=01011100100101001101100111110100000'
-      + '&n=0_0_0_5.000000_0.000000'
+    const SAMPLE = 'https://subbiclothes.com/settings-editor/?v=2&o=01011100100101001101100111110100000'
+      + '&n=0_0_0_5.000000_0.000000_1_1_100'
       + '&p=11101100000110000000000000000000000000000000000000000000';
 
     /* ── Wire up ── */
@@ -973,6 +1232,25 @@
     document.getElementById('dx-url-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); decodeFromInput(); }
     });
+    document.getElementById('dx-ls-load').addEventListener('click', () => loadListsText(document.getElementById('dx-ls-input').value));
+    document.getElementById('dx-ls-new').addEventListener('click', () => {
+      document.getElementById('dx-ls-load-err').innerHTML = '';
+      lists = emptyLists(); ppOpen = -1; renderListsBody();
+    });
+    (function () {
+      const body = document.getElementById('dx-ls-body');
+      body.addEventListener('click', e => {
+        const help = e.target.closest('.dx-help');
+        if (help) { showTip(help); return; }
+        lsClick(e);
+      });
+      body.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && e.target.matches('.dx-ls-add input')) { e.preventDefault(); lsAdd(e.target.closest('.dx-ls-add').dataset.tag); return; }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.dx-opt[data-ls]')) { e.preventDefault(); e.target.click(); }
+      });
+      body.addEventListener('mouseover', e => { const h = e.target.closest('.dx-help'); if (h) showTip(h); });
+      body.addEventListener('mouseout',  e => { if (e.target.closest('.dx-help')) hideTip(); });
+    })();
     document.getElementById('dx-example').addEventListener('click', () => {
       document.getElementById('dx-url-input').value = SAMPLE;
       decode(SAMPLE);
