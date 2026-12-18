@@ -205,9 +205,9 @@ function applyColorToField(field, rawValue) {
 
 // A texture input paired with a "browse" button that opens the image picker
 // (see textures.js). Used by both the Particles and Subparticles texture fields.
-// The field stores the raw UUID/name the HUD expects; the browse button just
-// writes the chosen image's UUID into it. The hint under it shows the friendly
-// library name when the current value matches a known texture.
+// The field stores the raw name/UUID the HUD expects; the browse button writes
+// the chosen image's Clicker texture name into it. The hint under it shows the
+// library name when the value is a UUID of a known texture.
 function textureFieldHTML(cls, value, placeholder) {
   return `<div class="texture-field">
     <div class="texture-input-row">
@@ -629,7 +629,7 @@ function advNz(v, fb) { return (v === null || v === undefined || isNaN(v)) ? fb 
 function advTexUrl(val) {
   val = (val || '').trim();
   if (!val || typeof TEXTURE_LIBRARY === 'undefined' || !TEXTURE_LIBRARY.length) return null;
-  const hit = TEXTURE_LIBRARY.find(x => x.uuid === val || x.file === val);
+  const hit = findTexture(val);
   return hit ? ('textures/' + hit.file) : null;
 }
 function advResolveTexture() { const inp = document.querySelector('.f-part-tex'); return advTexUrl(inp ? inp.value : ''); }
@@ -1049,7 +1049,7 @@ function layerExportString(d, i) {
   Object.keys(H).forEach(k => { A[k] = D[k] === H[k] ? H[k] : NaN; });
 
   const enable  = lay.enabled === true ? '1' : lay.enabled === false ? '0' : '';
-  const texture = (lay.texture || '').trim();
+  const texture = cleanTextureValue(lay.texture);
   const color   = (() => {
     if (!lay.colStartEn && !lay.colEndEn) return '';
     const cs = compactVec(lay.colStart || '<1.0, 1.0, 1.0>'), ce = compactVec(lay.colEnd || '<1.0, 1.0, 1.0>');

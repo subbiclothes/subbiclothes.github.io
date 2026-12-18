@@ -8,9 +8,10 @@
        { "file": "e80b271d-0a93-38eb-ad25-97eeb33e386a.png", "name": "Stars" }
      ]
 
-   Picking an image writes its UUID (the file name without extension) into the
-   target field - that's the value the HUD stores. The friendly name ("Stars")
-   is shown only in the picker and as a small hint under the field.
+   "name" is the exact name of that texture inside the Clicker (link 3), and
+   picking an image writes it into the target field: the HUD looks textures up
+   by that name. A UUID typed by hand still works; when it matches a library
+   image, its name is shown as a small hint under the field.
    ══════════════════════════════════════════════════════════════════════ */
 
 let TEXTURE_LIBRARY = [];
@@ -30,17 +31,28 @@ function loadTextureLibrary() {
         .map(e => {
           const uuid = e.uuid || textureUuidFromFile(e.file);
           const file = e.file || (uuid + '.png'); // entries may give just a uuid → assume .png
-          return { file, uuid, name: e.name || uuid };
+          const name = e.name || uuid;
+          return { file, uuid, name, value: cleanTextureValue(name) };
         });
       refreshTextureHints();
     })
     .catch(() => { TEXTURE_LIBRARY = []; });
 }
 
+// ";" and "|" separate the HUD's particle fields/layers and '"' closes the JSON
+// string, so they can't be part of a texture value.
+function cleanTextureValue(v) {
+  return String(v || '').replace(/[;|"]/g, '').trim();
+}
+
+function findTexture(value) {
+  const v = (value || '').trim();
+  if (!v) return null;
+  return TEXTURE_LIBRARY.find(e => e.value === v || e.uuid === v || e.file === v) || null;
+}
+
 function resolveTextureName(value) {
-  if (!value) return null;
-  const v = value.trim();
-  const hit = TEXTURE_LIBRARY.find(e => e.uuid === v || e.file === v);
+  const hit = findTexture(value);
   return hit ? hit.name : null;
 }
 
@@ -104,17 +116,19 @@ function renderTexturePickerGrid(query) {
   }
 
   const cur = _texturePickerTargetInput ? _texturePickerTargetInput.value.trim() : '';
+  const curHit = findTexture(cur);
   grid.innerHTML = items.map(e => `
-    <button type="button" class="texture-card${e.uuid === cur ? ' texture-card-active' : ''}" onclick="pickTexture('${esc(e.uuid)}')" title="${esc(e.uuid)}">
+    <button type="button" class="texture-card${e === curHit ? ' texture-card-active' : ''}" onclick="pickTexture(${TEXTURE_LIBRARY.indexOf(e)})" title="${esc(e.value)}">
       <span class="texture-thumb"><img src="textures/${esc(e.file)}" alt="" loading="lazy" onerror="this.closest('.texture-thumb').classList.add('texture-thumb-missing')"></span>
       <span class="texture-card-name">${esc(e.name)}</span>
     </button>`).join('');
 }
 
-function pickTexture(uuid) {
+function pickTexture(idx) {
+  const e = TEXTURE_LIBRARY[idx];
   const input = _texturePickerTargetInput;
-  if (input) {
-    input.value = uuid;
+  if (e && input) {
+    input.value = e.value;
     updateTextureHint(input);
     saveActiveEditor();
     saveToStorage();

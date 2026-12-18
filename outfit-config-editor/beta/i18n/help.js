@@ -94,7 +94,7 @@ const HELP = {
       <p><b>Principal</b> is the main effect. <b>Sub 1</b> and <b>Sub 2</b> are optional extra effects that play along with it. Each layer has its own settings.</p>
       <h4>Basic view</h4>
       <ul>
-        <li><b>Texture</b> is the image of each particle. Use its UUID, the name of a texture inside the HUD, or browse the gallery.</li>
+        <li><b>Texture</b> is the image of each particle. Use the name of a texture inside the Clicker, its UUID, or browse the gallery.</li>
         <li><b>Color start</b> and <b>Color end</b> make each particle change from one color to the other.</li>
         <li><b>Minimum duration</b> is how long the effect lasts, at least.</li>
         <li><b>Mode</b> is how they move: rain, fountain, floating around you...</li>
@@ -210,7 +210,7 @@ const HELP = {
       <p><b>Principal</b> es el efecto base. <b>Sub 1</b> y <b>Sub 2</b> son efectos extra opcionales que lo acompañan. Cada capa tiene sus propios ajustes.</p>
       <h4>Vista básica</h4>
       <ul>
-        <li><b>Textura</b> es la imagen de cada partícula. Usa su UUID, el nombre de una textura que esté dentro del HUD, o explora la galería.</li>
+        <li><b>Textura</b> es la imagen de cada partícula. Usa el nombre de una textura que esté dentro del Clicker, su UUID, o explora la galería.</li>
         <li><b>Color inicio</b> y <b>Color final</b> hacen que cada partícula pase de un color al otro.</li>
         <li><b>Duración mínima</b> es lo que dura el efecto, como poco.</li>
         <li><b>Modo</b> es cómo se mueven: lluvia, fuente, flotando a tu alrededor...</li>
