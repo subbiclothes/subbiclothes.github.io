@@ -554,7 +554,7 @@ function renderAnimationsSectionHTML(d) {
       <td class="bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time" data-part="${p}" value="${bp.remove_time??''}" placeholder="${Number(def.remove_time ?? 1).toFixed(1)}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
     </tr>`;
   }).join('');
-  const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
+  const prio = animPriority(d.anim_priority);
   const replaceAnim = REPLACE_ANIMS.includes(d.replace_anim) ? d.replace_anim : REPLACE_ANIM_DEFAULT;
 
   return `

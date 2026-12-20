@@ -66,8 +66,13 @@ const ANIM_PRESETS = [
 ];
 const ANIM_SIDES = ['left', 'right', 'both'];
 // Low / Medium / High, as the suffix the HUD's animation files carry.
-const ANIM_PRIORITIES = ['p2', 'p4', 'p6'];
+const ANIM_PRIORITIES = ['p2', 'p4', 'p5'];
 const ANIM_PRIORITY_DEFAULT = 'p4';
+// High was p6 before; old saves and notecards still carry it.
+function animPriority(p) {
+  if (p === 'p6') return 'p5';
+  return ANIM_PRIORITIES.includes(p) ? p : ANIM_PRIORITY_DEFAULT;
+}
 // Replace animation: the options the editor offers. '' is Auto (the default).
 const REPLACE_ANIMS = ['Energy', 'Fantasy', 'Glitch', 'Mannequin', 'Meditate', 'Pray', 'Real', 'Spin'];
 const REPLACE_ANIM_DEFAULT = '';
@@ -97,16 +102,17 @@ function animPresetTime(kind, preset, side) {
 // ('' if none).
 function animParse(name) {
   const s = String(name || '').trim();
-  const m = s.match(/^(.*)_(p[246])$/);
-  if (m && ANIM_PRESET_INDEX[m[1]]) return { ...ANIM_PRESET_INDEX[m[1]], prio: m[2] };
+  const m = s.match(/^(.*)_(p[2456])$/);
+  if (m && ANIM_PRESET_INDEX[m[1]]) return { ...ANIM_PRESET_INDEX[m[1]], prio: animPriority(m[2]) };
   return ANIM_PRESET_INDEX[s] ? { ...ANIM_PRESET_INDEX[s], prio: '' } : null;
 }
 // Export name: a preset name gets the outfit's priority suffix. A suffix the user
 // typed by hand is kept as is, and custom animations are never touched.
 function animExportName(name, prio) {
   const a = animParse(name);
-  if (!a || a.prio) return name;
-  return `${name.trim()}_${ANIM_PRIORITIES.includes(prio) ? prio : ANIM_PRIORITY_DEFAULT}`;
+  if (!a) return name;
+  if (a.prio) return `${name.trim().slice(0, -3)}_${a.prio}`;
+  return `${name.trim()}_${animPriority(prio)}`;
 }
 
 /* ── OLD-FORMAT ANIMATIONS ──

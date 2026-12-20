@@ -116,7 +116,7 @@ function serializeSettingsBlock(key, d, opts) {
     const sv = (v, fb) => v || fb || '';
     const nv = (v, fb) => (v === '' || isNaN(+v)) ? Number(fb ?? 1.0).toFixed(1) : Number(v).toFixed(1);
     // Preset animations (picked, or the part's default when the field is empty) get
-    // the outfit's priority suffix (_p2/_p4/_p6). "No anim" goes out as "".
+    // the outfit's priority suffix (_p2/_p4/_p5). "No anim" goes out as "".
     const av = (v, fb) => v === ANIM_NONE ? '' : animExportName(v || fb || '', d.anim_priority);
     enabled.forEach(p => {
       const bp  = d.bodyparts[p];
