@@ -406,9 +406,12 @@ function bpHeadCellHTML(p, scope, on, extra) {
       </div></td>`;
 }
 
-function bpTableHTML(partsHelpKey, cols, rows) {
+// `toolbar`: optional controls that belong to the table (Animations: priority,
+// auto-pair, show times), in a strip right above its header, inside its frame.
+function bpTableHTML(partsHelpKey, cols, rows, toolbar) {
   const helpIcon = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
   return `
+        <div class="bp-frame">${toolbar ? `<div class="bp-toolbar">${toolbar}</div>` : ''}
         <div class="bp-table-wrap">
           <table class="bodypart-table">
             <thead><tr>
@@ -417,6 +420,7 @@ function bpTableHTML(partsHelpKey, cols, rows) {
             </tr></thead>
             <tbody>${rows}</tbody>
           </table>
+        </div>
         </div>`;
 }
 
@@ -476,47 +480,63 @@ function animSideHTML(p, bp) {
 // round size buttons. One grid, so Bottom's S / M / L sit right under Top's.
 // Sizes stay pickable while their side is off, they only look dimmed.
 function coverAnimHTML(d) {
-  const line = (side, row) => {
+  const group = side => {
     const on = !!d['cover_' + side];
     const cur = COVER_SIZES[side].includes(d['cover_' + side + '_size']) ? d['cover_' + side + '_size'] : COVER_SIZE_DEFAULT;
-    const chk = `<button type="button" class="cover-chk${on ? ' active' : ''}" data-cover="${side}" style="grid-row:${row};grid-column:1" aria-pressed="${on}" onclick="toggleCover(this)"><i class="fa-solid fa-check"></i>${t('cover_' + side)}</button>`;
-    const sizes = COVER_SIZES[side].map(sz =>
-      `<button type="button" class="cover-size${sz === cur ? ' active' : ''}${on ? '' : ' off'}" data-cover="${side}" data-size="${sz}" style="grid-row:${row};grid-column:${COVER_SIZES.top.indexOf(sz) + 2}" onclick="setCoverSize(this)">${sz.toUpperCase()}</button>`
-    ).join('');
-    return chk + sizes;
+    return `<div class="cover-group">
+      <button type="button" class="cover-chk${on ? ' active' : ''}" data-cover="${side}" aria-pressed="${on}" onclick="toggleCover(this)"><i class="fa-solid fa-check"></i>${t('cover_' + side)}</button>
+      <div class="cover-sizes">${COVER_SIZES[side].map(sz =>
+        `<button type="button" class="cover-size${sz === cur ? ' active' : ''}${on ? '' : ' off'}" data-cover="${side}" data-size="${sz}" onclick="setCoverSize(this)">${sz.toUpperCase()}</button>`
+      ).join('')}</div>
+    </div>`;
   };
-  return `<div class="cover-anim">${line('top', 1)}${line('bottom', 2)}</div>`;
+  return `<div class="cover-anim">${group('top')}${group('bottom')}</div>`;
 }
-// Replace / Cover: a Yes / No / Auto switch, and next to it their options, always
-// visible but locked (greyed out) unless the switch is on Yes.
-// One option row of the Animations section: name (+ description) in a fixed
-// column, then the switch, then its options (if any) right next to it. Every
-// switch starts at the same x, and nothing floats to the far right.
-function animOptHTML(labelKey, descKey, switchHTML, subHTML) {
-  return `<div class="anim-opt">
-            <div class="anim-opt-label"><div class="toggle-label">${t(labelKey)}</div>${descKey ? `<div class="toggle-desc">${t(descKey)}</div>` : ''}</div>
-            <div class="anim-opt-ctl">${switchHTML}${subHTML || ''}</div>
-          </div>`;
-}
-function animSubHTML(field, value, controlHTML) {
-  const on = value === true;
-  return `<div class="anim-sub${on ? '' : ' anim-sub-locked'}" data-sub-of="${field}"${on ? '' : ' inert'}>${controlHTML}</div>`;
+// Replace / Cover: an option row whose control is the Yes / No / Auto switch
+// with its options right under it. The options are locked (greyed out) only
+// while the switch is on No: Yes and Auto both leave them usable.
+function optStackRowHTML(labelKey, field, value, optionsHTML) {
+  const locked = value === false;
+  return `<div class="toggle-row">
+          <div><div class="toggle-label">${t(labelKey)}</div></div>
+          <div class="opt-stack">
+            ${tristateHTML(field, value, `onAnimSubSwitch('${field}')`)}
+            <div class="anim-sub${locked ? ' anim-sub-locked' : ''}" data-sub-of="${field}"${locked ? ' inert' : ''}>${optionsHTML}</div>
+          </div>
+        </div>`;
 }
 function onAnimSubSwitch(field) {
-  const on = document.querySelector(`.tristate[data-field="${field}"] .ts-active`)?.dataset.val === 'true';
-  document.querySelectorAll(`.anim-sub[data-sub-of="${field}"]`).forEach(el => { el.classList.toggle('anim-sub-locked', !on); el.inert = !on; });
+  const locked = document.querySelector(`.tristate[data-field="${field}"] .ts-active`)?.dataset.val === 'false';
+  document.querySelectorAll(`.anim-sub[data-sub-of="${field}"]`).forEach(el => { el.classList.toggle('anim-sub-locked', locked); el.inert = locked; });
   saveActiveEditor(); saveToStorage();
 }
 function toggleCover(btn) {
   const on = !btn.classList.contains('active');
   btn.classList.toggle('active', on);
   btn.setAttribute('aria-pressed', on);
-  btn.parentElement.querySelectorAll(`.cover-size[data-cover="${btn.dataset.cover}"]`).forEach(b => b.classList.toggle('off', !on));
+  btn.closest('.cover-group').querySelectorAll('.cover-size').forEach(b => b.classList.toggle('off', !on));
   saveActiveEditor(); saveToStorage();
 }
 function setCoverSize(btn) {
-  btn.parentElement.querySelectorAll(`.cover-size[data-cover="${btn.dataset.cover}"]`).forEach(b => b.classList.toggle('active', b === btn));
+  btn.closest('.cover-group').querySelectorAll('.cover-size').forEach(b => b.classList.toggle('active', b === btn));
   saveActiveEditor(); saveToStorage();
+}
+
+// Priority, auto-pair and show times act on the table, so they sit in its
+// toolbar (short label, the long explanation in the ? tooltip).
+function animTableToolbarHTML(prio) {
+  const help = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
+  const sw = (cls, on, fn, labelKey, helpKey) => `<div class="bp-tool">
+      <label class="bp-tool-switch"><span class="toggle"><input type="checkbox" class="${cls}" ${on ? 'checked' : ''} onchange="${fn}(this.checked)"><span class="toggle-track"></span></span>${t(labelKey)}</label>${help(helpKey)}
+    </div>`;
+  return `<div class="bp-tool">
+      <span class="bp-tool-label">${t('tb_prio')}${help('anim_prio_desc')}</span>
+      <div class="tristate ts-prio" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
+        `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
+      ).join('')}</div>
+    </div>
+    ${sw('f-anim-autopair', animAutoPair(), 'setAnimAutoPair', 'tb_autopair', 'anim_auto_pair_desc')}
+    ${sw('f-anim-showtimes', animShowTimes(), 'setAnimShowTimes', 'tb_times', 'anim_show_times_desc')}`;
 }
 
 function renderAnimationsSectionHTML(d) {
@@ -543,28 +563,16 @@ function renderAnimationsSectionHTML(d) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        <div class="anim-opts">
-          ${animOptHTML('replace_anim', '', tristateHTML('f-replace-en', d.replace_anim_enabled, "onAnimSubSwitch('f-replace-en')"),
-            animSubHTML('f-replace-en', d.replace_anim_enabled, `<select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
-              `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
-            ).join('')}</select>`))}
-          ${animOptHTML('cover_anim', '', tristateHTML('f-cover-en', d.cover_enabled, "onAnimSubSwitch('f-cover-en')"),
-            animSubHTML('f-cover-en', d.cover_enabled, coverAnimHTML(d)))}
-          ${animOptHTML('anim_enabled', 'anim_enabled_desc', tristateHTML('f-anim', d.animations_enabled))}
-          <div class="anim-prefs">
-            <label class="anim-pref">
-              <span class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></span>
-              <span><span class="toggle-label">${t('anim_auto_pair')}</span><span class="toggle-desc">${t('anim_auto_pair_desc')}</span></span>
-            </label>
-            <label class="anim-pref">
-              <span class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></span>
-              <span><span class="toggle-label">${t('anim_show_times')}</span><span class="toggle-desc">${t('anim_show_times_desc')}</span></span>
-            </label>
-          </div>
-          ${animOptHTML('anim_prio', 'anim_prio_desc', `<div class="tristate ts-prio" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
-            `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
-          ).join('')}</div>`)}
-        </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
+        ${optStackRowHTML('replace_anim', 'f-replace-en', d.replace_anim_enabled,
+          `<select class="f-replace-anim ctl-fixed">${['', ...REPLACE_ANIMS].map(v =>
+            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v || t('ts_auto')}</option>`
+          ).join('')}</select>`)}
+        ${optStackRowHTML('cover_anim', 'f-cover-en', d.cover_enabled, coverAnimHTML(d))}
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
+          ${tristateHTML('f-anim', d.animations_enabled)}
+        </div>
+        ${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows, animTableToolbarHTML(prio))}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
           <div class="tip-content">${t('footer_hint')}</div>

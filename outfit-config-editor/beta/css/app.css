@@ -579,8 +579,10 @@ textarea { resize: vertical; min-height: 60px; }
    uses it, so all controls start at the same x. On a narrow panel the control
    drops under the name (container query on .section-body). */
 .section-body, .adv-side-toggles { container-type: inline-size; }
+/* One content width per section: rows, their dividers, tables and fields all
+   stop at --opt-w, so every line in a section has the same length. */
+.section-body > * { max-width: var(--opt-w); }
 .toggle-row {
-  max-width: var(--opt-w);
   display: flex; align-items: center; justify-content: flex-start; gap: 8px 24px;
   padding: 10px 0; border-bottom: 1px solid var(--border-dim);
 }
@@ -589,7 +591,12 @@ textarea { resize: vertical; min-height: 60px; }
 /* Selects in option rows: same width and type size as Yes / No / Auto, with
    tighter side padding so the longest option (Reemplazar Avatar) fits. */
 select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
-@container (max-width: 560px) {
+/* A control with options stacked under it (Replace / Cover animations): the
+   name lines up with the switch at the top. */
+.opt-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.toggle-row:has(> .opt-stack) { align-items: flex-start; }
+.toggle-row:has(> .opt-stack) > :first-child { padding-top: 6px; }
+@container (max-width: 600px) {
   .toggle-row { flex-wrap: wrap; }
   .toggle-row > :first-child { flex: 0 0 100%; }
 }
@@ -619,7 +626,28 @@ select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
 }
 
 /* ── BODYPART TABLE ── */
-.bp-table-wrap { overflow-x: auto; max-width: var(--opt-w); }
+.bp-table-wrap { overflow-x: auto; }
+/* The table's frame, with its own toolbar strip on top when it has one */
+.bp-frame { margin-top: 14px; border: 1px solid var(--border-dim); border-radius: var(--radius-lg); background: rgba(0,0,0,0.12); }
+.bp-frame > .bp-table-wrap { padding: 4px 8px 6px; }
+.section-body > .bp-frame:first-child { margin-top: 0; }
+.bp-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px;
+  padding: 9px 14px; border-bottom: 1px solid var(--border-dim);
+  background: var(--bg-input); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.bp-tool { display: flex; align-items: center; gap: 4px; }
+.bp-tool-label, .bp-tool-switch {
+  font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
+  display: inline-flex; align-items: center; white-space: nowrap;
+}
+.bp-tool-label { margin-right: 6px; }
+.bp-tool-switch { gap: 8px; cursor: pointer; }
+.bp-tool-switch:has(input:checked) { color: var(--text-muted); }
+.bp-tool .help-icon { margin-left: 6px; }
+/* Low / Medium / High: wider than Yes / No / Auto so each word has room */
+.bp-tool .ts-prio { width: 210px; }
+.bp-tool .ts-prio .ts-btn { font-size: 13px; padding: 3px 4px; }
 .bodypart-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .bodypart-table th {
   font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
@@ -728,69 +756,27 @@ select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
 .anim-side-btn:hover:not(.active) { background: var(--bg-hover); color: var(--text-muted); }
 .anim-side-btn.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
 
-/* Animations section layout: options and table stop growing at the same
-   width as every other section (--opt-w). Only the table with the two time
-   columns shown gets wider. */
-.anim-section .anim-opts,
-.anim-section .tip-box { max-width: var(--opt-w); }
-.anim-section .bp-table-wrap { max-width: 1040px; }
+/* Animations section: with the two time columns shown the whole section
+   content (rows, dividers, table) gets wider together. */
+.anim-section:not(.anim-hide-times) > .section-body > * { max-width: 1040px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
-/* Times hidden (the default): drop both time columns, narrower table */
+/* Times hidden (the default): drop both time columns */
 .anim-section.anim-hide-times .bp-col-time,
 .anim-section.anim-hide-times .bodypart-table tr.bp-row td.bp-col-time { display: none; }
-.anim-section.anim-hide-times .bp-table-wrap { max-width: var(--opt-w); }
-
-/* Option rows: name | switch | its options, on one grid shared by every row
-   (subgrid), so all the switches start at the same x. On a narrow panel every
-   row stacks the same way instead (container query below). */
-.anim-opts {
-  display: grid; grid-template-columns: minmax(160px, var(--opt-label-w)) auto auto; justify-content: start; column-gap: 24px;
-  margin-bottom: 14px; border-bottom: 1px solid var(--border-dim); container-type: inline-size;
-}
-.anim-opt {
-  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center;
-  padding: 10px 0; border-bottom: 1px solid var(--border-dim);
-}
-.anim-opt:last-child { border-bottom: none; }
-.anim-opt-label { min-width: 0; }
-.anim-opt-ctl { display: contents; }
-.anim-opt-ctl > .anim-sub { justify-self: start; }
-/* Low / Medium / High is wider than the other switches: let it use the options
-   column too, so the switch column stays as wide as Yes / No / Auto. */
-.anim-opt-ctl > .ts-prio { grid-column: 2 / -1; justify-self: start; }
-.anim-prefs { grid-column: 1 / -1; }
-@container (max-width: 680px) {
-  .anim-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-  .anim-opt-label { flex: 0 0 100%; }
-  .anim-opt-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-}
-/* Replace / Cover options: locked and greyed out unless their switch is on Yes */
+/* Replace / Cover options: locked and greyed out only while their switch is on No */
 .anim-sub { transition: opacity .15s; }
 .anim-sub-locked { opacity: .35; filter: grayscale(1); pointer-events: none; }
-.anim-opt .tristate { width: var(--ctl-w); flex-shrink: 0; }
-/* Low / Medium / High: a little wider than Yes / No / Auto so the words fit */
-.toggle-row .tristate.ts-prio, .anim-opt .ts-prio { width: 210px; }
-/* Auto-pick and Show times side by side, switch before the text (stacked on a
-   narrow panel). The table under them always stays usable, whatever Clothes
-   animations says. */
-.anim-prefs {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 32px;
-  padding: 12px 0; border-bottom: 1px solid var(--border-dim);
-}
-.anim-pref { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; }
-.anim-pref .toggle { margin-top: 2px; }
-.anim-pref .toggle-label, .anim-pref .toggle-desc { display: block; }
 /* Card-only cell that holds the L / R / Both selector (placeAnimSides, editor.js) */
 .bodypart-table td.bp-col-side { display: none; }
 
-/* Cover animations: Top / Bottom check buttons + round size buttons, on one
-   grid so Bottom's S / M / L line up under Top's. */
-.cover-anim {
-  display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 26px);
-  gap: 6px 4px; align-items: center;
-}
+/* Cover animations: Top and Bottom side by side, each check button with its
+   round size buttons right under it. */
+.cover-anim { display: flex; align-items: flex-start; gap: 20px; }
+.cover-group { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.cover-sizes { display: flex; gap: 4px; }
+.cover-group .cover-chk { justify-content: center; margin-right: 0; }
 .cover-chk {
   display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; margin-right: 2px;
   font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .5px;
@@ -1747,7 +1733,7 @@ body.no-wip .wip-row { display: none !important; }
 }
 
 /* ── HOVER CONTROL (embedded in the Settings panel) ── */
-.hover-setting { max-width: var(--opt-w); padding-bottom: 10px; border-bottom: 1px solid var(--border-dim); }
+.hover-setting { padding-bottom: 10px; border-bottom: 1px solid var(--border-dim); }
 .hover-control { display: flex; align-items: center; gap: 14px; }
 .hover-control input[type=range] {
   flex: 1; min-width: 0; accent-color: var(--pink); cursor: pointer;

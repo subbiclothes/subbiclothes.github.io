@@ -68,9 +68,9 @@ const ANIM_SIDES = ['left', 'right', 'both'];
 // Low / Medium / High, as the suffix the HUD's animation files carry.
 const ANIM_PRIORITIES = ['p2', 'p4', 'p6'];
 const ANIM_PRIORITY_DEFAULT = 'p4';
-// Replace animation: the options the editor offers (default Real).
+// Replace animation: the options the editor offers. '' is Auto (the default).
 const REPLACE_ANIMS = ['Energy', 'Fantasy', 'Glitch', 'Mannequin', 'Meditate', 'Pray', 'Real', 'Spin'];
-const REPLACE_ANIM_DEFAULT = 'Real';
+const REPLACE_ANIM_DEFAULT = '';
 // Cover animations: each of top / bottom is on or off, with its own size.
 const COVER_SIZES = { top: ['xs', 's', 'm', 'l', 'xl'], bottom: ['s', 'm', 'l'] };
 const COVER_SIZE_DEFAULT = 'm';
