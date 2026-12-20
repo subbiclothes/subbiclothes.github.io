@@ -285,7 +285,7 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
           <div class="form-group">
             <label>${t('gender')}</label>
             <div style="display:flex;gap:5px;align-items:center;">
-              <select class="f-gender" style="flex:1;">
+              <select class="f-gender ctl-fixed">
                 <option value="Auto"    ${d.gender==='Auto'||!d.gender?'selected':''}>${t('gender_auto')}</option>
                 <option value="Neutral" ${d.gender==='Neutral'?'selected':''}>${t('gender_neutral')}</option>
                 <option value="Female"  ${d.gender==='Female'?'selected':''}>${t('gender_female')}</option>
@@ -358,7 +358,7 @@ function renderSettingsTogglesSectionHTML(d) {
           <div><div class="toggle-label">${t('pg_safe_mode')}</div><div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
             <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
           </div>
-          <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
+          <select class="f-pg-safe ctl-fixed" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
             <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
             <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
             <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
@@ -478,12 +478,40 @@ function animSideHTML(p, bp) {
   ).join('')}</div>`;
 }
 
+// Cover animations: a Top and a Bottom check button, each with its own row of
+// round size buttons. One grid, so Bottom's S / M / L sit right under Top's.
+// Sizes stay pickable while their side is off, they only look dimmed.
+function coverAnimHTML(d) {
+  const line = (side, row) => {
+    const on = !!d['cover_' + side];
+    const cur = COVER_SIZES[side].includes(d['cover_' + side + '_size']) ? d['cover_' + side + '_size'] : COVER_SIZE_DEFAULT;
+    const chk = `<button type="button" class="cover-chk${on ? ' active' : ''}" data-cover="${side}" style="grid-row:${row};grid-column:1" aria-pressed="${on}" onclick="toggleCover(this)"><i class="fa-solid fa-check"></i>${t('cover_' + side)}</button>`;
+    const sizes = COVER_SIZES[side].map(sz =>
+      `<button type="button" class="cover-size${sz === cur ? ' active' : ''}${on ? '' : ' off'}" data-cover="${side}" data-size="${sz}" style="grid-row:${row};grid-column:${COVER_SIZES.top.indexOf(sz) + 2}" onclick="setCoverSize(this)">${sz.toUpperCase()}</button>`
+    ).join('');
+    return chk + sizes;
+  };
+  return `<div class="cover-anim ctl-fixed">${line('top', 1)}${line('bottom', 2)}</div>`;
+}
+function toggleCover(btn) {
+  const on = !btn.classList.contains('active');
+  btn.classList.toggle('active', on);
+  btn.setAttribute('aria-pressed', on);
+  btn.parentElement.querySelectorAll(`.cover-size[data-cover="${btn.dataset.cover}"]`).forEach(b => b.classList.toggle('off', !on));
+  saveActiveEditor(); saveToStorage();
+}
+function setCoverSize(btn) {
+  btn.parentElement.querySelectorAll(`.cover-size[data-cover="${btn.dataset.cover}"]`).forEach(b => b.classList.toggle('active', b === btn));
+  saveActiveEditor(); saveToStorage();
+}
+
 function renderAnimationsSectionHTML(d) {
   const rows = BODY_PARTS.map(p => {
     const bp = d.bodyparts[p] || {};
     const def = BP_DEFAULTS[p] || {};
     return `<tr class="bp-row" data-part="${p}">
       ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp), animSideHTML(p, bp))}
+      <td class="bp-col-side" data-label="${esc(t('anim_side_label'))}"></td>
       <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}">${animFieldHTML(p, 'wear', bp.wear_anim || '', def.wear_anim)}</td>
       <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${Number(def.wear_time ?? 1).toFixed(1)}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
       <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}">${animFieldHTML(p, 'remove', bp.remove_anim || '', def.remove_anim)}</td>
@@ -491,6 +519,7 @@ function renderAnimationsSectionHTML(d) {
     </tr>`;
   }).join('');
   const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
+  const replaceAnim = REPLACE_ANIMS.includes(d.replace_anim) ? d.replace_anim : REPLACE_ANIM_DEFAULT;
 
   return `
     <div class="section section-wide anim-section${animShowTimes() ? '' : ' anim-hide-times'}" id="sec_animations" data-tab="animations">
@@ -509,6 +538,16 @@ function renderAnimationsSectionHTML(d) {
           <div class="tristate" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
             `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
           ).join('')}</div>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('replace_anim')}</div></div>
+          <select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
+            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
+          ).join('')}</select>
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('cover_anim')}</div></div>
+          ${coverAnimHTML(d)}
         </div>
         <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
@@ -1841,7 +1880,22 @@ function bpTableCardsLimit(wrap) {
 function fitBpTable(wrap) {
   const w = wrap.clientWidth;
   if (!w) return;   // hidden (other tab or folded section): decide once it shows
-  wrap.classList.toggle('bp-cards', w < bpTableCardsLimit(wrap));
+  const cards = w < bpTableCardsLimit(wrap);
+  wrap.classList.toggle('bp-cards', cards);
+  placeAnimSides(wrap, cards);
+}
+// The L / R / Both selector sits next to the part name in the table, and inside
+// the opened card (its own cell) in the cards layout, never on the card header.
+function placeAnimSides(wrap, cards) {
+  wrap.querySelectorAll('tr.bp-row').forEach(row => {
+    const side = row.querySelector('.anim-side');
+    if (!side) return;
+    const home = cards ? row.querySelector('td.bp-col-side')
+                       : row.querySelector('.bp-col-head .bodypart-row-toggle');
+    if (!home || side.parentElement === home) return;
+    if (cards) home.appendChild(side);
+    else home.insertBefore(side, home.querySelector('.bp-row-chevron'));
+  });
 }
 const _bpTableRO = typeof ResizeObserver === 'function'
   ? new ResizeObserver(entries => entries.forEach(e => fitBpTable(e.target))) : null;
@@ -2454,6 +2508,14 @@ function saveActiveEditor() {
   d.animations_enabled   = getTs('f-anim');
   const _prio = document.querySelector('.tristate[data-field="f-anim-prio"] .ts-active');
   if (_prio) d.anim_priority = _prio.dataset.val;
+  if (get('.f-replace-anim')) d.replace_anim = get('.f-replace-anim').value;
+  ['top', 'bottom'].forEach(side => {
+    const chk = get(`.cover-chk[data-cover="${side}"]`);
+    if (!chk) return;
+    d['cover_' + side] = chk.classList.contains('active');
+    const sz = get(`.cover-size.active[data-cover="${side}"]`);
+    if (sz) d['cover_' + side + '_size'] = sz.dataset.size;
+  });
   d.skelfix_change       = getTs('f-skelfix-change');
   d.skelfix_reload       = getTs('f-skelfix-reload');
   d.nudity_permission    = getTs('f-nudity');

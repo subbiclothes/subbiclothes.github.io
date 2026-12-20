@@ -17,6 +17,10 @@
   --warning: #f5a623;
   --radius: 6px;
   --radius-lg: 10px;
+  /* One width for every option control (Yes/No/Auto, Low/Medium/High, the
+     Gender / PG-Safe / Replace selects, Cover sizes), wherever it sits, so
+     they line up and never stretch or shrink with the panel. */
+  --ctl-w: 240px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -441,6 +445,9 @@ emoji-picker {
 .main {
   flex: 1; overflow-y: auto; padding: 28px;
   background: var(--bg-deep); position: relative;
+  /* Room for the scrollbar is kept even when nothing scrolls, so opening a
+     section never makes the content (and its fields) narrower. */
+  scrollbar-gutter: stable;
 }
 /* On wide screens, the header's rightmost element is Export - but its right
    edge sits further right than Load's. Give .main extra right padding so the
@@ -448,9 +455,13 @@ emoji-picker {
    edge instead of stretching all the way to Export's / the viewport edge.
    --main-right-inset is measured in init.js (Load button's actual rendered
    edge, which varies with language/font) - the 150px is only a pre-JS/no-JS
-   fallback. */
+   fallback. The inset grows from 28px at 1000px (the padding the narrower
+   layout uses) instead of jumping to its full size, together with the
+   sidebar's width cap (sidebarCap in sidebar.js). With no jump, shrinking the
+   window only ever takes room away, so a body-part table that turned into
+   cards never comes back as a table below 1000px. */
 @media (min-width: 1001px) {
-  .main { padding-right: var(--main-right-inset, 150px); }
+  .main { padding-right: clamp(28px, calc((100vw - 1000px) / 2 + 28px), var(--main-right-inset, 150px)); }
 }
 .empty-state {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -563,11 +574,12 @@ textarea { resize: vertical; min-height: 60px; }
 /* ── TOGGLE ──
    Capped so the switch stays near its label on wide screens. */
 .toggle-row {
-  max-width: 520px;
+  max-width: 600px;
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 0; border-bottom: 1px solid var(--border-dim);
 }
 .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ctl-fixed, .toggle-row .tristate { width: var(--ctl-w); max-width: 100%; flex-shrink: 0; }
 .toggle-label { font-size: 16px; color: var(--text-bright); font-weight: 500; }
 .toggle-desc { font-size: 14px; color: var(--text-muted); margin-top: 1px; }
 .toggle {
@@ -710,18 +722,47 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
-.anim-section .toggle-row .tristate { width: 230px; max-width: 100%; }
-/* On a narrow panel the Yes/No/Auto and Low/Medium/High switches drop under
-   their text instead of squeezing it (or spilling out of the panel). */
-.anim-section .toggle-row:has(> .tristate) { flex-wrap: wrap; gap: 8px 16px; }
-.anim-section .toggle-row:has(> .tristate) > div:first-child { flex: 1 1 220px; }
+/* The option rows span the same width as the table under them. */
+.anim-section .toggle-row { max-width: 1040px; }
+/* On a narrow panel the fixed-width controls drop under their text instead of
+   squeezing it (or spilling out of the panel). */
+.anim-section .toggle-row:has(> .ctl-fixed, > .tristate) { flex-wrap: wrap; gap: 8px 16px; }
+.anim-section .toggle-row:has(> .ctl-fixed, > .tristate) > div:first-child { flex: 1 1 220px; }
 .anim-section .toggle-row > div:first-child { min-width: 0; }
-.anim-section .toggle-row .ts-btn { flex: 1; padding: 4px 8px; }
 /* Times hidden (the default): drop both time columns, narrower table */
 .anim-section.anim-hide-times .bp-col-time,
 .anim-section.anim-hide-times .bodypart-table tr.bp-row td.bp-col-time { display: none; }
 .anim-section.anim-hide-times .bp-hint,
-.anim-section.anim-hide-times .bp-table-wrap { max-width: 880px; }
+.anim-section.anim-hide-times .bp-table-wrap,
+.anim-section.anim-hide-times .toggle-row { max-width: 880px; }
+/* Card-only cell that holds the L / R / Both selector (placeAnimSides, editor.js) */
+.bodypart-table td.bp-col-side { display: none; }
+
+/* Cover animations: Top / Bottom check buttons + round size buttons, on one
+   grid so Bottom's S / M / L line up under Top's. */
+.cover-anim {
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 26px);
+  gap: 6px 4px; align-items: center;
+}
+.cover-chk {
+  display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; margin-right: 2px;
+  font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .5px;
+  background: transparent; color: var(--text-dim); cursor: pointer;
+  border: 1px solid var(--border-dim); border-radius: var(--radius); transition: all .15s;
+}
+.cover-chk i { font-size: 9px; width: 13px; height: 13px; line-height: 11px; text-align: center; border: 1px solid var(--text-dim); border-radius: 3px; color: transparent; }
+.cover-chk.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
+.cover-chk.active i { background: var(--pink); border-color: var(--pink); color: #fff; }
+.cover-chk:hover:not(.active) { background: var(--bg-hover); color: var(--text-muted); }
+.cover-size {
+  width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700;
+  background: transparent; color: var(--text-dim);
+  border: 1px solid var(--border-dim); transition: all .15s;
+}
+.cover-size:hover:not(.active) { background: var(--bg-hover); color: var(--text-muted); }
+.cover-size.active { background: var(--pink-soft); color: var(--pink); border-color: var(--pink); }
+.cover-size.off { opacity: .35; }
 
 /* ── EDITOR HINT ── */
 .editor-hint {
@@ -1304,6 +1345,7 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
   border-radius: var(--radius); overflow: hidden; flex-shrink: 0;
 }
 .ts-btn {
+  flex: 1; min-width: 0;
   background: transparent; border: none; cursor: pointer;
   font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600;
   letter-spacing: 1px; color: var(--text-dim); padding: 4px 12px; transition: all .15s;
@@ -1311,9 +1353,7 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
 .ts-btn.ts-active { background: var(--pink-soft); color: var(--pink); }
 .ts-btn:hover:not(.ts-active) { background: var(--bg-hover); color: var(--text-muted); }
 
-/* PG-Safe selector: at least as wide as the Yes/No/Auto switches above it */
 .toggle-row { gap: 16px; }
-.toggle-row .f-pg-safe { width: auto; min-width: 150px; flex-shrink: 0; }
 
 /* Inline warning under a field */
 .field-warning { color: var(--warning); font-size: 14px; line-height: 1.4; }
@@ -1461,8 +1501,10 @@ body.no-wip .wip-row { display: none !important; }
   content: attr(data-label); display: block; margin-bottom: 4px;
   font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
 }
-/* L / R / Both sits on the right of the card header, next to its chevron */
-.bp-cards .anim-side:not([hidden]) + .bp-row-chevron { margin-left: 12px; }
+/* L / R / Both: inside the opened card, in its own cell (only when it has one) */
+.bp-cards .bodypart-table tr.bp-row td.bp-col-side:not(:has(> .anim-side:not([hidden]))) { display: none !important; }
+.bp-cards td.bp-col-side .anim-side { margin-left: 0; }
+.bp-cards td.bp-col-side .anim-side-btn { height: 30px; min-width: 44px; font-size: 14px; }
 
 /* SMALL / MOBILE: sidebar fully collapses to the icon rail (drag handle and
    "expand" shortcut hidden - there's no room to usefully widen it here, use

@@ -64,8 +64,18 @@ function computeResponsiveSidebarDefault() {
   return SIDEBAR_DEFAULT;
 }
 
+// Just above the 1000px breakpoint (where app.css pins the sidebar at 210px)
+// the sidebar can only be a little wider than that, and the cap grows with the
+// window. Without it, crossing 1000px made the editor jump to MORE room as the
+// window got smaller (sidebar back to 210px, right inset gone), so tables
+// flipped to cards, back to a table, and to cards again while resizing.
+const SIDEBAR_CAP_BASE = 210;
+function sidebarCap() {
+  return SIDEBAR_CAP_BASE + Math.max(0, window.innerWidth - 1000) * 0.3;
+}
+
 function applySidebarWidth(w) {
-  w = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, Math.round(w)));
+  w = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, sidebarCap(), Math.round(w)));
   const sb = document.querySelector('.sidebar');
   sb.style.width = w + 'px';
   sb.style.minWidth = w + 'px';
@@ -78,7 +88,9 @@ function applySidebarWidth(w) {
 // Quick expand from the collapsed rail - restores a default sized for the
 // current window, not a flat constant.
 function expandSidebar() {
-  const w = applySidebarWidth(computeResponsiveSidebarDefault());
+  const w = computeResponsiveSidebarDefault();
+  applySidebarWidth(w);
+  // The uncapped default, so a narrow window doesn't shrink it for good.
   try { localStorage.setItem(SIDEBAR_WIDTH_KEY, String(w)); } catch (e) {}
 }
 
@@ -100,18 +112,16 @@ function initSidebarResize() {
   const handle = document.getElementById('sidebarResizer');
   if (!sb || !handle) return;
 
-  const saved = parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY), 10);
-  if (!isNaN(saved)) {
-    applySidebarWidth(saved);
-  } else {
-    applySidebarWidth(computeResponsiveSidebarDefault());
-    // No saved preference yet - keep tracking the window so the default stays
-    // sized to it (e.g. maximizing the browser) until the user picks a width.
-    window.addEventListener('resize', () => {
-      if (localStorage.getItem(SIDEBAR_WIDTH_KEY) !== null) return;
-      applySidebarWidth(computeResponsiveSidebarDefault());
-    });
-  }
+  // The width the user picked (saved), else a default sized to the window.
+  // Re-applied on every resize so the cap (sidebarCap) follows the window, and
+  // the default keeps tracking it (e.g. maximizing the browser) until the user
+  // picks a width.
+  const preferred = () => {
+    const saved = parseInt(localStorage.getItem(SIDEBAR_WIDTH_KEY), 10);
+    return isNaN(saved) ? computeResponsiveSidebarDefault() : saved;
+  };
+  applySidebarWidth(preferred());
+  window.addEventListener('resize', () => { if (!sb.classList.contains('resizing')) applySidebarWidth(preferred()); });
 
   let dragging = false, curW = null;
   const onMove = e => {

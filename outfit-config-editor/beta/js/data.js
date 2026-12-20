@@ -68,6 +68,12 @@ const ANIM_SIDES = ['left', 'right', 'both'];
 // Low / Medium / High, as the suffix the HUD's animation files carry.
 const ANIM_PRIORITIES = ['p2', 'p4', 'p6'];
 const ANIM_PRIORITY_DEFAULT = 'p4';
+// Replace animation: the options the editor offers (default Real).
+const REPLACE_ANIMS = ['Energy', 'Fantasy', 'Glitch', 'Mannequin', 'Meditate', 'Pray', 'Real', 'Spin'];
+const REPLACE_ANIM_DEFAULT = 'Real';
+// Cover animations: each of top / bottom is on or off, with its own size.
+const COVER_SIZES = { top: ['xs', 's', 'm', 'l', 'xl'], bottom: ['s', 'm', 'l'] };
+const COVER_SIZE_DEFAULT = 'm';
 
 // "wear_armband_left" -> { preset, kind: 'wear', side: 'left' }, for every preset name.
 const ANIM_PRESET_INDEX = (() => {
@@ -580,6 +586,9 @@ const DEFAULT_OUTFIT = () => ({
   gender: 'Auto',
   animations_enabled: null,
   anim_priority: ANIM_PRIORITY_DEFAULT,
+  replace_anim: REPLACE_ANIM_DEFAULT,
+  cover_top: false, cover_top_size: COVER_SIZE_DEFAULT,
+  cover_bottom: false, cover_bottom_size: COVER_SIZE_DEFAULT,
   skelfix_change: null,
   skelfix_reload: null,
   nudity_permission: null,
