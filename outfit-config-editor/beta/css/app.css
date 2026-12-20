@@ -571,7 +571,7 @@ textarea { resize: vertical; min-height: 60px; }
 .toggle-label { font-size: 16px; color: var(--text-bright); font-weight: 500; }
 .toggle-desc { font-size: 14px; color: var(--text-muted); margin-top: 1px; }
 .toggle {
-  position: relative; width: 40px; height: 22px; cursor: pointer;
+  position: relative; width: 40px; height: 22px; cursor: pointer; flex-shrink: 0;
 }
 .toggle input { opacity: 0; width: 0; height: 0; }
 .toggle-track {
@@ -710,10 +710,16 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
-.anim-section .toggle-row .tristate { width: 230px; }
+.anim-section .toggle-row .tristate { width: 230px; max-width: 100%; }
+/* On a narrow panel the Yes/No/Auto and Low/Medium/High switches drop under
+   their text instead of squeezing it (or spilling out of the panel). */
+.anim-section .toggle-row:has(> .tristate) { flex-wrap: wrap; gap: 8px 16px; }
+.anim-section .toggle-row:has(> .tristate) > div:first-child { flex: 1 1 220px; }
+.anim-section .toggle-row > div:first-child { min-width: 0; }
 .anim-section .toggle-row .ts-btn { flex: 1; padding: 4px 8px; }
 /* Times hidden (the default): drop both time columns, narrower table */
-.anim-section.anim-hide-times .bp-col-time { display: none; }
+.anim-section.anim-hide-times .bp-col-time,
+.anim-section.anim-hide-times .bodypart-table tr.bp-row td.bp-col-time { display: none; }
 .anim-section.anim-hide-times .bp-hint,
 .anim-section.anim-hide-times .bp-table-wrap { max-width: 880px; }
 
@@ -1420,32 +1426,43 @@ body.no-wip .wip-row { display: none !important; }
 
   .version-tag-lines { flex-direction: column; align-items: flex-start; }
 
-  .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-  .main-tab { flex: none; }
+  /* minmax(0, 1fr): a long label (ANIMATIONS, PARTÍCULAS) must not push the
+     grid past the panel on a phone. The tab tightens its padding instead. */
+  .main-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .main-tab { flex: none; min-width: 0; padding: 8px 2px; letter-spacing: .3px; overflow: hidden; text-overflow: ellipsis; }
 
   .form-grid { grid-template-columns: 1fr; }
-
-  /* Bodyparts table -> stacked, tap-to-expand cards (one per part) */
-  .bp-table-wrap { overflow-x: visible; }
-  .bodypart-table { font-size: 13px; }
-  .bodypart-table, .bodypart-table tbody { display: block; width: 100%; }
-  .bodypart-table thead { display: none; }
-  .bodypart-table tr.bp-row {
-    display: block; margin-bottom: 8px;
-    border: 1px solid var(--border-dim); border-radius: var(--radius);
-    background: var(--bg-input); overflow: hidden;
-  }
-  .bodypart-table tr.bp-row td { display: block; width: auto; border-bottom: none; padding: 9px 12px; }
-  .bodypart-table tr.bp-row td.bp-col-head { cursor: pointer; background: var(--bg-hover); padding: 10px 12px; }
-  .bodypart-row-toggle { width: 100%; }
-  .bp-row-chevron { display: inline-block; margin-left: auto; font-size: 11px; color: var(--text-dim); transition: transform .2s; }
-  .bp-row-open .bp-row-chevron { transform: rotate(180deg); }
-  .bodypart-table tr.bp-row:not(.bp-row-open) td:not(.bp-col-head) { display: none; }
-  .bodypart-table td[data-label]::before {
-    content: attr(data-label); display: block; margin-bottom: 4px;
-    font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
-  }
 }
+/* Phones: smaller tab labels so ANIMACIONES / PARTÍCULAS fit whole */
+@media (max-width: 420px) {
+  .main-tab { font-size: 9px; letter-spacing: 0; }
+}
+
+/* Bodyparts table -> stacked, tap-to-expand cards (one per part). Switched by
+   observeBpTables() (editor.js) from the width the table really gets, so it
+   also kicks in on wide windows when the sidebar or the time columns leave
+   too little room. */
+.bp-table-wrap.bp-cards { overflow-x: visible; }
+.bp-cards .bodypart-table { font-size: 13px; }
+.bp-cards .bodypart-table, .bp-cards .bodypart-table tbody { display: block; width: 100%; }
+.bp-cards .bodypart-table thead { display: none; }
+.bp-cards .bodypart-table tr.bp-row {
+  display: block; margin-bottom: 8px;
+  border: 1px solid var(--border-dim); border-radius: var(--radius);
+  background: var(--bg-input); overflow: hidden;
+}
+.bp-cards .bodypart-table tr.bp-row td { display: block; width: auto; border-bottom: none; padding: 9px 12px; }
+.bp-cards .bodypart-table tr.bp-row td.bp-col-head { cursor: pointer; background: var(--bg-hover); padding: 10px 12px; }
+.bp-cards .bodypart-row-toggle { width: 100%; }
+.bp-cards .bp-row-chevron { display: inline-block; margin-left: auto; font-size: 11px; color: var(--text-dim); transition: transform .2s; }
+.bp-cards .bp-row-open .bp-row-chevron { transform: rotate(180deg); }
+.bp-cards .bodypart-table tr.bp-row:not(.bp-row-open) td:not(.bp-col-head) { display: none; }
+.bp-cards .bodypart-table td[data-label]::before {
+  content: attr(data-label); display: block; margin-bottom: 4px;
+  font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
+}
+/* L / R / Both sits on the right of the card header, next to its chevron */
+.bp-cards .anim-side:not([hidden]) + .bp-row-chevron { margin-left: 12px; }
 
 /* SMALL / MOBILE: sidebar fully collapses to the icon rail (drag handle and
    "expand" shortcut hidden - there's no room to usefully widen it here, use

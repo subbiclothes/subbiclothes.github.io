@@ -1334,6 +1334,7 @@ function refreshParticlesSection() {
   old.replaceWith(neo);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
   if (typeof initAdvPreviews === 'function') initAdvPreviews();
+  observeBpTables();
   saveToStorage();
 }
 
@@ -1748,6 +1749,7 @@ function renderEditor(id) {
   switchMainTab(activeMainTab);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
   if (typeof initAdvPreviews === 'function') initAdvPreviews();
+  observeBpTables();
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -1811,6 +1813,7 @@ function renderGroupEditor(id) {
   switchMainTab(activeMainTab);
   if (typeof refreshTextureHints === 'function') refreshTextureHints();
   if (typeof initAdvPreviews === 'function') initAdvPreviews();
+  observeBpTables();
 }
 
 function updatePartEnabled(part) {
@@ -1822,6 +1825,32 @@ function updatePartEnabled(part) {
     document.querySelector(`.bp-status-dot[data-part="${part}"][data-scope="${scope}"]`)?.classList.toggle('on', on);
   setDot('names', !!(val('bp-normal') || val('bp-underwear')));
   setDot('anims', !!(val('bp-wear-anim') || val('bp-wear-time') || val('bp-rem-anim') || val('bp-rem-time')));
+}
+
+/* ── BODY-PART TABLE: TABLE OR CARDS ──
+   Each body-part table turns into stacked tap-to-expand cards when the room it
+   actually gets (not the window) is too narrow for its columns. The sidebar,
+   the time columns and the window all change that room, so a ResizeObserver
+   watches the tables themselves. */
+const BP_CARDS_BELOW = { names: 560, anims: 640, animsTimes: 900 };
+function bpTableCardsLimit(wrap) {
+  const sec = wrap.closest('.section');
+  if (!sec || !sec.classList.contains('anim-section')) return BP_CARDS_BELOW.names;
+  return sec.classList.contains('anim-hide-times') ? BP_CARDS_BELOW.anims : BP_CARDS_BELOW.animsTimes;
+}
+function fitBpTable(wrap) {
+  const w = wrap.clientWidth;
+  if (!w) return;   // hidden (other tab or folded section): decide once it shows
+  wrap.classList.toggle('bp-cards', w < bpTableCardsLimit(wrap));
+}
+const _bpTableRO = typeof ResizeObserver === 'function'
+  ? new ResizeObserver(entries => entries.forEach(e => fitBpTable(e.target))) : null;
+function observeBpTables() {
+  const wraps = document.querySelectorAll('.bp-table-wrap');
+  wraps.forEach(fitBpTable);
+  if (!_bpTableRO) return;
+  _bpTableRO.disconnect();
+  wraps.forEach(w => _bpTableRO.observe(w));
 }
 
 // Expands/collapses a body-part row into a card on the mobile layout (bodyparts
@@ -1912,6 +1941,7 @@ function setAnimShowTimes(on) {
   try { localStorage.setItem(ANIM_SHOWTIMES_KEY, on ? '1' : '0'); } catch (e) {}
   document.querySelectorAll('.f-anim-showtimes').forEach(cb => { cb.checked = !!on; });
   document.querySelectorAll('.anim-section').forEach(s => s.classList.toggle('anim-hide-times', !on));
+  document.querySelectorAll('.anim-section .bp-table-wrap').forEach(fitBpTable);
 }
 const ANIM_FIELD_CLS = { wear: 'bp-wear-anim', remove: 'bp-rem-anim' };
 const ANIM_TIME_CLS  = { wear: 'bp-wear-time', remove: 'bp-rem-time' };
