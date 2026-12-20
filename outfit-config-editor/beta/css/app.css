@@ -17,10 +17,9 @@
   --warning: #f5a623;
   --radius: 6px;
   --radius-lg: 10px;
-  /* One width for every option control (Yes/No/Auto, Low/Medium/High, the
-     Gender / PG-Safe / Replace selects, Cover sizes), wherever it sits, so
-     they line up and never stretch or shrink with the panel. */
-  --ctl-w: 240px;
+  /* One width for every Yes / No / Auto switch (its natural size), wherever it
+     sits, so they never stretch or shrink with the panel. */
+  --ctl-w: 150px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -580,6 +579,7 @@ textarea { resize: vertical; min-height: 60px; }
 }
 .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
 .ctl-fixed, .toggle-row .tristate { width: var(--ctl-w); max-width: 100%; flex-shrink: 0; }
+.toggle-row .tristate.ts-natural { width: auto; }
 .toggle-label { font-size: 16px; color: var(--text-bright); font-weight: 500; }
 .toggle-desc { font-size: 14px; color: var(--text-muted); margin-top: 1px; }
 .toggle {
@@ -735,6 +735,20 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-section.anim-hide-times .bp-hint,
 .anim-section.anim-hide-times .bp-table-wrap,
 .anim-section.anim-hide-times .toggle-row { max-width: 880px; }
+/* Replace / Cover options, under their switch while it is on Yes */
+.anim-section .toggle-row.anim-sub { justify-content: flex-end; padding-top: 2px; }
+.anim-section .toggle-row:has(+ .anim-sub) { border-bottom: none; padding-bottom: 4px; }
+.anim-sub-locked > * { opacity: .35; pointer-events: none; filter: grayscale(1); }
+/* Auto-pick and Show times side by side (stacked on a narrow panel). The
+   table under them always stays usable, whatever Clothes animations says. */
+.anim-prefs {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 32px;
+  max-width: 1040px; margin-bottom: 14px; border-bottom: 1px solid var(--border-dim);
+}
+.anim-section.anim-hide-times .anim-prefs { max-width: 880px; }
+.anim-prefs .toggle-row { border-bottom: none; padding: 8px 0 12px; }
+.anim-prefs { margin-bottom: 0; }
+.anim-section .toggle-row.anim-prio-row { margin-bottom: 14px; padding-bottom: 12px; }
 /* Card-only cell that holds the L / R / Both selector (placeAnimSides, editor.js) */
 .bodypart-table td.bp-col-side { display: none; }
 
@@ -1353,7 +1367,9 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
 .ts-btn.ts-active { background: var(--pink-soft); color: var(--pink); }
 .ts-btn:hover:not(.ts-active) { background: var(--bg-hover); color: var(--text-muted); }
 
+/* PG-Safe selector: at least as wide as the Yes/No/Auto switches above it */
 .toggle-row { gap: 16px; }
+.toggle-row .f-pg-safe { width: auto; min-width: var(--ctl-w); flex-shrink: 0; }
 
 /* Inline warning under a field */
 .field-warning { color: var(--warning); font-size: 14px; line-height: 1.4; }

@@ -6,14 +6,16 @@ function sectionHelp(key) {
   return `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}" onclick="event.stopPropagation();showHelpTip(this)"><i class="fa-solid fa-circle-question"></i></span>`;
 }
 
-function tristateHTML(field, value) {
+// `onPick`: optional extra JS run after a button is picked.
+function tristateHTML(field, value, onPick) {
   const ya = value === true  ? 'ts-active' : '';
   const no = value === false ? 'ts-active' : '';
   const au = (value === null || value === undefined) ? 'ts-active' : '';
+  const run = onPick ? ';' + onPick : '';
   return `<div class="tristate" data-field="${field}">
-    <button class="ts-btn ${ya}" data-val="true"  onclick="setTristate(this)">${t('ts_yes')}</button>
-    <button class="ts-btn ${no}" data-val="false" onclick="setTristate(this)">${t('ts_no')}</button>
-    <button class="ts-btn ${au}" data-val="auto"  onclick="setTristate(this)">${t('ts_auto')}</button>
+    <button class="ts-btn ${ya}" data-val="true"  onclick="setTristate(this)${run}">${t('ts_yes')}</button>
+    <button class="ts-btn ${no}" data-val="false" onclick="setTristate(this)${run}">${t('ts_no')}</button>
+    <button class="ts-btn ${au}" data-val="auto"  onclick="setTristate(this)${run}">${t('ts_auto')}</button>
   </div>`;
 }
 
@@ -285,7 +287,7 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
           <div class="form-group">
             <label>${t('gender')}</label>
             <div style="display:flex;gap:5px;align-items:center;">
-              <select class="f-gender ctl-fixed">
+              <select class="f-gender" style="flex:1;">
                 <option value="Auto"    ${d.gender==='Auto'||!d.gender?'selected':''}>${t('gender_auto')}</option>
                 <option value="Neutral" ${d.gender==='Neutral'?'selected':''}>${t('gender_neutral')}</option>
                 <option value="Female"  ${d.gender==='Female'?'selected':''}>${t('gender_female')}</option>
@@ -358,7 +360,7 @@ function renderSettingsTogglesSectionHTML(d) {
           <div><div class="toggle-label">${t('pg_safe_mode')}</div><div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
             <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
           </div>
-          <select class="f-pg-safe ctl-fixed" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
+          <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
             <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
             <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
             <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
@@ -491,7 +493,23 @@ function coverAnimHTML(d) {
     ).join('');
     return chk + sizes;
   };
-  return `<div class="cover-anim ctl-fixed">${line('top', 1)}${line('bottom', 2)}</div>`;
+  return `<div class="cover-anim">${line('top', 1)}${line('bottom', 2)}</div>`;
+}
+// Replace / Cover: a Yes / No / Auto switch, and under it their options, always
+// visible but locked (greyed out) unless the switch is on Yes.
+function animSubRowHTML(field, value, labelKey, controlHTML) {
+  return `<div class="toggle-row">
+          <div><div class="toggle-label">${t(labelKey)}</div></div>
+          ${tristateHTML(field, value, `onAnimSubSwitch('${field}')`)}
+        </div>
+        <div class="toggle-row anim-sub${value === true ? '' : ' anim-sub-locked'}" data-sub-of="${field}"${value === true ? '' : ' inert'}>
+          ${controlHTML}
+        </div>`;
+}
+function onAnimSubSwitch(field) {
+  const on = document.querySelector(`.tristate[data-field="${field}"] .ts-active`)?.dataset.val === 'true';
+  document.querySelectorAll(`.anim-sub[data-sub-of="${field}"]`).forEach(el => { el.classList.toggle('anim-sub-locked', !on); el.inert = !on; });
+  saveActiveEditor(); saveToStorage();
 }
 function toggleCover(btn) {
   const on = !btn.classList.contains('active');
@@ -529,33 +547,30 @@ function renderAnimationsSectionHTML(d) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
+        ${animSubRowHTML('f-replace-en', d.replace_anim_enabled, 'replace_anim',
+          `<select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
+            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
+          ).join('')}</select>`)}
+        ${animSubRowHTML('f-cover-en', d.cover_enabled, 'cover_anim', coverAnimHTML(d))}
         <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
           ${tristateHTML('f-anim', d.animations_enabled)}
         </div>
-        <div class="toggle-row">
+        <div class="anim-prefs">
+          <div class="toggle-row">
+            <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
+            <label class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></label>
+          </div>
+          <div class="toggle-row">
+            <div><div class="toggle-label">${t('anim_show_times')}</div><div class="toggle-desc">${t('anim_show_times_desc')}</div></div>
+            <label class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></label>
+          </div>
+        </div>
+        <div class="toggle-row anim-prio-row">
           <div><div class="toggle-label">${t('anim_prio')}</div><div class="toggle-desc">${t('anim_prio_desc')}</div></div>
-          <div class="tristate" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
+          <div class="tristate ts-natural" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
             `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
           ).join('')}</div>
-        </div>
-        <div class="toggle-row">
-          <div><div class="toggle-label">${t('replace_anim')}</div></div>
-          <select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
-            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
-          ).join('')}</select>
-        </div>
-        <div class="toggle-row">
-          <div><div class="toggle-label">${t('cover_anim')}</div></div>
-          ${coverAnimHTML(d)}
-        </div>
-        <div class="toggle-row">
-          <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
-          <label class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></label>
-        </div>
-        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
-          <div><div class="toggle-label">${t('anim_show_times')}</div><div class="toggle-desc">${t('anim_show_times_desc')}</div></div>
-          <label class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></label>
         </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
@@ -2508,6 +2523,8 @@ function saveActiveEditor() {
   d.animations_enabled   = getTs('f-anim');
   const _prio = document.querySelector('.tristate[data-field="f-anim-prio"] .ts-active');
   if (_prio) d.anim_priority = _prio.dataset.val;
+  d.replace_anim_enabled = getTs('f-replace-en');
+  d.cover_enabled        = getTs('f-cover-en');
   if (get('.f-replace-anim')) d.replace_anim = get('.f-replace-anim').value;
   ['top', 'bottom'].forEach(side => {
     const chk = get(`.cover-chk[data-cover="${side}"]`);
