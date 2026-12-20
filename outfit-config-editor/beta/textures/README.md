@@ -19,9 +19,9 @@ Texturas por defecto de cada capa (también deben estar en el link 3):
 
 | Capa      | Nombre              |
 |-----------|---------------------|
-| Principal | `Cloud (default)`   |
-| Sub 1     | `Sparkle (default)` |
-| Sub 2     | `Hearts (default)`  |
+| Principal | `cloud (default)`   |
+| Sub 1     | `sparkle (default)` |
+| Sub 2     | `hearts (default)`  |
 
 ## Cómo añadir imágenes
 

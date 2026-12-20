@@ -174,7 +174,7 @@ const PARTICLE_HUD_DEFAULTS = [
     rate: 0.5, life: 4, radius: 0.3, gravity: 0.01, count: 2, speed: 0.2, speed_min: 0.05,
     size_start: 0.1, size_end: 0.2, alpha_start: 1.0, alpha_end: 1.0,
   }),
-  // Sub 2: slow rise, off unless enabled. The HUD also adds FOLLOW_VELOCITY to this layer.
+  // Sub 2: slow rise, off unless enabled.
   Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
     enabled: false, color_start: '#ffffff', color_end: '#ffffff', duration: 4, follow: false,
     rate: 0.5, life: 4, radius: 0.7, gravity: 0.05, count: 3, speed: 1, speed_min: 0.05,
