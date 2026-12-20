@@ -783,7 +783,7 @@ function advLookFromData(d, i) {
     radius: advNz(L.radius, D.radius),
     count: advNz(L.count, D.count),
     speed: advNz(L.speedMax, D.speed), speedMin: D.speed_min,
-    gravity: M.grav !== null ? M.grav : (Number(L.accel) || 0),
+    gravity: M.grav !== null ? M.grav : advNz(parseFloat(L.accel), D.gravity),
     rate: advNz(L.rate, D.rate), life: advNz(L.life, D.life),
     pattern: M.lsl || 'explode',
     emissive: L.emissive !== false,
@@ -1114,7 +1114,7 @@ function saveActiveLayer(d) {
           speed;size;alpha;glow;emissive;follow
    ══════════════════════════════════════════════════════════════════════ */
 function fmtF(v, dp) { return Number(v).toFixed(dp); }
-function isDef(v, def, eps) { return v === null || v === undefined || Math.abs(Number(v) - def) < (eps ?? 1e-6); }
+function isDef(v, def, eps) { return v === null || v === undefined || v === '' || Math.abs(Number(v) - def) < (eps ?? 1e-6); }
 function compactVec(v) { return String(v || '').replace(/\s+/g, ''); }
 
 // layerGet() with the editor's defaults filled in wherever they differ from what the
@@ -1258,7 +1258,7 @@ function renderLayerControls(d, i, mode) {
   const curMode = partMode(lay.pattern);
   const modeOpts = PART_MODE_ORDER.map(v => `<option value="${v}" ${(lay.pattern || '') === v ? 'selected' : ''}>${t(partMode(v).labelKey)}</option>`).join('');
   const gravLocked = curMode.grav !== null;
-  const gravShown = gravLocked ? curMode.grav : lay.accel;
+  const gravShown = gravLocked ? curMode.grav : parseFloat(lay.accel);
 
   let html = `
     <div class="toggle-row" style="margin-bottom:14px;">
@@ -1298,7 +1298,7 @@ function renderLayerControls(d, i, mode) {
     <div class="form-group part-mode-field"><label>${t('part_pattern')}</label><select class="f-part-pattern" onchange="onModeChange()">${modeOpts}</select></div>
     <div class="adv-motion-grid">
       <div>${advRadiusHTML(lay.radius ?? A.radius, A.radius)}</div>
-      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, 0, -5, 5, 0.5, gravLocked)}
+      ${nwyAdvRow('accel', 'f-part-accel', 'part_gravity', 'part_grav_hint', gravShown, A.gravity, -5, 5, 0.5, gravLocked)}
       ${nwyAdvRow('count', 'f-part-count', 'part_count', 'part_count_hint', lay.count, A.count, 1, 50, 1, false)}
       ${nwyAdvRow('speed', 'f-part-speed', 'part_speed', 'part_speed_hint', lay.speedMax, A.speed, 0, 3, 0.1, false)}
     </div>

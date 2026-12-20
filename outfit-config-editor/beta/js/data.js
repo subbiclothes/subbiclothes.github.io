@@ -157,35 +157,31 @@ const ANIM_NONE = '__none__';
 // (x100), size in meters, gravity is the z component of accel.
 //
 // PARTICLE_HUD_DEFAULTS is what the HUD does with an empty slot: it mirrors L_int in
-// the HUD's subparticles.lsl. PARTICLE_LAYER_DEFAULTS is what the editor shows and
-// previews for an unset field. Where the two differ, export writes the value out, so
-// the result in SL matches the editor whatever the HUD's own default is. Once L_int
-// carries the new values, copy them here and those slots go back to being empty.
+// the Clicker's [SC] - ClickerParticles.lsl. PARTICLE_LAYER_DEFAULTS is what the editor
+// shows and previews for an unset field. Where the two differ, export writes the value
+// out, so the result in SL matches the editor whatever the HUD's own default is.
+// speed_min is the fixed minimum of the HUD's speed min:max pair.
 const PARTICLE_PRINCIPAL_DEFAULTS = {
   enabled: true, color_start: '#00ffff', color_end: '#ff00ff', duration: 6, follow: true,
-  rate: 0.3, life: 3, radius: 0.5, gravity: 0, count: 10, speed: 1, speed_min: 0.1,
-  size_start: 0.3, size_end: 1.0, alpha_start: 0.8, alpha_end: 1.0, glow_start: 0.0, glow_end: 0.1,
+  rate: 0.3, life: 5, radius: 0.2, gravity: -0.2, count: 8, speed: 1, speed_min: 0.1,
+  size_start: 0.5, size_end: 0.35, alpha_start: 0.8, alpha_end: 1.0, glow_start: 0, glow_end: 0,
 };
-const PARTICLE_HUD_SUB_DEFAULTS = Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
-  color_start: '#ffffff', color_end: '#ffffff',
-  rate: 0.5, life: 8, radius: 0.7, count: 3, speed: 0.5, speed_min: 0.05,
-  size_start: 0.1, size_end: 0.5, alpha_start: 1.0, alpha_end: 1.0,
-});
 const PARTICLE_HUD_DEFAULTS = [
   PARTICLE_PRINCIPAL_DEFAULTS,
-  PARTICLE_HUD_SUB_DEFAULTS,
-  Object.assign({}, PARTICLE_HUD_SUB_DEFAULTS, { enabled: false }),   // Sub 2 is off unless enabled
-];
-// Subs are smaller than Principal. Sub 1 ends before it, Sub 2 outlasts it.
-const PARTICLE_LAYER_DEFAULTS = [
-  PARTICLE_PRINCIPAL_DEFAULTS,
-  Object.assign({}, PARTICLE_HUD_DEFAULTS[1], {
-    duration: 4, life: 4, speed: 1, size_start: 0.05, size_end: 0.2, glow_end: 0,
+  // Sub 1: slow rise. The HUD also adds FOLLOW_VELOCITY to this layer.
+  Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
+    color_start: '#ffd700', color_end: '#ffd700', duration: 4, follow: false,
+    rate: 0.5, life: 4, radius: 0.7, gravity: 0.05, count: 3, speed: 1, speed_min: 0.05,
+    size_start: 0.05, size_end: 0.2, alpha_start: 1.0, alpha_end: 1.0,
   }),
-  Object.assign({}, PARTICLE_HUD_DEFAULTS[2], {
-    duration: 7, life: 4, radius: 0.3, count: 2, speed: 0.2, size_start: 0.1, size_end: 0.2, follow: false,
+  // Sub 2: burst, off unless enabled.
+  Object.assign({}, PARTICLE_PRINCIPAL_DEFAULTS, {
+    enabled: false, color_start: '#ffffff', color_end: '#ffffff', duration: 7, follow: false,
+    rate: 0.5, life: 4, radius: 0.3, gravity: 0.01, count: 2, speed: 0.2, speed_min: 0.05,
+    size_start: 0.1, size_end: 0.2, alpha_start: 1.0, alpha_end: 1.0,
   }),
 ];
+const PARTICLE_LAYER_DEFAULTS = PARTICLE_HUD_DEFAULTS;
 
 const COLOR_PRESETS = [
   { label: 'Rainbow',       value: 'Rainbow' },
