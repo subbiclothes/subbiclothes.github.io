@@ -682,6 +682,13 @@ textarea { resize: vertical; min-height: 60px; }
   color: var(--text-dim); border: 1px solid var(--border-dim); border-radius: 4px; padding: 0 5px;
 }
 .anim-item-time { font-size: 12px; color: var(--text-dim); }
+.anim-special { display: flex; align-items: center; gap: 8px; font-family: 'Rajdhani', sans-serif; font-weight: 600; color: var(--text-muted); }
+.anim-special i { width: 14px; font-size: 12px; text-align: center; color: var(--text-dim); }
+.anim-special.active { background: var(--pink-soft); color: var(--pink); }
+.bp-combo-sep { height: 1px; margin: 4px 2px; background: var(--border-dim); }
+/* "No anim": the field is locked until another option is picked */
+.anim-none input:disabled { opacity: 1; cursor: not-allowed; background: transparent; border-style: dashed; }
+.anim-none input:disabled::placeholder { color: var(--text-muted); font-style: italic; }
 
 /* L / R / Both selector, only shown when the field holds a garment with sides */
 .anim-combo { flex-wrap: wrap; }

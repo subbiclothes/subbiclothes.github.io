@@ -115,9 +115,9 @@ function serializeSettingsBlock(key, d, opts) {
   if (enabled.length) {
     const sv = (v, fb) => v || fb || '';
     const nv = (v, fb) => (v === '' || isNaN(+v)) ? Number(fb ?? 1.0).toFixed(1) : Number(v).toFixed(1);
-    // Preset animations the user picked get the outfit's priority suffix (_p2/_p4/_p6).
-    // The HUD defaults (empty field) go out untouched.
-    const av = (v, fb) => v ? animExportName(v, d.anim_priority) : (fb || '');
+    // Preset animations (picked, or the part's default when the field is empty) get
+    // the outfit's priority suffix (_p2/_p4/_p6). "No anim" goes out as "".
+    const av = (v, fb) => v === ANIM_NONE ? '' : animExportName(v || fb || '', d.anim_priority);
     enabled.forEach(p => {
       const bp  = d.bodyparts[p];
       const def = BP_DEFAULTS[p] || {};

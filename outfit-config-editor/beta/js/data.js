@@ -1,18 +1,26 @@
 const BODY_PARTS = ['head','face','upper','torso','arms','hands','waist','crotch','legs','feet','bodysuit'];
 
-// Default placeholder values - semantically mapped to each body part slot
+// Default placeholder values - semantically mapped to each body part slot.
+// wear_anim / remove_anim are the preset animation each part falls back to
+// (ANIM_PRESETS, set from BP_ANIM_DEFAULT below), with that preset's times.
 const BP_DEFAULTS = {
-  head:     { normal: 'hat',      underwear: 'underhat',      wear_anim: '',             wear_time: 1.0, remove_anim: 'remove_hat',    remove_time: 1.0 },
-  face:     { normal: 'glasses',  underwear: 'midwear',       wear_anim: 'wear_glasses', wear_time: 1.0, remove_anim: 'remove_glasses',remove_time: 1.0 },
-  upper:    { normal: 'jacket',   underwear: 'midwear',       wear_anim: 'wear_top',     wear_time: 1.0, remove_anim: 'rem_top',        remove_time: 1.0 },
-  torso:    { normal: 't-shirt',  underwear: 'undertop',      wear_anim: 'wear_top',     wear_time: 1.0, remove_anim: 'rem_top',        remove_time: 1.0 },
-  arms:     { normal: 'sleeves',  underwear: 'undersleeves',  wear_anim: 'wear_arms',    wear_time: 1.0, remove_anim: 'rem_arms',       remove_time: 2.0 },
-  hands:    { normal: 'gloves',   underwear: 'midwear',       wear_anim: 'wear_arms',    wear_time: 1.0, remove_anim: 'rem_arms',       remove_time: 2.0 },
-  waist:    { normal: 'belt',     underwear: 'midwear',       wear_anim: '',             wear_time: 1.0, remove_anim: '',               remove_time: 1.0 },
-  crotch:   { normal: 'pants',    underwear: 'underwear',     wear_anim: 'wear_bottom',  wear_time: 1.0, remove_anim: 'remove_pants',   remove_time: 1.5 },
-  legs:     { normal: 'socks',    underwear: 'undersocks',    wear_anim: 'wear_bottom',  wear_time: 1.0, remove_anim: 'remove_pants',   remove_time: 1.5 },
-  feet:     { normal: 'shoes',    underwear: 'socks',         wear_anim: 'wear_feet',    wear_time: 1.5, remove_anim: 'rem_feet',       remove_time: 1.7 },
-  bodysuit: { normal: 'bodysuit', underwear: 'midwear',       wear_anim: '',             wear_time: 1.0, remove_anim: '',               remove_time: 1.0 },
+  head:     { normal: 'hat',      underwear: 'underhat' },
+  face:     { normal: 'glasses',  underwear: 'midwear' },
+  upper:    { normal: 'jacket',   underwear: 'midwear' },
+  torso:    { normal: 't-shirt',  underwear: 'undertop' },
+  arms:     { normal: 'sleeves',  underwear: 'undersleeves' },
+  hands:    { normal: 'gloves',   underwear: 'midwear' },
+  waist:    { normal: 'belt',     underwear: 'midwear' },
+  crotch:   { normal: 'pants',    underwear: 'underwear' },
+  legs:     { normal: 'socks',    underwear: 'undersocks' },
+  feet:     { normal: 'shoes',    underwear: 'socks' },
+  bodysuit: { normal: 'bodysuit', underwear: 'midwear' },
+};
+// The preset animation each body part uses when its field is left empty.
+const BP_ANIM_DEFAULT = {
+  head: 'hat', face: 'glasses', upper: 'jacket_open', torso: 'tshirt',
+  arms: 'sleeves', hands: 'gloves', waist: 'belt_buckle', crotch: 'pants',
+  legs: 'stockings', feet: 'boots', bodysuit: 'catsuit',
 };
 
 /* ── PRESET WEAR/REMOVE ANIMATIONS ──
@@ -117,6 +125,20 @@ function animLegacyPreset(name, part) {
   const g = ANIM_LEGACY_TARGET[fam][part] || ANIM_LEGACY_TARGET[fam]['*'];
   return ANIM_PRESETS.find(x => x.g === g) || null;
 }
+
+// Fill BP_DEFAULTS' animation names and times from the presets above.
+Object.keys(BP_DEFAULTS).forEach(p => {
+  const preset = ANIM_PRESETS.find(x => x.g === BP_ANIM_DEFAULT[p]);
+  if (!preset) return;
+  ['wear', 'remove'].forEach(kind => {
+    BP_DEFAULTS[p][kind + '_anim'] = animPresetName(kind, preset, 'both');
+    BP_DEFAULTS[p][kind + '_time'] = animPresetTime(kind, preset, 'both');
+  });
+});
+
+// "No anim": the field is locked empty and exports "" (the HUD plays nothing).
+// Stored as this marker so it is not mistaken for "empty = use the default".
+const ANIM_NONE = '__none__';
 
 // Particle defaults, per layer (0 Principal, 1 Sub 1, 2 Sub 2). Glow is in UI units
 // (x100), size in meters, gravity is the z component of accel.

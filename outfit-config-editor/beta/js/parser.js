@@ -229,9 +229,10 @@ function parseSettingsBlock(obj, d) {
       enabled: true,
       normal:      obj[bpKey].normal || '',
       underwear:   obj[bpKey].underwear || '',
-      wear_anim:   obj[bpKey].wear_anim || '',
+      // An explicit "" means no animation (what "No anim" exports).
+      wear_anim:   obj[bpKey].wear_anim === '' ? ANIM_NONE : (obj[bpKey].wear_anim || ''),
       wear_time:   parseFloat(obj[bpKey].wear_time || ''),
-      remove_anim: obj[bpKey].remove_anim || '',
+      remove_anim: obj[bpKey].remove_anim === '' ? ANIM_NONE : (obj[bpKey].remove_anim || ''),
       remove_time: parseFloat(obj[bpKey].remove_time || '')
     };
   });

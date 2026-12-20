@@ -459,8 +459,9 @@ function renderBodypartNamesSectionHTML(d) {
 // in _left/_right/_both, a small side selector next to it.
 function animFieldHTML(p, kind, value, placeholder) {
   const cls = kind === 'wear' ? 'bp-wear-anim' : 'bp-rem-anim';
-  return `<div class="bp-combo anim-combo">
-        <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" value="${esc(value)}" placeholder="${esc(placeholder || '-')}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide(this)" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
+  const none = value === ANIM_NONE;
+  return `<div class="bp-combo anim-combo${none ? ' anim-none' : ''}">
+        <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" data-ph="${esc(placeholder || '')}"${none ? ' data-none="1" disabled' : ''} value="${none ? '' : esc(value)}" placeholder="${esc(none ? t('anim_none_ph') : (placeholder || ''))}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide(this)" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
         <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('anim_combo_show'))}" onclick="openAnimCombo(this,'${p}','${kind}')"><i class="fa-solid fa-chevron-down"></i></button>
         ${animSideHTML(p, kind, value)}
       </div>`;
@@ -481,9 +482,9 @@ function renderAnimationsSectionHTML(d) {
     return `<tr class="bp-row" data-part="${p}">
       ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp))}
       <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}">${animFieldHTML(p, 'wear', bp.wear_anim || '', def.wear_anim)}</td>
-      <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${Number(def.wear_time ?? 1).toFixed(1)}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
       <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}">${animFieldHTML(p, 'remove', bp.remove_anim || '', def.remove_anim)}</td>
-      <td class="bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time" data-part="${p}" value="${bp.remove_time??''}" placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time" data-part="${p}" value="${bp.remove_time??''}" placeholder="${Number(def.remove_time ?? 1).toFixed(1)}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
     </tr>`;
   }).join('');
   const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
@@ -1806,7 +1807,10 @@ function renderGroupEditor(id) {
 }
 
 function updatePartEnabled(part) {
-  const val = cls => (document.querySelector(`.${cls}[data-part="${part}"]`)?.value || '').trim();
+  const val = cls => {
+    const el = document.querySelector(`.${cls}[data-part="${part}"]`);
+    return el?.dataset.none === '1' ? ANIM_NONE : (el?.value || '').trim();
+  };
   const setDot = (scope, on) =>
     document.querySelector(`.bp-status-dot[data-part="${part}"][data-scope="${scope}"]`)?.classList.toggle('on', on);
   setDot('names', !!(val('bp-normal') || val('bp-underwear')));
@@ -1912,12 +1916,41 @@ function openAnimCombo(anchorEl, part, kind) {
     </div>`;
   };
   const own = ANIM_PRESETS.filter(x => x.part === part);
-  const html = own.length ? own.map(item).join('')
-    : `<div class="bp-combo-empty">${esc(t('anim_combo_empty'))}</div>`;
+  const none = input.dataset.none === '1';
+  const html =
+    `<div class="bp-combo-item anim-special" data-value="${ANIM_CUSTOM}"><i class="fa-solid fa-pen"></i>${esc(t('anim_opt_custom'))}</div>` +
+    `<div class="bp-combo-item anim-special${none ? ' active' : ''}" data-value="${ANIM_NONE}"><i class="fa-solid fa-ban"></i>${esc(t('anim_opt_none'))}</div>` +
+    `<div class="bp-combo-sep"></div>` +
+    (own.length ? own.map(item).join('') : `<div class="bp-combo-empty">${esc(t('anim_combo_empty'))}</div>`);
   showBpComboMenu(input, html, g => {
+    if (g === ANIM_CUSTOM) {
+      setAnimNone(input, false);
+      input.value = '';
+      refreshAnimSide(input);
+      updatePartEnabled(part);
+      setTimeout(() => input.focus(), 0);
+      return;
+    }
+    if (g === ANIM_NONE) {
+      setAnimNone(input, true);
+      refreshAnimSide(input);
+      updatePartEnabled(part);
+      return;
+    }
     const preset = ANIM_PRESETS.find(x => x.g === g);
     if (preset) applyAnimPreset(part, kind, preset, animRowSide(part, kind, preset), true);
   });
+}
+
+// Menu value for "Custom": just empties the field so the user can type their own.
+const ANIM_CUSTOM = '__custom__';
+// Locks a field as "No anim" (empty, placeholder "no anim", disabled) or unlocks it.
+function setAnimNone(input, on) {
+  input.dataset.none = on ? '1' : '';
+  input.disabled = !!on;
+  if (on) input.value = '';
+  input.placeholder = on ? t('anim_none_ph') : (input.dataset.ph || '');
+  input.closest('.anim-combo')?.classList.toggle('anim-none', !!on);
 }
 
 // The side to use when picking a garment with sides: the one already in this
@@ -1936,7 +1969,7 @@ function animRowSide(part, kind, preset) {
 function applyAnimPreset(part, kind, preset, side, pair) {
   const set = (k) => {
     const input = animInput(part, k), time = animTimeInput(part, k);
-    if (input) { input.value = animPresetName(k, preset, side); refreshAnimSide(input); }
+    if (input) { setAnimNone(input, false); input.value = animPresetName(k, preset, side); refreshAnimSide(input); }
     if (time) time.value = animPresetTime(k, preset, side).toFixed(1);
   };
   set(kind);
@@ -2394,9 +2427,10 @@ function saveActiveEditor() {
     const rt = (document.querySelector(`.bp-rem-time[data-part="${p}"]`)  || {}).value ?? '';
     bp.normal      = (document.querySelector(`.bp-normal[data-part="${p}"]`)    || {}).value || '';
     bp.underwear   = (document.querySelector(`.bp-underwear[data-part="${p}"]`) || {}).value || '';
-    bp.wear_anim   = (document.querySelector(`.bp-wear-anim[data-part="${p}"]`) || {}).value || '';
+    const animVal  = el => !el ? '' : el.dataset.none === '1' ? ANIM_NONE : el.value || '';
+    bp.wear_anim   = animVal(document.querySelector(`.bp-wear-anim[data-part="${p}"]`));
     bp.wear_time   = wt === '' ? '' : parseFloat(wt);
-    bp.remove_anim = (document.querySelector(`.bp-rem-anim[data-part="${p}"]`)  || {}).value || '';
+    bp.remove_anim = animVal(document.querySelector(`.bp-rem-anim[data-part="${p}"]`));
     bp.remove_time = rt === '' ? '' : parseFloat(rt);
     bp.enabled     = !!(bp.normal || bp.underwear || bp.wear_anim || bp.wear_time !== '' || bp.remove_anim || bp.remove_time !== '');
   });

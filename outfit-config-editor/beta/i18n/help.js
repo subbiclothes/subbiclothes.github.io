@@ -85,6 +85,7 @@ const HELP = {
         <li>Leave a field empty to use the default, shown in grey.</li>
       </ul>
       <h4>Preset animations</h4>
+      <p>At the top of the list, <b>Custom</b> empties the field so you can type your own, and <b>No anim</b> locks it so that piece plays no animation, until you pick something else.</p>
       <p>The arrow next to each animation lists the ones that come with the HUD for that body part. Picking one also fills in its time. Garments worn on one side (armband, bracers, bracelet, garter) show an <b>L / R / Both</b> selector.</p>
       <p>With <b>Auto-pick the matching animation</b> on, picking <b>wear_hat</b> also sets <b>remove_hat</b>, and the other way round.</p>
       <p><b>Animation priority</b> (Low, Medium, High) decides whether the preset animations play over your AO and poses. Your own animations are used exactly as you wrote them.</p>
@@ -205,6 +206,7 @@ const HELP = {
         <li>Deja un campo vacío para usar el valor por defecto, que se ve en gris.</li>
       </ul>
       <h4>Animaciones predefinidas</h4>
+      <p>Arriba de la lista, <b>Personalizada</b> vacía el campo para que escribas la tuya, y <b>Sin animación</b> lo bloquea para que esa prenda no tenga animación, hasta que escojas otra cosa.</p>
       <p>La flecha junto a cada animación muestra las que vienen con el HUD para esa parte del cuerpo. Al escoger una se rellena también su tiempo. Las prendas que van en un solo lado (armband, bracers, bracelet, garter) muestran un selector <b>L / R / Ambos</b>.</p>
       <p>Con <b>Auto escoger animación complementaria</b> activado, escoger <b>wear_hat</b> pone también <b>remove_hat</b>, y al revés.</p>
       <p>La <b>Prioridad de animaciones</b> (Bajo, Medio, Alto) decide si las animaciones predefinidas se imponen a tu AO y a las poses. Tus propias animaciones se usan tal cual las escribiste.</p>
