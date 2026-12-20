@@ -82,6 +82,7 @@ function importGroupChain(text) {
 
 function parseConfig(text) {
   importing = true;
+  animLegacyConverted = 0;
   const overwrite     = document.getElementById('chk-overwrite')?.checked ?? true;
   const removeMismatch = document.getElementById('chk-remove-mismatch')?.checked ?? false;
   const noCreate      = document.getElementById('chk-no-create')?.checked ?? false;
@@ -172,7 +173,8 @@ function parseConfig(text) {
   if (activeId && activeMode === 'group' && groups.find(g => g.id === activeId)) renderGroupEditor(activeId);
   renderSidebar();
   if (parsed > 0 && !activeId && outfits.length) selectOutfit(outfits[0].id);
-  notify(t('outfits_loaded').replace('{n}', parsed));
+  notify(t('outfits_loaded').replace('{n}', parsed)
+    + (animLegacyConverted ? ' · ' + t('anim_legacy_converted').replace('{n}', animLegacyConverted) : ''));
   saveToStorage();
 }
 
@@ -202,6 +204,7 @@ function fixBlockJson(blockText) {
 // Fills a DEFAULT_OUTFIT()-shaped settings object `d` from a parsed block
 // `obj` - shared by outfit blocks and group ("avatar/*") blocks, since both
 // carry the same cascading field set.
+let animLegacyConverted = 0;   // old-format animations converted by the last import
 function parseSettingsBlock(obj, d) {
   if (obj.gender)                          d.gender = obj.gender;
   if (obj.animations_enabled !== undefined) d.animations_enabled = obj.animations_enabled;
@@ -234,14 +237,27 @@ function parseSettingsBlock(obj, d) {
   });
   // Preset animations come in as wear_hat_p4 etc. Keep the plain name in the field
   // and move the suffix to the outfit's priority selector (first one found wins).
+  // A notecard in the old format is converted: the old animations (wear_top,
+  // rem_arms...) become the preset made for that body part, and a preset name
+  // with no priority suffix (wear_glasses, remove_hat...) stays. Both get the
+  // preset's time, since the old times were made for the old animations.
   let animPrio = '';
   BODY_PARTS.forEach(p => {
     const bp = d.bodyparts[p];
-    ['wear_anim', 'remove_anim'].forEach(k => {
+    if (!obj[Object.keys(obj).find(k => k.trim() === p)]) return;
+    [['wear', 'wear_anim', 'wear_time'], ['remove', 'remove_anim', 'remove_time']].forEach(([kind, k, tk]) => {
       const a = animParse(bp[k]);
-      if (!a || !a.prio) return;
-      if (!animPrio) animPrio = a.prio;
-      if (a.prio === animPrio) bp[k] = bp[k].trim().slice(0, -('_' + a.prio).length);
+      if (a && a.prio) {
+        if (!animPrio) animPrio = a.prio;
+        if (a.prio === animPrio) bp[k] = bp[k].trim().slice(0, -('_' + a.prio).length);
+        return;
+      }
+      const preset = a ? a.preset : animLegacyPreset(bp[k], p);
+      if (!preset) return;
+      const side = a ? a.side : '';
+      bp[k]  = animPresetName(kind, preset, side);
+      bp[tk] = animPresetTime(kind, preset, side);
+      animLegacyConverted++;
     });
   });
   if (animPrio) d.anim_priority = animPrio;

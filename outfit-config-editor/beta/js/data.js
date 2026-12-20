@@ -94,6 +94,30 @@ function animExportName(name, prio) {
   return `${name.trim()}_${ANIM_PRIORITIES.includes(prio) ? prio : ANIM_PRIORITY_DEFAULT}`;
 }
 
+/* ── OLD-FORMAT ANIMATIONS ──
+   The animations of the HUD before the preset set (BodypartsRLV.lsl bp_awear /
+   bp_arem). A notecard that still uses them is converted on import to the preset
+   made for that body part ('*' = any other part). Change the targets here. */
+const ANIM_LEGACY_FAMILY = {
+  wear_top: 'top',       rem_top: 'top',
+  wear_arms: 'arms',     rem_arms: 'arms',
+  wear_bottom: 'bottom', remove_pants: 'bottom',
+  wear_feet: 'feet',     rem_feet: 'feet',
+};
+const ANIM_LEGACY_TARGET = {
+  top:    { upper: 'jacket_open', torso: 'tshirt', '*': 'tshirt' },
+  arms:   { arms: 'sleeves', hands: 'gloves', '*': 'sleeves' },
+  bottom: { crotch: 'pants', legs: 'stockings', '*': 'pants' },
+  feet:   { '*': 'boots' },
+};
+// The preset an old-format animation name becomes on `part`, or null.
+function animLegacyPreset(name, part) {
+  const fam = ANIM_LEGACY_FAMILY[String(name || '').trim()];
+  if (!fam) return null;
+  const g = ANIM_LEGACY_TARGET[fam][part] || ANIM_LEGACY_TARGET[fam]['*'];
+  return ANIM_PRESETS.find(x => x.g === g) || null;
+}
+
 // Particle defaults, per layer (0 Principal, 1 Sub 1, 2 Sub 2). Glow is in UI units
 // (x100), size in meters, gravity is the z component of accel.
 //
