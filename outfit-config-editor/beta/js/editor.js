@@ -401,10 +401,10 @@ function bpHasTime(v) { return v !== '' && v !== null && v !== undefined && !isN
 function bpNamesOn(bp) { return !!(bp.normal || bp.underwear); }
 function bpAnimsOn(bp) { return !!(bp.wear_anim || bp.remove_anim || bpHasTime(bp.wear_time) || bpHasTime(bp.remove_time)); }
 
-function bpHeadCellHTML(p, scope, on) {
+function bpHeadCellHTML(p, scope, on, extra) {
   return `<td class="bp-col-head" onclick="toggleBpRow(this)"><div class="bodypart-row-toggle">
         <span class="bp-status-dot${on ? ' on' : ''}" data-part="${p}" data-scope="${scope}" aria-hidden="true"></span>
-        <span class="part-label">${p}</span>
+        <span class="part-label">${p}</span>${extra || ''}
         <i class="fa-solid fa-chevron-down bp-row-chevron" aria-hidden="true"></i>
       </div></td>`;
 }
@@ -461,17 +461,20 @@ function animFieldHTML(p, kind, value, placeholder) {
   const cls = kind === 'wear' ? 'bp-wear-anim' : 'bp-rem-anim';
   const none = value === ANIM_NONE;
   return `<div class="bp-combo anim-combo${none ? ' anim-none' : ''}">
-        ${animSideHTML(p, kind, value)}
-        <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" data-ph="${esc(placeholder || '')}"${none ? ' data-none="1" disabled' : ''} value="${none ? '' : esc(value)}" placeholder="${esc(none ? t('anim_none_ph') : (placeholder || ''))}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide(this)" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
+        <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" data-ph="${esc(placeholder || '')}"${none ? ' data-none="1" disabled' : ''} value="${none ? '' : esc(value)}" placeholder="${esc(none ? t('anim_none_ph') : (placeholder || ''))}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide('${p}')" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
         <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('anim_combo_show'))}" onclick="openAnimCombo(this,'${p}','${kind}')"><i class="fa-solid fa-chevron-down"></i></button>
       </div>`;
 }
-function animSideHTML(p, kind, value) {
-  const a = animParse(value);
-  const show = a && a.preset.sides;
-  const cur = show ? a.side : '';
-  return `<div class="anim-side"${show ? '' : ' hidden'}>${ANIM_SIDES.map(side =>
-    `<button type="button" class="anim-side-btn${cur === side ? ' active' : ''}" data-side="${side}" title="${esc(t('anim_side_' + side + '_tip'))}" onclick="setAnimSide('${p}','${kind}','${side}')">${t('anim_side_' + side)}</button>`
+// One L / R / Both selector per row, in the body-part cell. It shows when the
+// wear or remove field holds a garment with sides, and switches both of them.
+function animRowSideState(wear, remove) {
+  const a = [wear, remove].map(animParse).find(x => x && x.preset.sides);
+  return a ? a.side : '';
+}
+function animSideHTML(p, bp) {
+  const cur = animRowSideState(bp.wear_anim, bp.remove_anim);
+  return `<div class="anim-side" data-part="${p}"${cur ? '' : ' hidden'}>${ANIM_SIDES.map(side =>
+    `<button type="button" class="anim-side-btn${cur === side ? ' active' : ''}" data-side="${side}" title="${esc(t('anim_side_' + side + '_tip'))}" onclick="event.stopPropagation();setAnimSide('${p}','${side}')">${t('anim_side_' + side)}</button>`
   ).join('')}</div>`;
 }
 
@@ -480,7 +483,7 @@ function renderAnimationsSectionHTML(d) {
     const bp = d.bodyparts[p] || {};
     const def = BP_DEFAULTS[p] || {};
     return `<tr class="bp-row" data-part="${p}">
-      ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp))}
+      ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp), animSideHTML(p, bp))}
       <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}">${animFieldHTML(p, 'wear', bp.wear_anim || '', def.wear_anim)}</td>
       <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${Number(def.wear_time ?? 1).toFixed(1)}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
       <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}">${animFieldHTML(p, 'remove', bp.remove_anim || '', def.remove_anim)}</td>
@@ -1941,14 +1944,14 @@ function openAnimCombo(anchorEl, part, kind) {
     if (g === ANIM_CUSTOM) {
       setAnimNone(input, false);
       input.value = '';
-      refreshAnimSide(input);
+      refreshAnimSide(part);
       updatePartEnabled(part);
       setTimeout(() => input.focus(), 0);
       return;
     }
     if (g === ANIM_NONE) {
       setAnimNone(input, true);
-      refreshAnimSide(input);
+      refreshAnimSide(part);
       updatePartEnabled(part);
       return;
     }
@@ -1984,32 +1987,32 @@ function animRowSide(part, kind, preset) {
 function applyAnimPreset(part, kind, preset, side, pair) {
   const set = (k) => {
     const input = animInput(part, k), time = animTimeInput(part, k);
-    if (input) { setAnimNone(input, false); input.value = animPresetName(k, preset, side); refreshAnimSide(input); }
+    if (input) { setAnimNone(input, false); input.value = animPresetName(k, preset, side); }
     if (time) time.value = animPresetTime(k, preset, side).toFixed(1);
   };
   set(kind);
   if (pair && animAutoPair()) set(kind === 'wear' ? 'remove' : 'wear');
+  refreshAnimSide(part);
   updatePartEnabled(part);
 }
 
-// Side selector click: switch the field to that side. The opposite field follows
-// when auto-pair is on and it holds the same garment.
-function setAnimSide(part, kind, side) {
-  const a = animParse(animInput(part, kind)?.value);
-  if (!a || !a.preset.sides) return;
-  const other = animParse(animInput(part, kind === 'wear' ? 'remove' : 'wear')?.value);
-  applyAnimPreset(part, kind, a.preset, side, !!(other && other.preset === a.preset));
+// Side selector click: switch every field of the row that holds a garment with
+// sides (wear and/or remove) to that side, with its time.
+function setAnimSide(part, side) {
+  ['wear', 'remove'].forEach(kind => {
+    const a = animParse(animInput(part, kind)?.value);
+    if (a && a.preset.sides) applyAnimPreset(part, kind, a.preset, side, false);
+  });
   saveActiveEditor(); saveToStorage();
 }
 
-// Shows/hides a field's side selector to match what is typed in it.
-function refreshAnimSide(input) {
-  const box = input.closest('.anim-combo')?.querySelector('.anim-side');
+// Shows/hides a row's side selector to match what its fields hold.
+function refreshAnimSide(part) {
+  const box = document.querySelector(`.anim-side[data-part="${part}"]`);
   if (!box) return;
-  const a = animParse(input.value);
-  const show = !!(a && a.preset.sides);
-  box.hidden = !show;
-  box.querySelectorAll('.anim-side-btn').forEach(b => b.classList.toggle('active', show && b.dataset.side === a.side));
+  const cur = animRowSideState(animInput(part, 'wear')?.value, animInput(part, 'remove')?.value);
+  box.hidden = !cur;
+  box.querySelectorAll('.anim-side-btn').forEach(b => b.classList.toggle('active', b.dataset.side === cur));
 }
 function closeBpCombo() {
   const menu = document.getElementById('bpComboMenu');

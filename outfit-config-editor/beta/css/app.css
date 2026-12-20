@@ -690,8 +690,8 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-none input:disabled { opacity: 1; cursor: not-allowed; background: transparent; border-style: dashed; }
 .anim-none input:disabled::placeholder { color: var(--text-muted); font-style: italic; }
 
-/* L / R / Both selector, left of the field, only shown for garments with sides */
-.anim-side { display: flex; flex: 0 0 auto; gap: 2px; margin-right: 2px; }
+/* L / R / Both selector, in the body-part cell, only shown for garments with sides */
+.anim-side { display: flex; flex: 0 0 auto; gap: 2px; margin-left: auto; }
 .anim-side[hidden] { display: none; }
 .anim-side-btn {
   flex: 0 0 auto; min-width: 26px; padding: 0 6px; cursor: pointer;
@@ -707,7 +707,7 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-section .bp-hint,
 .anim-section .bp-table-wrap,
 .anim-section .tip-box { max-width: 1040px; }
-.anim-section .bodypart-table th.bp-col-part { width: 150px; }
+.anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
 .anim-section .toggle-row .tristate { width: 230px; }
