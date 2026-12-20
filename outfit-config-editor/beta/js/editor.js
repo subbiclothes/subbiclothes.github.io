@@ -461,9 +461,9 @@ function animFieldHTML(p, kind, value, placeholder) {
   const cls = kind === 'wear' ? 'bp-wear-anim' : 'bp-rem-anim';
   const none = value === ANIM_NONE;
   return `<div class="bp-combo anim-combo${none ? ' anim-none' : ''}">
+        ${animSideHTML(p, kind, value)}
         <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" data-ph="${esc(placeholder || '')}"${none ? ' data-none="1" disabled' : ''} value="${none ? '' : esc(value)}" placeholder="${esc(none ? t('anim_none_ph') : (placeholder || ''))}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide(this)" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
         <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('anim_combo_show'))}" onclick="openAnimCombo(this,'${p}','${kind}')"><i class="fa-solid fa-chevron-down"></i></button>
-        ${animSideHTML(p, kind, value)}
       </div>`;
 }
 function animSideHTML(p, kind, value) {

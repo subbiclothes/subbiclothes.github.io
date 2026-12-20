@@ -690,12 +690,11 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-none input:disabled { opacity: 1; cursor: not-allowed; background: transparent; border-style: dashed; }
 .anim-none input:disabled::placeholder { color: var(--text-muted); font-style: italic; }
 
-/* L / R / Both selector, only shown when the field holds a garment with sides */
-.anim-combo { flex-wrap: wrap; }
-.anim-side { display: flex; flex: 1 0 100%; gap: 3px; margin-top: 4px; }
+/* L / R / Both selector, left of the field, only shown for garments with sides */
+.anim-side { display: flex; flex: 0 0 auto; gap: 2px; margin-right: 2px; }
 .anim-side[hidden] { display: none; }
 .anim-side-btn {
-  flex: 0 0 auto; min-width: 36px; padding: 1px 8px; cursor: pointer;
+  flex: 0 0 auto; min-width: 26px; padding: 0 6px; cursor: pointer;
   font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px;
   background: transparent; color: var(--text-dim);
   border: 1px solid var(--border-dim); border-radius: 4px; transition: all .15s;
@@ -707,7 +706,7 @@ textarea { resize: vertical; min-height: 60px; }
    name fields stay a sensible size, and the option switches line up. */
 .anim-section .bp-hint,
 .anim-section .bp-table-wrap,
-.anim-section .tip-box { max-width: 940px; }
+.anim-section .tip-box { max-width: 1040px; }
 .anim-section .bodypart-table th.bp-col-part { width: 150px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
@@ -716,7 +715,7 @@ textarea { resize: vertical; min-height: 60px; }
 /* Times hidden (the default): drop both time columns, narrower table */
 .anim-section.anim-hide-times .bp-col-time { display: none; }
 .anim-section.anim-hide-times .bp-hint,
-.anim-section.anim-hide-times .bp-table-wrap { max-width: 760px; }
+.anim-section.anim-hide-times .bp-table-wrap { max-width: 880px; }
 
 /* ── EDITOR HINT ── */
 .editor-hint {
