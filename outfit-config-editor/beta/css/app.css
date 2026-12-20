@@ -713,6 +713,10 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
 .anim-section .toggle-row .tristate { width: 230px; }
 .anim-section .toggle-row .ts-btn { flex: 1; padding: 4px 8px; }
+/* Times hidden (the default): drop both time columns, narrower table */
+.anim-section.anim-hide-times .bp-col-time { display: none; }
+.anim-section.anim-hide-times .bp-hint,
+.anim-section.anim-hide-times .bp-table-wrap { max-width: 760px; }
 
 /* ── EDITOR HINT ── */
 .editor-hint {

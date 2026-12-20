@@ -490,7 +490,7 @@ function renderAnimationsSectionHTML(d) {
   const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
 
   return `
-    <div class="section section-wide anim-section" id="sec_animations" data-tab="animations">
+    <div class="section section-wide anim-section${animShowTimes() ? '' : ' anim-hide-times'}" id="sec_animations" data-tab="animations">
       <div class="section-header" onclick="toggleSection('sec_animations')">
         <i class="fa-solid fa-film section-icon"></i>
         <span class="section-label">${t('sec_bodyparts_animations')}${sectionHelp('sec_bodyparts_animations_help')}</span>
@@ -507,9 +507,13 @@ function renderAnimationsSectionHTML(d) {
             `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
           ).join('')}</div>
         </div>
-        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
+        <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
           <label class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></label>
+        </div>
+        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
+          <div><div class="toggle-label">${t('anim_show_times')}</div><div class="toggle-desc">${t('anim_show_times_desc')}</div></div>
+          <label class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></label>
         </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
@@ -1894,6 +1898,17 @@ function animAutoPair() {
 function setAnimAutoPair(on) {
   try { localStorage.setItem(ANIM_AUTOPAIR_KEY, on ? '1' : '0'); } catch (e) {}
   document.querySelectorAll('.f-anim-autopair').forEach(cb => { cb.checked = !!on; });
+}
+// Wear/remove time columns: hidden by default (picking an animation fills its
+// time anyway). An editor preference like auto-pair, not saved in the outfit.
+const ANIM_SHOWTIMES_KEY = 'subbi_anim_showtimes_v1' + KEY_SUFFIX;
+function animShowTimes() {
+  try { return localStorage.getItem(ANIM_SHOWTIMES_KEY) === '1'; } catch (e) { return false; }
+}
+function setAnimShowTimes(on) {
+  try { localStorage.setItem(ANIM_SHOWTIMES_KEY, on ? '1' : '0'); } catch (e) {}
+  document.querySelectorAll('.f-anim-showtimes').forEach(cb => { cb.checked = !!on; });
+  document.querySelectorAll('.anim-section').forEach(s => s.classList.toggle('anim-hide-times', !on));
 }
 const ANIM_FIELD_CLS = { wear: 'bp-wear-anim', remove: 'bp-rem-anim' };
 const ANIM_TIME_CLS  = { wear: 'bp-wear-time', remove: 'bp-rem-time' };

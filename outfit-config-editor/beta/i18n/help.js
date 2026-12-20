@@ -81,7 +81,7 @@ const HELP = {
       <h4>The table</h4>
       <ul>
         <li><b>Wear anim</b> and <b>Remove anim</b> are the names of the animations, written exactly as they appear inside the HUD.</li>
-        <li><b>Wear time</b> and <b>Remove time</b> are the seconds the HUD waits before the clothes change, so it matches the movement.</li>
+        <li><b>Wear time</b> and <b>Remove time</b> are the seconds the HUD waits before the clothes change, so it matches the movement. They are hidden until you turn on <b>Show wear/remove times</b>.</li>
         <li>Leave a field empty to use the default, shown in grey.</li>
       </ul>
       <h4>Preset animations</h4>
@@ -202,7 +202,7 @@ const HELP = {
       <h4>La tabla</h4>
       <ul>
         <li><b>Anim. vestir</b> y <b>Anim. quitar</b> son los nombres de las animaciones, escritos tal cual aparecen dentro del HUD.</li>
-        <li><b>Tiempo vestir</b> y <b>Tiempo quitar</b> son los segundos que espera el HUD antes de cambiar la ropa, para que encaje con el movimiento.</li>
+        <li><b>Tiempo vestir</b> y <b>Tiempo quitar</b> son los segundos que espera el HUD antes de cambiar la ropa, para que encaje con el movimiento. Están ocultos hasta que activas <b>Mostrar tiempos de vestir/quitar</b>.</li>
         <li>Deja un campo vacío para usar el valor por defecto, que se ve en gris.</li>
       </ul>
       <h4>Animaciones predefinidas</h4>
