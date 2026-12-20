@@ -71,6 +71,7 @@ const ANIM_PRIORITY_DEFAULT = 'p4';
 // Replace animation: the options the editor offers. '' is Auto (the default).
 const REPLACE_ANIMS = ['Energy', 'Fantasy', 'Glitch', 'Mannequin', 'Meditate', 'Pray', 'Real', 'Spin'];
 const REPLACE_ANIM_DEFAULT = '';
+const REPLACE_DURATION_DEFAULT = 7;   // seconds
 // Cover animations: each of top / bottom is on or off, with its own size.
 const COVER_SIZES = { top: ['xs', 's', 'm', 'l', 'xl'], bottom: ['s', 'm', 'l'] };
 const COVER_SIZE_DEFAULT = 'm';
@@ -586,7 +587,7 @@ const DEFAULT_OUTFIT = () => ({
   gender: 'Auto',
   animations_enabled: null,
   anim_priority: ANIM_PRIORITY_DEFAULT,
-  replace_anim_enabled: null, replace_anim: REPLACE_ANIM_DEFAULT,
+  replace_anim_enabled: null, replace_anim: REPLACE_ANIM_DEFAULT, replace_anim_duration: REPLACE_DURATION_DEFAULT,
   cover_enabled: null,
   cover_top: true, cover_top_size: COVER_SIZE_DEFAULT,
   cover_bottom: true, cover_bottom_size: COVER_SIZE_DEFAULT,

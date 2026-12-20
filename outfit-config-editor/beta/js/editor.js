@@ -492,17 +492,18 @@ function coverAnimHTML(d) {
   };
   return `<div class="cover-anim">${group('top')}${group('bottom')}</div>`;
 }
-// Replace / Cover: an option row whose control is the Yes / No / Auto switch
-// with its options right under it. The options are locked (greyed out) only
-// while the switch is on No: Yes and Auto both leave them usable.
-function optStackRowHTML(labelKey, field, value, optionsHTML) {
+// Replace / Cover: an option row (name + description | Yes / No / Auto) with
+// its options under it, aligned left like any other field. The options are
+// locked (greyed out) only while the switch is on No: Yes and Auto both leave
+// them usable.
+function optBlockHTML(labelKey, descKey, field, value, optionsHTML) {
   const locked = value === false;
-  return `<div class="toggle-row">
-          <div><div class="toggle-label">${t(labelKey)}</div></div>
-          <div class="opt-stack">
+  return `<div class="opt-block">
+          <div class="toggle-row">
+            <div><div class="toggle-label">${t(labelKey)}</div><div class="toggle-desc">${t(descKey)}</div></div>
             ${tristateHTML(field, value, `onAnimSubSwitch('${field}')`)}
-            <div class="anim-sub${locked ? ' anim-sub-locked' : ''}" data-sub-of="${field}"${locked ? ' inert' : ''}>${optionsHTML}</div>
           </div>
+          <div class="opt-sub anim-sub${locked ? ' anim-sub-locked' : ''}" data-sub-of="${field}"${locked ? ' inert' : ''}>${optionsHTML}</div>
         </div>`;
 }
 function onAnimSubSwitch(field) {
@@ -527,7 +528,8 @@ function setCoverSize(btn) {
 function animTableToolbarHTML(prio) {
   const help = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
   const sw = (cls, on, fn, labelKey, helpKey) => `<div class="bp-tool">
-      <label class="bp-tool-switch"><span class="toggle"><input type="checkbox" class="${cls}" ${on ? 'checked' : ''} onchange="${fn}(this.checked)"><span class="toggle-track"></span></span>${t(labelKey)}</label>${help(helpKey)}
+      <span class="bp-tool-label">${t(labelKey)}${help(helpKey)}</span>
+      <label class="toggle"><input type="checkbox" class="${cls}" ${on ? 'checked' : ''} onchange="${fn}(this.checked)"><span class="toggle-track"></span></label>
     </div>`;
   return `<div class="bp-tool">
       <span class="bp-tool-label">${t('tb_prio')}${help('anim_prio_desc')}</span>
@@ -563,11 +565,16 @@ function renderAnimationsSectionHTML(d) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        ${optStackRowHTML('replace_anim', 'f-replace-en', d.replace_anim_enabled,
-          `<select class="f-replace-anim ctl-fixed">${['', ...REPLACE_ANIMS].map(v =>
-            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v || t('ts_auto')}</option>`
-          ).join('')}</select>`)}
-        ${optStackRowHTML('cover_anim', 'f-cover-en', d.cover_enabled, coverAnimHTML(d))}
+        ${optBlockHTML('replace_anim', 'replace_anim_desc', 'f-replace-en', d.replace_anim_enabled,
+          `<div class="opt-fields">
+            <div class="form-group"><label>${t('replace_anim_pick')}</label>
+              <select class="f-replace-anim ctl-fixed">${['', ...REPLACE_ANIMS].map(v =>
+                `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v || t('ts_auto')}</option>`
+              ).join('')}</select></div>
+            <div class="form-group"><label>${t('replace_anim_dur')}</label>
+              <input type="number" class="f-replace-dur ctl-fixed" value="${d.replace_anim_duration ?? REPLACE_DURATION_DEFAULT}" placeholder="${REPLACE_DURATION_DEFAULT}" step="0.5" min="0"/></div>
+          </div>`)}
+        ${optBlockHTML('cover_anim', 'cover_anim_desc', 'f-cover-en', d.cover_enabled, coverAnimHTML(d))}
         <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
           ${tristateHTML('f-anim', d.animations_enabled)}
@@ -1345,7 +1352,7 @@ function renderParticlesSectionHTML(d) {
             <button type="button" class="part-view-tab ${adv ? 'active' : ''}" onclick="switchParticleView('advanced')">${t('part_view_advanced')}</button>
           </div>
           ${adv ? `<div class="part-adv-toolbar">
-            <label class="adv-ignore"><input type="checkbox" id="advNoLimits" ${advNoLimits ? 'checked' : ''} onchange="toggleAdvNoLimitsAll(this)"/>${t('adv_ignore')}</label>
+            <div class="bp-tool adv-ignore"><span class="bp-tool-label">${t('adv_ignore')}</span><label class="toggle"><input type="checkbox" id="advNoLimits" ${advNoLimits ? 'checked' : ''} onchange="toggleAdvNoLimitsAll(this)"/><span class="toggle-track"></span></label></div>
             <button type="button" class="btn btn-ghost btn-sm adv-import-btn" onclick="openAdvImport()"><i class="fa-solid fa-file-import"></i> ${t('adv_import')}</button>
           </div>` : ''}
         </div>
@@ -2527,6 +2534,10 @@ function saveActiveEditor() {
   d.replace_anim_enabled = getTs('f-replace-en');
   d.cover_enabled        = getTs('f-cover-en');
   if (get('.f-replace-anim')) d.replace_anim = get('.f-replace-anim').value;
+  if (get('.f-replace-dur')) {
+    const _rd = parseFloat(get('.f-replace-dur').value);
+    d.replace_anim_duration = isNaN(_rd) ? REPLACE_DURATION_DEFAULT : Math.max(0, _rd);
+  }
   ['top', 'bottom'].forEach(side => {
     const chk = get(`.cover-chk[data-cover="${side}"]`);
     if (!chk) return;
