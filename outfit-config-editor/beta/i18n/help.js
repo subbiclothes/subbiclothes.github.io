@@ -9,7 +9,7 @@ const HELP = {
       <p><b>It is not required.</b> Subbi Clothes works without the OCE, using the HUD's default settings. We do highly recommend it, because it is the easiest way to give each outfit its own style.</p>
       <h4>From here to Second Life</h4>
       <ol>
-        <li>Already have a config? Press <b>Load</b> and paste your <code>!outfits_settings.config</code> notecard. If not, just add your first outfit.</li>
+        <li>Already have a config? Press <b>Load</b> and paste your <code>![SC] - OutfitsSettings (OCE)</code> notecard. If not, just add your first outfit.</li>
         <li>Pick an outfit on the left and change what you want in its tabs.</li>
         <li>Press <b>Export</b>, copy the text, and replace the whole notecard inside your HUD with it.</li>
       </ol>
@@ -125,7 +125,7 @@ const HELP = {
       <p><b>No es obligatorio.</b> Subbi Clothes funciona sin el OCE, con los ajustes por defecto del HUD. Aun así es muy recomendable, porque es la forma más fácil de darle a cada outfit su propio estilo.</p>
       <h4>De aquí a Second Life</h4>
       <ol>
-        <li>¿Ya tienes una config? Pulsa <b>Cargar</b> y pega tu notecard <code>!outfits_settings.config</code>. Si no, añade tu primer outfit y listo.</li>
+        <li>¿Ya tienes una config? Pulsa <b>Cargar</b> y pega tu notecard <code>![SC] - OutfitsSettings (OCE)</code>. Si no, añade tu primer outfit y listo.</li>
         <li>Elige un outfit a la izquierda y cambia lo que quieras en sus pestañas.</li>
         <li>Pulsa <b>Exportar</b>, copia el texto y sustituye con él toda la notecard que hay dentro de tu HUD.</li>
       </ol>

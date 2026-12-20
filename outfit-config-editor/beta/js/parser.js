@@ -33,7 +33,7 @@ function parsePasteArea() {
    it's safe to re-run or mix with an already-loaded config.
    ══════════════════════════════════════════════════════════════════════ */
 
-// Tell this list apart from a real !outfits_settings.config paste: the config
+// Tell this list apart from a real ![SC] - OutfitsSettings (OCE) paste: the config
 // has  "Group/Outfit": {  blocks, the list has  Name/{ … }  segments.
 function looksLikeGroupChain(text) {
   if (/"[^"]*"\s*:\s*\{/.test(text)) return false;   // a real config block → not a list

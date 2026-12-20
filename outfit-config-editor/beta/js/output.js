@@ -314,7 +314,7 @@ function downloadOutput() {
   const blob = new Blob([document.getElementById('outputCode').value], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'outfits_settings.json';
+  a.download = '![SC] - OutfitsSettings (OCE).json';
   a.click();
 }
 
