@@ -489,7 +489,7 @@ function renderAnimationsSectionHTML(d) {
   const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
 
   return `
-    <div class="section section-wide" id="sec_animations" data-tab="animations">
+    <div class="section section-wide anim-section" id="sec_animations" data-tab="animations">
       <div class="section-header" onclick="toggleSection('sec_animations')">
         <i class="fa-solid fa-film section-icon"></i>
         <span class="section-label">${t('sec_bodyparts_animations')}${sectionHelp('sec_bodyparts_animations_help')}</span>
@@ -503,7 +503,7 @@ function renderAnimationsSectionHTML(d) {
         <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_prio')}</div><div class="toggle-desc">${t('anim_prio_desc')}</div></div>
           <div class="tristate" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
-            `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" title="_${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
+            `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
           ).join('')}</div>
         </div>
         <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
@@ -1879,8 +1879,7 @@ function openBpCombo(anchorEl, part, slot) {
 }
 
 /* ── PRESET ANIMATION COMBOBOX ──
-   Lists the HUD's preset animations for one field: this body part's first, then
-   every other part's under its own heading. Picking one fills the name and its
+   Lists the HUD's preset animations made for this field's body part. Picking one fills the name and its
    time, and (with "auto-pick the matching animation" on) the opposite field too:
    wear_hat also sets remove_hat. Garments with sides keep the side already chosen
    in the row, else start on _both. */
@@ -1912,22 +1911,13 @@ function openAnimCombo(anchorEl, part, kind) {
       <span class="anim-item-time">${time}</span>
     </div>`;
   };
-  const head = (label, own) => `<div class="bp-combo-head${own ? ' own' : ''}">${esc(label)}</div>`;
-  const others = BODY_PARTS.filter(p => p !== part)
-    .map(p => ({ p, list: ANIM_PRESETS.filter(x => x.part === p) }))
-    .filter(g => g.list.length);
   const own = ANIM_PRESETS.filter(x => x.part === part);
-  const html =
-    (own.length ? head(part, true) + own.map(item).join('') : '') +
-    others.map(g => head(g.p) + g.list.map(item).join('')).join('');
-  if (!showBpComboMenu(input, html, g => {
+  const html = own.length ? own.map(item).join('')
+    : `<div class="bp-combo-empty">${esc(t('anim_combo_empty'))}</div>`;
+  showBpComboMenu(input, html, g => {
     const preset = ANIM_PRESETS.find(x => x.g === g);
     if (preset) applyAnimPreset(part, kind, preset, animRowSide(part, kind, preset), true);
-  })) return;
-  // Bring the current pick (or this part's group) into view.
-  const menu = bpComboMenuEl();
-  const target = menu.querySelector('.anim-item.active');
-  if (target) target.scrollIntoView({ block: 'nearest' });
+  });
 }
 
 // The side to use when picking a garment with sides: the one already in this

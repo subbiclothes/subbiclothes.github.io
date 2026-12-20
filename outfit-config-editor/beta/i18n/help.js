@@ -85,9 +85,9 @@ const HELP = {
         <li>Leave a field empty to use the default, shown in grey.</li>
       </ul>
       <h4>Preset animations</h4>
-      <p>The arrow next to each animation lists the ones that come with the HUD, this body part's first. Picking one also fills in its time. Garments worn on one side (armband, bracers, bracelet, garter) show an <b>L / R / Both</b> selector.</p>
+      <p>The arrow next to each animation lists the ones that come with the HUD for that body part. Picking one also fills in its time. Garments worn on one side (armband, bracers, bracelet, garter) show an <b>L / R / Both</b> selector.</p>
       <p>With <b>Auto-pick the matching animation</b> on, picking <b>wear_hat</b> also sets <b>remove_hat</b>, and the other way round.</p>
-      <p><b>Animation priority</b> (Low, Medium, High) is added to the preset names when you export, as <b>_p2</b>, <b>_p4</b> or <b>_p6</b>. Your own animations are exported exactly as you wrote them.</p>
+      <p><b>Animation priority</b> (Low, Medium, High) decides whether the preset animations play over your AO and poses. Your own animations are used exactly as you wrote them.</p>
       <h4>Using your own animations</h4>
       <p>Put the animation inside the HUD first, then write its name here.</p>
       <h4>Good to know</h4>
@@ -205,9 +205,9 @@ const HELP = {
         <li>Deja un campo vacío para usar el valor por defecto, que se ve en gris.</li>
       </ul>
       <h4>Animaciones predefinidas</h4>
-      <p>La flecha junto a cada animación muestra las que vienen con el HUD, primero las de esa parte del cuerpo. Al escoger una se rellena también su tiempo. Las prendas que van en un solo lado (armband, bracers, bracelet, garter) muestran un selector <b>L / R / Ambos</b>.</p>
+      <p>La flecha junto a cada animación muestra las que vienen con el HUD para esa parte del cuerpo. Al escoger una se rellena también su tiempo. Las prendas que van en un solo lado (armband, bracers, bracelet, garter) muestran un selector <b>L / R / Ambos</b>.</p>
       <p>Con <b>Auto escoger animación complementaria</b> activado, escoger <b>wear_hat</b> pone también <b>remove_hat</b>, y al revés.</p>
-      <p>La <b>Prioridad de animaciones</b> (Bajo, Medio, Alto) se añade a los nombres predefinidos al exportar, como <b>_p2</b>, <b>_p4</b> o <b>_p6</b>. Tus propias animaciones se exportan tal cual las escribiste.</p>
+      <p>La <b>Prioridad de animaciones</b> (Bajo, Medio, Alto) decide si las animaciones predefinidas se imponen a tu AO y a las poses. Tus propias animaciones se usan tal cual las escribiste.</p>
       <h4>Usar tus propias animaciones</h4>
       <p>Primero mete la animación dentro del HUD y luego escribe aquí su nombre.</p>
       <h4>Conviene saber</h4>
