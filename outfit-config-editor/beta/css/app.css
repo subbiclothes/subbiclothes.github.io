@@ -579,7 +579,6 @@ textarea { resize: vertical; min-height: 60px; }
 }
 .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
 .ctl-fixed, .toggle-row .tristate { width: var(--ctl-w); max-width: 100%; flex-shrink: 0; }
-.toggle-row .tristate.ts-natural { width: auto; }
 .toggle-label { font-size: 16px; color: var(--text-bright); font-weight: 500; }
 .toggle-desc { font-size: 14px; color: var(--text-muted); margin-top: 1px; }
 .toggle {
@@ -715,40 +714,62 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-side-btn.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
 
 /* Animations section layout: the table stops growing on wide screens so the
-   name fields stay a sensible size, and the option switches line up. */
+   name fields stay a sensible size, and the options above span the same width. */
 .anim-section .bp-hint,
 .anim-section .bp-table-wrap,
-.anim-section .tip-box { max-width: 1040px; }
+.anim-section .tip-box,
+.anim-section .anim-opts { max-width: 1040px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
-/* The option rows span the same width as the table under them. */
-.anim-section .toggle-row { max-width: 1040px; }
-/* On a narrow panel the fixed-width controls drop under their text instead of
-   squeezing it (or spilling out of the panel). */
-.anim-section .toggle-row:has(> .ctl-fixed, > .tristate) { flex-wrap: wrap; gap: 8px 16px; }
-.anim-section .toggle-row:has(> .ctl-fixed, > .tristate) > div:first-child { flex: 1 1 220px; }
-.anim-section .toggle-row > div:first-child { min-width: 0; }
 /* Times hidden (the default): drop both time columns, narrower table */
 .anim-section.anim-hide-times .bp-col-time,
 .anim-section.anim-hide-times .bodypart-table tr.bp-row td.bp-col-time { display: none; }
 .anim-section.anim-hide-times .bp-hint,
 .anim-section.anim-hide-times .bp-table-wrap,
-.anim-section.anim-hide-times .toggle-row { max-width: 880px; }
-/* Replace / Cover options, under their switch while it is on Yes */
-.anim-section .toggle-row.anim-sub { justify-content: flex-end; padding-top: 2px; }
-.anim-section .toggle-row:has(+ .anim-sub) { border-bottom: none; padding-bottom: 4px; }
-.anim-sub-locked > * { opacity: .35; pointer-events: none; filter: grayscale(1); }
-/* Auto-pick and Show times side by side (stacked on a narrow panel). The
-   table under them always stays usable, whatever Clothes animations says. */
-.anim-prefs {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 32px;
-  max-width: 1040px; margin-bottom: 14px; border-bottom: 1px solid var(--border-dim);
+.anim-section.anim-hide-times .tip-box,
+.anim-section.anim-hide-times .anim-opts { max-width: 880px; }
+
+/* Option rows: name | switch | its options, on one grid shared by every row
+   (subgrid), so all the switches start at the same x. On a narrow panel every
+   row stacks the same way instead (container query below). */
+.anim-opts {
+  display: grid; grid-template-columns: minmax(160px, 300px) auto auto; justify-content: start; column-gap: 24px;
+  margin-bottom: 14px; border-bottom: 1px solid var(--border-dim); container-type: inline-size;
 }
-.anim-section.anim-hide-times .anim-prefs { max-width: 880px; }
-.anim-prefs .toggle-row { border-bottom: none; padding: 8px 0 12px; }
-.anim-prefs { margin-bottom: 0; }
-.anim-section .toggle-row.anim-prio-row { margin-bottom: 14px; padding-bottom: 12px; }
+.anim-opt {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border-dim);
+}
+.anim-opt:last-child { border-bottom: none; }
+.anim-opt-label { min-width: 0; }
+.anim-opt-ctl { display: contents; }
+.anim-opt-ctl > .anim-sub { justify-self: start; }
+/* Low / Medium / High is wider than the other switches: let it use the options
+   column too, so the switch column stays as wide as Yes / No / Auto. */
+.anim-opt-ctl > .ts-prio { grid-column: 2 / -1; justify-self: start; }
+.anim-prefs { grid-column: 1 / -1; }
+@container (max-width: 680px) {
+  .anim-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .anim-opt-label { flex: 0 0 100%; }
+  .anim-opt-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+}
+/* Replace / Cover options: locked and greyed out unless their switch is on Yes */
+.anim-sub { transition: opacity .15s; }
+.anim-sub-locked { opacity: .35; filter: grayscale(1); pointer-events: none; }
+.anim-opt .tristate { width: var(--ctl-w); flex-shrink: 0; }
+/* Low / Medium / High: a little wider than Yes / No / Auto so the words fit */
+.toggle-row .tristate.ts-prio, .anim-opt .ts-prio { width: 210px; }
+/* Auto-pick and Show times side by side, switch before the text (stacked on a
+   narrow panel). The table under them always stays usable, whatever Clothes
+   animations says. */
+.anim-prefs {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 32px;
+  padding: 12px 0; border-bottom: 1px solid var(--border-dim);
+}
+.anim-pref { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.anim-pref .toggle { margin-top: 2px; }
+.anim-pref .toggle-label, .anim-pref .toggle-desc { display: block; }
 /* Card-only cell that holds the L / R / Both selector (placeAnimSides, editor.js) */
 .bodypart-table td.bp-col-side { display: none; }
 

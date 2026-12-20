@@ -495,16 +495,20 @@ function coverAnimHTML(d) {
   };
   return `<div class="cover-anim">${line('top', 1)}${line('bottom', 2)}</div>`;
 }
-// Replace / Cover: a Yes / No / Auto switch, and under it their options, always
+// Replace / Cover: a Yes / No / Auto switch, and next to it their options, always
 // visible but locked (greyed out) unless the switch is on Yes.
-function animSubRowHTML(field, value, labelKey, controlHTML) {
-  return `<div class="toggle-row">
-          <div><div class="toggle-label">${t(labelKey)}</div></div>
-          ${tristateHTML(field, value, `onAnimSubSwitch('${field}')`)}
-        </div>
-        <div class="toggle-row anim-sub${value === true ? '' : ' anim-sub-locked'}" data-sub-of="${field}"${value === true ? '' : ' inert'}>
-          ${controlHTML}
-        </div>`;
+// One option row of the Animations section: name (+ description) in a fixed
+// column, then the switch, then its options (if any) right next to it. Every
+// switch starts at the same x, and nothing floats to the far right.
+function animOptHTML(labelKey, descKey, switchHTML, subHTML) {
+  return `<div class="anim-opt">
+            <div class="anim-opt-label"><div class="toggle-label">${t(labelKey)}</div>${descKey ? `<div class="toggle-desc">${t(descKey)}</div>` : ''}</div>
+            <div class="anim-opt-ctl">${switchHTML}${subHTML || ''}</div>
+          </div>`;
+}
+function animSubHTML(field, value, controlHTML) {
+  const on = value === true;
+  return `<div class="anim-sub${on ? '' : ' anim-sub-locked'}" data-sub-of="${field}"${on ? '' : ' inert'}>${controlHTML}</div>`;
 }
 function onAnimSubSwitch(field) {
   const on = document.querySelector(`.tristate[data-field="${field}"] .ts-active`)?.dataset.val === 'true';
@@ -547,30 +551,27 @@ function renderAnimationsSectionHTML(d) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        ${animSubRowHTML('f-replace-en', d.replace_anim_enabled, 'replace_anim',
-          `<select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
-            `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
-          ).join('')}</select>`)}
-        ${animSubRowHTML('f-cover-en', d.cover_enabled, 'cover_anim', coverAnimHTML(d))}
-        <div class="toggle-row">
-          <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
-          ${tristateHTML('f-anim', d.animations_enabled)}
-        </div>
-        <div class="anim-prefs">
-          <div class="toggle-row">
-            <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
-            <label class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></label>
+        <div class="anim-opts">
+          ${animOptHTML('replace_anim', '', tristateHTML('f-replace-en', d.replace_anim_enabled, "onAnimSubSwitch('f-replace-en')"),
+            animSubHTML('f-replace-en', d.replace_anim_enabled, `<select class="f-replace-anim ctl-fixed">${REPLACE_ANIMS.map(v =>
+              `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v}</option>`
+            ).join('')}</select>`))}
+          ${animOptHTML('cover_anim', '', tristateHTML('f-cover-en', d.cover_enabled, "onAnimSubSwitch('f-cover-en')"),
+            animSubHTML('f-cover-en', d.cover_enabled, coverAnimHTML(d)))}
+          ${animOptHTML('anim_enabled', 'anim_enabled_desc', tristateHTML('f-anim', d.animations_enabled))}
+          <div class="anim-prefs">
+            <label class="anim-pref">
+              <span class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></span>
+              <span><span class="toggle-label">${t('anim_auto_pair')}</span><span class="toggle-desc">${t('anim_auto_pair_desc')}</span></span>
+            </label>
+            <label class="anim-pref">
+              <span class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></span>
+              <span><span class="toggle-label">${t('anim_show_times')}</span><span class="toggle-desc">${t('anim_show_times_desc')}</span></span>
+            </label>
           </div>
-          <div class="toggle-row">
-            <div><div class="toggle-label">${t('anim_show_times')}</div><div class="toggle-desc">${t('anim_show_times_desc')}</div></div>
-            <label class="toggle"><input type="checkbox" class="f-anim-showtimes" ${animShowTimes() ? 'checked' : ''} onchange="setAnimShowTimes(this.checked)"><span class="toggle-track"></span></label>
-          </div>
-        </div>
-        <div class="toggle-row anim-prio-row">
-          <div><div class="toggle-label">${t('anim_prio')}</div><div class="toggle-desc">${t('anim_prio_desc')}</div></div>
-          <div class="tristate ts-natural" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
+          ${animOptHTML('anim_prio', 'anim_prio_desc', `<div class="tristate ts-prio" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
             `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
-          ).join('')}</div>
+          ).join('')}</div>`)}
         </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
