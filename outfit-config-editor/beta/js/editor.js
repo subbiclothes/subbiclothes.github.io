@@ -283,21 +283,16 @@ function renderOutfitGeneralSectionHTML(d, id, kind, tagsValue) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>${t('gender')}</label>
-            <div style="display:flex;gap:5px;align-items:center;">
-              <select class="f-gender" style="flex:1;">
-                <option value="Auto"    ${d.gender==='Auto'||!d.gender?'selected':''}>${t('gender_auto')}</option>
-                <option value="Neutral" ${d.gender==='Neutral'?'selected':''}>${t('gender_neutral')}</option>
-                <option value="Female"  ${d.gender==='Female'?'selected':''}>${t('gender_female')}</option>
-                <option value="Male"    ${d.gender==='Male'?'selected':''}>${t('gender_male')}</option>
-              </select>
-            </div>
-            <div class="toggle-desc">${t('gender_desc')}</div>
-          </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('gender')}</div><div class="toggle-desc">${t('gender_desc')}</div></div>
+          <select class="f-gender ctl-fixed">
+            <option value="Auto"    ${d.gender==='Auto'||!d.gender?'selected':''}>${t('gender_auto')}</option>
+            <option value="Neutral" ${d.gender==='Neutral'?'selected':''}>${t('gender_neutral')}</option>
+            <option value="Female"  ${d.gender==='Female'?'selected':''}>${t('gender_female')}</option>
+            <option value="Male"    ${d.gender==='Male'?'selected':''}>${t('gender_male')}</option>
+          </select>
         </div>
-        <div class="form-group" style="margin-top:12px;">
+        <div class="form-group" style="margin-top:14px;">
           <label>${t(tagsLabel)}${sectionHelp(tagsHelp)}</label>
           <div style="display:flex;gap:6px;align-items:center;">
             <div style="flex:1;position:relative;">
@@ -360,7 +355,7 @@ function renderSettingsTogglesSectionHTML(d) {
           <div><div class="toggle-label">${t('pg_safe_mode')}</div><div class="toggle-desc">${t('pg_safe_mode_desc')}</div>
             <div class="field-warning" id="pgReplaceWarn" style="display:${d.pg_safe_mode==='Replace Avatar'?'':'none'}"><i class="fa-solid fa-triangle-exclamation"></i> ${t('pg_replace_warn')}</div>
           </div>
-          <select class="f-pg-safe" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
+          <select class="f-pg-safe ctl-fixed" onchange="document.getElementById('pgReplaceWarn').style.display = this.value === 'Replace Avatar' ? '' : 'none'">
             <option value="" ${!d.pg_safe_mode?'selected':''}>${t('pg_none')}</option>
             <option value="Dress me"       ${d.pg_safe_mode==='Dress me'?'selected':''}>${t('pg_opt_dress')}</option>
             <option value="Replace Avatar" ${d.pg_safe_mode==='Replace Avatar'?'selected':''}>${t('pg_opt_replace')}</option>
@@ -414,9 +409,6 @@ function bpHeadCellHTML(p, scope, on, extra) {
 function bpTableHTML(partsHelpKey, cols, rows) {
   const helpIcon = key => `<span class="help-icon" tabindex="0" data-tip="${esc(t(key))}"><i class="fa-solid fa-circle-question"></i></span>`;
   return `
-        <p class="editor-hint editor-hint-bare bp-hint">
-          <i class="fa-solid fa-circle-info"></i>&nbsp;${t('bodyparts_hint')}
-        </p>
         <div class="bp-table-wrap">
           <table class="bodypart-table">
             <thead><tr>

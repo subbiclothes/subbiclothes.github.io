@@ -17,9 +17,13 @@
   --warning: #f5a623;
   --radius: 6px;
   --radius-lg: 10px;
-  /* One width for every Yes / No / Auto switch (its natural size), wherever it
-     sits, so they never stretch or shrink with the panel. */
+  /* Option rows, the same in every section: a name column, then the control
+     right after it (Yes / No / Auto, a select, a switch), never pushed to the
+     far right. --ctl-w is the one width for switches and selects (the natural
+     width of Yes / No / Auto). Low / Medium / High is the only wider one. */
   --ctl-w: 150px;
+  --opt-label-w: 300px;
+  --opt-w: 880px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -570,12 +574,24 @@ textarea { resize: vertical; min-height: 60px; }
 .f-part-dur::-webkit-inner-spin-button,
 .f-part-dur::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* ── TOGGLE ──
-   Capped so the switch stays near its label on wide screens. */
+/* ── OPTION ROW (.toggle-row) ──
+   Name (+ description) column, then the control right after it. Every section
+   uses it, so all controls start at the same x. On a narrow panel the control
+   drops under the name (container query on .section-body). */
+.section-body, .adv-side-toggles { container-type: inline-size; }
 .toggle-row {
-  max-width: 600px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 0; border-bottom: 1px solid var(--border-dim);
+  max-width: var(--opt-w);
+  display: flex; align-items: center; justify-content: flex-start; gap: 8px 24px;
+  padding: 10px 0; border-bottom: 1px solid var(--border-dim);
+}
+.toggle-row > :first-child { flex: 0 1 var(--opt-label-w); min-width: 0; }
+.toggle-row > :not(:first-child) { flex-shrink: 0; }
+/* Selects in option rows: same width and type size as Yes / No / Auto, with
+   tighter side padding so the longest option (Reemplazar Avatar) fits. */
+select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
+@container (max-width: 560px) {
+  .toggle-row { flex-wrap: wrap; }
+  .toggle-row > :first-child { flex: 0 0 100%; }
 }
 .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
 .ctl-fixed, .toggle-row .tristate { width: var(--ctl-w); max-width: 100%; flex-shrink: 0; }
@@ -603,7 +619,7 @@ textarea { resize: vertical; min-height: 60px; }
 }
 
 /* ── BODYPART TABLE ── */
-.bp-table-wrap { overflow-x: auto; }
+.bp-table-wrap { overflow-x: auto; max-width: var(--opt-w); }
 .bodypart-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .bodypart-table th {
   font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
@@ -616,7 +632,6 @@ textarea { resize: vertical; min-height: 60px; }
 .bodypart-table .bp-col-part { width: 150px; }
 .bodypart-table .bp-col-time { width: 82px; }
 
-.bp-hint { margin-bottom: 12px; }
 
 .help-icon {
   display: inline-flex; align-items: center; justify-content: center;
@@ -713,28 +728,25 @@ textarea { resize: vertical; min-height: 60px; }
 .anim-side-btn:hover:not(.active) { background: var(--bg-hover); color: var(--text-muted); }
 .anim-side-btn.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
 
-/* Animations section layout: the table stops growing on wide screens so the
-   name fields stay a sensible size, and the options above span the same width. */
-.anim-section .bp-hint,
-.anim-section .bp-table-wrap,
-.anim-section .tip-box,
-.anim-section .anim-opts { max-width: 1040px; }
+/* Animations section layout: options and table stop growing at the same
+   width as every other section (--opt-w). Only the table with the two time
+   columns shown gets wider. */
+.anim-section .anim-opts,
+.anim-section .tip-box { max-width: var(--opt-w); }
+.anim-section .bp-table-wrap { max-width: 1040px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
 /* Times hidden (the default): drop both time columns, narrower table */
 .anim-section.anim-hide-times .bp-col-time,
 .anim-section.anim-hide-times .bodypart-table tr.bp-row td.bp-col-time { display: none; }
-.anim-section.anim-hide-times .bp-hint,
-.anim-section.anim-hide-times .bp-table-wrap,
-.anim-section.anim-hide-times .tip-box,
-.anim-section.anim-hide-times .anim-opts { max-width: 880px; }
+.anim-section.anim-hide-times .bp-table-wrap { max-width: var(--opt-w); }
 
 /* Option rows: name | switch | its options, on one grid shared by every row
    (subgrid), so all the switches start at the same x. On a narrow panel every
    row stacks the same way instead (container query below). */
 .anim-opts {
-  display: grid; grid-template-columns: minmax(160px, 300px) auto auto; justify-content: start; column-gap: 24px;
+  display: grid; grid-template-columns: minmax(160px, var(--opt-label-w)) auto auto; justify-content: start; column-gap: 24px;
   margin-bottom: 14px; border-bottom: 1px solid var(--border-dim); container-type: inline-size;
 }
 .anim-opt {
@@ -1388,9 +1400,7 @@ input[type=color].color-swatch::-moz-color-swatch { border: none; border-radius:
 .ts-btn.ts-active { background: var(--pink-soft); color: var(--pink); }
 .ts-btn:hover:not(.ts-active) { background: var(--bg-hover); color: var(--text-muted); }
 
-/* PG-Safe selector: at least as wide as the Yes/No/Auto switches above it */
-.toggle-row { gap: 16px; }
-.toggle-row .f-pg-safe { width: auto; min-width: var(--ctl-w); flex-shrink: 0; }
+
 
 /* Inline warning under a field */
 .field-warning { color: var(--warning); font-size: 14px; line-height: 1.4; }
@@ -1737,7 +1747,7 @@ body.no-wip .wip-row { display: none !important; }
 }
 
 /* ── HOVER CONTROL (embedded in the Settings panel) ── */
-.hover-setting { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-dim); }
+.hover-setting { max-width: var(--opt-w); padding-bottom: 10px; border-bottom: 1px solid var(--border-dim); }
 .hover-control { display: flex; align-items: center; gap: 14px; }
 .hover-control input[type=range] {
   flex: 1; min-width: 0; accent-color: var(--pink); cursor: pointer;
