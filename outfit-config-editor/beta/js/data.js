@@ -587,7 +587,7 @@ const DEFAULT_OUTFIT = () => ({
   gender: 'Auto',
   animations_enabled: null,
   anim_priority: ANIM_PRIORITY_DEFAULT,
-  replace_anim_enabled: null, replace_anim: REPLACE_ANIM_DEFAULT, replace_anim_duration: REPLACE_DURATION_DEFAULT,
+  replace_anim_enabled: null, replace_anim: REPLACE_ANIM_DEFAULT, replace_anim_duration: null,
   cover_enabled: null,
   cover_top: true, cover_top_size: COVER_SIZE_DEFAULT,
   cover_bottom: true, cover_bottom_size: COVER_SIZE_DEFAULT,

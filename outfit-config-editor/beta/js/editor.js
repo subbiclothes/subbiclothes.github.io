@@ -571,8 +571,8 @@ function renderAnimationsSectionHTML(d) {
               <select class="f-replace-anim ctl-fixed">${['', ...REPLACE_ANIMS].map(v =>
                 `<option value="${v}"${v === replaceAnim ? ' selected' : ''}>${v || t('ts_auto')}</option>`
               ).join('')}</select></div>
-            <div class="form-group"><label>${t('replace_anim_dur')}</label>
-              <input type="number" class="f-replace-dur ctl-fixed" value="${d.replace_anim_duration ?? REPLACE_DURATION_DEFAULT}" placeholder="${REPLACE_DURATION_DEFAULT}" step="0.5" min="0"/></div>
+            <div class="form-group"><label>${t('replace_anim_dur')}<span class="help-icon" tabindex="0" data-tip="${esc(t('replace_anim_dur_help'))}"><i class="fa-solid fa-circle-question"></i></span></label>
+              <input type="number" class="f-replace-dur ctl-fixed" value="${d.replace_anim_duration ?? ''}" placeholder="${REPLACE_DURATION_DEFAULT}" step="0.5" min="0"/></div>
           </div>`)}
         ${optBlockHTML('cover_anim', 'cover_anim_desc', 'f-cover-en', d.cover_enabled, coverAnimHTML(d))}
         <div class="toggle-row">
@@ -646,7 +646,9 @@ function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locke
 // Live preview of the layer currently being edited (reads its f-part-* fields).
 // Square live preview + the per-layer show checkboxes + the two visual flags
 // (emissive / follow) for the layer being edited. Sits in the right column.
-function advPreviewPanelHTML(d) {
+// `withFlags`: false in the Basic view, which shows the preview but not the
+// emissive / follow switches (advanced settings).
+function advPreviewPanelHTML(d, withFlags = true) {
   ensureLayers(d);
   const lay = layerGet(d, activeParticleLayer);
   const _m = partMode(lay.pattern);
@@ -665,10 +667,10 @@ function advPreviewPanelHTML(d) {
     </div>
     <div class="adv-preview-layers">${mainChip}<div class="adv-prev-grid">${subChips}</div></div>
     <div class="adv-preview-note"><i class="fa-solid fa-triangle-exclamation"></i> ${t('adv_preview_note')}</div>
-    <div class="adv-side-toggles">
+    ${withFlags ? `<div class="adv-side-toggles">
       <div class="toggle-row"><div><div class="toggle-label">${t('part_emissive')}</div><div class="toggle-desc">${t('part_emissive_desc')}</div></div>${tristateHTML('f-part-emissive', lay.emissive)}</div>
       <div class="toggle-row"><div><div class="toggle-label">${t('part_follow')}</div><div class="toggle-desc">${followLocked ? t('part_follow_mode') : t('part_follow_desc')}</div></div><div class="tristate-lock${followLocked ? ' locked' : ''}">${tristateHTML('f-part-follow', followVal)}</div></div>
-    </div>`;
+    </div>` : ''}`;
 }
 
 function onAdvSlide(slider) {
@@ -1271,14 +1273,14 @@ function renderLayerControls(d, i, mode) {
     </div>
     <div class="part-colors-grid">
       <div>
-        <div class="toggle-row" style="padding:4px 0 8px;border-bottom:none;">
+        <div class="toggle-row" style="padding-top:4px;padding-bottom:8px;border-bottom:none;">
           <div><div class="toggle-label">${t('particles_color_start')}</div></div>
           <label class="toggle"><input type="checkbox" class="f-part-col-start-en" ${lay.colStartEn ? 'checked' : ''} onchange="toggleColorEnable(this,'partColStartFields');gateColorEnd(this)"><span class="toggle-track"></span></label>
         </div>
         <div id="partColStartFields" style="${lay.colStartEn ? '' : 'opacity:0.35;pointer-events:none;'}">${colorFieldHTML('f-part-col-start', lay.colStart || '<1.0, 1.0, 1.0>', 'particles_color_hint', ['RGB'])}</div>
       </div>
       <div>
-        <div class="toggle-row" style="padding:4px 0 8px;border-bottom:none;">
+        <div class="toggle-row" style="padding-top:4px;padding-bottom:8px;border-bottom:none;">
           <div><div class="toggle-label">${t('particles_color_end')}</div></div>
           <label class="toggle" id="partColEndToggle" style="${!lay.colStartEn ? 'opacity:0.4;pointer-events:none;' : ''}"><input type="checkbox" class="f-part-col-end-en" ${lay.colEndEn ? 'checked' : ''} ${!lay.colStartEn ? 'disabled' : ''} onchange="toggleColorEnable(this,'partColEndFields')"><span class="toggle-track"></span></label>
         </div>
@@ -1362,7 +1364,10 @@ function renderParticlesSectionHTML(d) {
                <div class="part-adv-controls">${renderLayerControls(d, activeParticleLayer, 'advanced')}</div>
                <div class="part-adv-side">${advPreviewPanelHTML(d)}</div>
              </div>`
-          : `<div class="part-layer-accordion">${layerAccordion(d)}</div>`}
+          : `<div class="part-adv-layout">
+               <div class="part-adv-controls"><div class="part-layer-accordion">${layerAccordion(d)}</div></div>
+               <div class="part-adv-side">${advPreviewPanelHTML(d, false)}</div>
+             </div>`}
       </div>
     </div>`;
 }
@@ -1485,7 +1490,7 @@ function renderTitleSectionHTML(d) {
           </div>
         </div>
         <div style="margin-top:14px;">
-          <div class="toggle-row" style="padding:4px 0 10px;border-bottom:none;">
+          <div class="toggle-row" style="padding-top:4px;padding-bottom:10px;border-bottom:none;">
             <div><div class="toggle-label">${t('title_color_override')}</div></div>
             <label class="toggle"><input type="checkbox" class="f-title-col-en" ${d.title_color_enabled ? 'checked' : ''} onchange="toggleColorEnable(this,'titleColFields')"><span class="toggle-track"></span></label>
           </div>
@@ -1894,7 +1899,7 @@ function updatePartEnabled(part) {
    actually gets (not the window) is too narrow for its columns. The sidebar,
    the time columns and the window all change that room, so a ResizeObserver
    watches the tables themselves. */
-const BP_CARDS_BELOW = { names: 560, anims: 640, animsTimes: 900 };
+const BP_CARDS_BELOW = { names: 560, anims: 640, animsTimes: 840 };
 function bpTableCardsLimit(wrap) {
   const sec = wrap.closest('.section');
   if (!sec || !sec.classList.contains('anim-section')) return BP_CARDS_BELOW.names;
@@ -2536,7 +2541,7 @@ function saveActiveEditor() {
   if (get('.f-replace-anim')) d.replace_anim = get('.f-replace-anim').value;
   if (get('.f-replace-dur')) {
     const _rd = parseFloat(get('.f-replace-dur').value);
-    d.replace_anim_duration = isNaN(_rd) ? REPLACE_DURATION_DEFAULT : Math.max(0, _rd);
+    d.replace_anim_duration = isNaN(_rd) ? null : Math.max(0, _rd);   // empty = HUD default (7 s)
   }
   ['top', 'bottom'].forEach(side => {
     const chk = get(`.cover-chk[data-cover="${side}"]`);

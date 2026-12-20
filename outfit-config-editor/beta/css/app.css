@@ -22,8 +22,11 @@
      far right. --ctl-w is the one width for switches and selects (the natural
      width of Yes / No / Auto). Low / Medium / High is the only wider one. */
   --ctl-w: 150px;
-  --opt-label-w: 300px;
   --opt-w: 880px;
+  /* Right edge of every option control (Yes / No / Auto, selects, switches):
+     where the Particles Advanced controls column ends (--opt-w minus the
+     280px preview and its 24px gap), so all sections line up with it. */
+  --opt-ctl-end: calc(var(--opt-w) - 304px);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -581,12 +584,13 @@ textarea { resize: vertical; min-height: 60px; }
 .section-body, .adv-side-toggles { container-type: inline-size; }
 /* One content width per section: rows, their dividers, tables and fields all
    stop at --opt-w, so every line in a section has the same length. */
-.section-body > * { max-width: var(--opt-w); }
+.section-body > * { max-width: var(--row-max, var(--opt-w)); }
 .toggle-row {
-  display: flex; align-items: center; justify-content: flex-start; gap: 8px 24px;
-  padding: 10px 0; border-bottom: 1px solid var(--border-dim);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  padding: 10px max(0px, calc(min(100%, var(--row-max, var(--opt-w))) - var(--opt-ctl-end))) 10px 0;
+  border-bottom: 1px solid var(--border-dim);
 }
-.toggle-row > :first-child { flex: 0 1 var(--opt-label-w); min-width: 0; }
+.toggle-row > :first-child { flex: 0 1 auto; min-width: 0; }
 .toggle-row > :not(:first-child) { flex-shrink: 0; }
 /* Selects in option rows: same width and type size as Yes / No / Auto, with
    tighter side padding so the longest option (Reemplazar Avatar) fits. */
@@ -758,7 +762,7 @@ select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
 
 /* Animations section: with the two time columns shown the whole section
    content (rows, dividers, table) gets wider together. */
-.anim-section:not(.anim-hide-times) > .section-body > * { max-width: 1040px; }
+.anim-section:not(.anim-hide-times) > .section-body { --row-max: 1040px; }
 .anim-section .bodypart-table th.bp-col-part { width: 205px; }
 .anim-section .bodypart-table th.bp-col-time { width: 118px; }
 .anim-section .bodypart-table th { white-space: nowrap; }
@@ -776,7 +780,7 @@ select.ctl-fixed { font-size: 15px; padding: 7px 4px 7px 8px; }
 .cover-anim { display: flex; align-items: flex-start; gap: 20px; }
 .cover-group { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
 .cover-sizes { display: flex; gap: 4px; }
-.cover-group .cover-chk { justify-content: flex-start; margin-right: 0; }
+.cover-group .cover-chk { justify-content: center; margin-right: 0; }
 .cover-chk {
   display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; margin-right: 2px;
   font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .5px;
