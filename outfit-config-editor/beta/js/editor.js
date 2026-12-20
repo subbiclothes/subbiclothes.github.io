@@ -646,9 +646,7 @@ function nwyAdvRow(prop, cls, titleKey, hintKey, val, def, min, max, step, locke
 // Live preview of the layer currently being edited (reads its f-part-* fields).
 // Square live preview + the per-layer show checkboxes + the two visual flags
 // (emissive / follow) for the layer being edited. Sits in the right column.
-// `withFlags`: false in the Basic view, which shows the preview but not the
-// emissive / follow switches (advanced settings).
-function advPreviewPanelHTML(d, withFlags = true) {
+function advPreviewPanelHTML(d) {
   ensureLayers(d);
   const lay = layerGet(d, activeParticleLayer);
   const _m = partMode(lay.pattern);
@@ -667,10 +665,10 @@ function advPreviewPanelHTML(d, withFlags = true) {
     </div>
     <div class="adv-preview-layers">${mainChip}<div class="adv-prev-grid">${subChips}</div></div>
     <div class="adv-preview-note"><i class="fa-solid fa-triangle-exclamation"></i> ${t('adv_preview_note')}</div>
-    ${withFlags ? `<div class="adv-side-toggles">
+    <div class="adv-side-toggles">
       <div class="toggle-row"><div><div class="toggle-label">${t('part_emissive')}</div><div class="toggle-desc">${t('part_emissive_desc')}</div></div>${tristateHTML('f-part-emissive', lay.emissive)}</div>
       <div class="toggle-row"><div><div class="toggle-label">${t('part_follow')}</div><div class="toggle-desc">${followLocked ? t('part_follow_mode') : t('part_follow_desc')}</div></div><div class="tristate-lock${followLocked ? ' locked' : ''}">${tristateHTML('f-part-follow', followVal)}</div></div>
-    </div>` : ''}`;
+    </div>`;
 }
 
 function onAdvSlide(slider) {
@@ -1364,10 +1362,7 @@ function renderParticlesSectionHTML(d) {
                <div class="part-adv-controls">${renderLayerControls(d, activeParticleLayer, 'advanced')}</div>
                <div class="part-adv-side">${advPreviewPanelHTML(d)}</div>
              </div>`
-          : `<div class="part-adv-layout">
-               <div class="part-adv-controls"><div class="part-layer-accordion">${layerAccordion(d)}</div></div>
-               <div class="part-adv-side">${advPreviewPanelHTML(d, false)}</div>
-             </div>`}
+          : `<div class="part-layer-accordion">${layerAccordion(d)}</div>`}
       </div>
     </div>`;
 }
