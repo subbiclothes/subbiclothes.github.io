@@ -674,6 +674,36 @@ textarea { resize: vertical; min-height: 60px; }
 .bp-combo-item:hover { background: var(--bg-hover); color: var(--pink); }
 .bp-combo-empty { padding: 8px 10px; font-size: 13px; color: var(--text-dim); font-style: italic; }
 
+/* Preset animation list: body-part headings, name + time per row */
+.bp-combo-menu:has(.anim-item) { max-height: 320px; }
+.bp-combo-head {
+  position: sticky; top: -4px; z-index: 1;
+  padding: 6px 10px 3px; margin-top: 2px; background: var(--bg-input);
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-dim); border-bottom: 1px solid var(--border-dim);
+}
+.bp-combo-head.own { color: var(--pink); }
+.anim-item { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.anim-item.active { background: var(--pink-soft); color: var(--pink); }
+.anim-item-sides {
+  margin-left: 8px; font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600;
+  color: var(--text-dim); border: 1px solid var(--border-dim); border-radius: 4px; padding: 0 5px;
+}
+.anim-item-time { font-size: 12px; color: var(--text-dim); }
+
+/* L / R / Both selector, only shown when the field holds a garment with sides */
+.anim-combo { flex-wrap: wrap; }
+.anim-side { display: flex; flex: 1 0 100%; gap: 2px; margin-top: 3px; }
+.anim-side[hidden] { display: none; }
+.anim-side-btn {
+  flex: 1; padding: 1px 6px; cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .5px;
+  background: transparent; color: var(--text-dim);
+  border: 1px solid var(--border-dim); border-radius: 4px; transition: all .15s;
+}
+.anim-side-btn:hover:not(.active) { background: var(--bg-hover); color: var(--text-muted); }
+.anim-side-btn.active { background: var(--pink-soft); color: var(--pink); border-color: var(--border); }
+
 /* ── EDITOR HINT ── */
 .editor-hint {
   font-size: 15px; line-height: 1.65; color: var(--text-muted);

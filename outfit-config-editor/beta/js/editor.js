@@ -453,19 +453,40 @@ function renderBodypartNamesSectionHTML(d) {
     </div>`;
 }
 
-// The animations_enabled toggle plus the per-part wear/remove animations and times.
+// The animations_enabled toggle, the priority + auto-pair options, and the per-part
+// wear/remove animations and times. Each animation field is free text with an arrow
+// that lists the HUD's preset animations (ANIM_PRESETS) and, for garments that come
+// in _left/_right/_both, a small side selector next to it.
+function animFieldHTML(p, kind, value, placeholder) {
+  const cls = kind === 'wear' ? 'bp-wear-anim' : 'bp-rem-anim';
+  return `<div class="bp-combo anim-combo">
+        <input type="text" class="${cls}" data-part="${p}" data-kind="${kind}" value="${esc(value)}" placeholder="${esc(placeholder || '-')}" autocomplete="off" oninput="updatePartEnabled('${p}');refreshAnimSide(this)" onkeydown="if(event.key==='ArrowDown'){event.preventDefault();openAnimCombo(this,'${p}','${kind}')}"/>
+        <button type="button" class="bp-combo-arrow" tabindex="-1" title="${esc(t('anim_combo_show'))}" onclick="openAnimCombo(this,'${p}','${kind}')"><i class="fa-solid fa-chevron-down"></i></button>
+        ${animSideHTML(p, kind, value)}
+      </div>`;
+}
+function animSideHTML(p, kind, value) {
+  const a = animParse(value);
+  const show = a && a.preset.sides;
+  const cur = show ? a.side : '';
+  return `<div class="anim-side"${show ? '' : ' hidden'}>${ANIM_SIDES.map(side =>
+    `<button type="button" class="anim-side-btn${cur === side ? ' active' : ''}" data-side="${side}" title="${esc(t('anim_side_' + side + '_tip'))}" onclick="setAnimSide('${p}','${kind}','${side}')">${t('anim_side_' + side)}</button>`
+  ).join('')}</div>`;
+}
+
 function renderAnimationsSectionHTML(d) {
   const rows = BODY_PARTS.map(p => {
     const bp = d.bodyparts[p] || {};
     const def = BP_DEFAULTS[p] || {};
     return `<tr class="bp-row" data-part="${p}">
       ${bpHeadCellHTML(p, 'anims', bpAnimsOn(bp))}
-      <td data-label="${esc(t('col_wear_anim'))}"><input type="text" class="bp-wear-anim" data-part="${p}" value="${esc(bp.wear_anim||'')}" placeholder="${esc(def.wear_anim||'-')}" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim" data-label="${esc(t('col_wear_anim'))}">${animFieldHTML(p, 'wear', bp.wear_anim || '', def.wear_anim)}</td>
       <td class="bp-col-time" data-label="${esc(t('col_wear_time'))}"><input type="number" class="bp-wear-time" data-part="${p}" value="${bp.wear_time??''}" placeholder="${def.wear_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
-      <td data-label="${esc(t('col_rem_anim'))}"><input type="text" class="bp-rem-anim" data-part="${p}" value="${esc(bp.remove_anim||'')}" placeholder="${esc(def.remove_anim||'-')}" oninput="updatePartEnabled('${p}')"/></td>
+      <td class="bp-col-anim" data-label="${esc(t('col_rem_anim'))}">${animFieldHTML(p, 'remove', bp.remove_anim || '', def.remove_anim)}</td>
       <td class="bp-col-time" data-label="${esc(t('col_rem_time'))}"><input type="number" class="bp-rem-time" data-part="${p}" value="${bp.remove_time??''}" placeholder="${def.remove_time??1.0}" step="0.1" min="0" oninput="updatePartEnabled('${p}')"/></td>
     </tr>`;
   }).join('');
+  const prio = ANIM_PRIORITIES.includes(d.anim_priority) ? d.anim_priority : ANIM_PRIORITY_DEFAULT;
 
   return `
     <div class="section section-wide" id="sec_animations" data-tab="animations">
@@ -475,9 +496,19 @@ function renderAnimationsSectionHTML(d) {
         <i class="fa-solid fa-chevron-down section-chevron"></i>
       </div>
       <div class="section-body">
-        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
+        <div class="toggle-row">
           <div><div class="toggle-label">${t('anim_enabled')}</div><div class="toggle-desc">${t('anim_enabled_desc')}</div></div>
           ${tristateHTML('f-anim', d.animations_enabled)}
+        </div>
+        <div class="toggle-row">
+          <div><div class="toggle-label">${t('anim_prio')}</div><div class="toggle-desc">${t('anim_prio_desc')}</div></div>
+          <div class="tristate" data-field="f-anim-prio">${ANIM_PRIORITIES.map(v =>
+            `<button class="ts-btn${v === prio ? ' ts-active' : ''}" data-val="${v}" title="_${v}" onclick="setTristate(this);saveActiveEditor();saveToStorage()">${t('anim_prio_' + v)}</button>`
+          ).join('')}</div>
+        </div>
+        <div class="toggle-row" style="margin-bottom:14px;padding-bottom:12px;">
+          <div><div class="toggle-label">${t('anim_auto_pair')}</div><div class="toggle-desc">${t('anim_auto_pair_desc')}</div></div>
+          <label class="toggle"><input type="checkbox" class="f-anim-autopair" ${animAutoPair() ? 'checked' : ''} onchange="setAnimAutoPair(this.checked)"><span class="toggle-track"></span></label>
         </div>${bpTableHTML('enabled_parts_anims_help', [['col_wear_anim'], ['col_wear_time', 'bp-col-time'], ['col_rem_anim'], ['col_rem_time', 'bp-col-time']], rows)}
         <details class="tip-box" style="margin-top:12px;">
           <summary><i class="fa-solid fa-circle-info tip-icon"></i>${t('footer_hint_summary')}</summary>
@@ -1796,48 +1827,157 @@ function toggleBpRow(cell) {
    under the field. The field stays free-text - picking a name just fills it in.
    One shared floating menu is reused for all fields. */
 let _bpComboInput = null;
-function openBpCombo(anchorEl, part, slot) {
-  const field = anchorEl.closest('.bp-combo');
-  const input = field ? field.querySelector('input') : null;
-  if (!input) return;
+let _bpComboOnPick = null;   // set by a combo whose items need more than "fill the field"
+function bpComboMenuEl() {
   let menu = document.getElementById('bpComboMenu');
-  if (!menu) {
-    menu = document.createElement('div');
-    menu.id = 'bpComboMenu';
-    menu.className = 'bp-combo-menu';
-    document.body.appendChild(menu);
-    menu.addEventListener('mousedown', e => {
-      const item = e.target.closest('.bp-combo-item');
-      if (!item || !_bpComboInput) return;
-      e.preventDefault();
-      _bpComboInput.value = item.textContent;
+  if (menu) return menu;
+  menu = document.createElement('div');
+  menu.id = 'bpComboMenu';
+  menu.className = 'bp-combo-menu';
+  document.body.appendChild(menu);
+  menu.addEventListener('mousedown', e => {
+    const item = e.target.closest('.bp-combo-item');
+    if (!item || !_bpComboInput) return;
+    e.preventDefault();
+    const value = item.dataset.value ?? item.textContent;
+    if (_bpComboOnPick) _bpComboOnPick(value);
+    else {
+      _bpComboInput.value = value;
       const p = _bpComboInput.dataset.part;
       if (p) updatePartEnabled(p);
-      saveActiveEditor(); saveToStorage();
-      closeBpCombo();
-    });
-  }
-  // Second click on the same field's arrow closes it (toggle).
-  if (menu.style.display === 'block' && _bpComboInput === input) { closeBpCombo(); return; }
-
-  const map = collectLayerNames();
-  const set = map[part] ? map[part][slot] : null;
-  const names = set ? [...set].sort((a, b) => a.localeCompare(b)) : [];
-  menu.innerHTML = names.length
-    ? names.map(n => `<div class="bp-combo-item">${esc(n)}</div>`).join('')
-    : `<div class="bp-combo-empty">${esc(t('bp_combo_empty'))}</div>`;
-
+    }
+    saveActiveEditor(); saveToStorage();
+    closeBpCombo();
+  });
+  return menu;
+}
+// Opens the shared menu under `input` with `html`. A second click on the same
+// field's arrow closes it instead (toggle). Returns false when it closed.
+function showBpComboMenu(input, html, onPick) {
+  const menu = bpComboMenuEl();
+  if (menu.style.display === 'block' && _bpComboInput === input) { closeBpCombo(); return false; }
+  menu.innerHTML = html;
   _bpComboInput = input;
+  _bpComboOnPick = onPick || null;
   const r = input.getBoundingClientRect();
   menu.style.left = r.left + 'px';
   menu.style.top  = (r.bottom + 2) + 'px';
   menu.style.minWidth = r.width + 'px';
   menu.style.display = 'block';
+  return true;
+}
+function openBpCombo(anchorEl, part, slot) {
+  const field = anchorEl.closest('.bp-combo');
+  const input = field ? field.querySelector('input') : null;
+  if (!input) return;
+  const map = collectLayerNames();
+  const set = map[part] ? map[part][slot] : null;
+  const names = set ? [...set].sort((a, b) => a.localeCompare(b)) : [];
+  showBpComboMenu(input, names.length
+    ? names.map(n => `<div class="bp-combo-item" data-value="${esc(n)}">${esc(n)}</div>`).join('')
+    : `<div class="bp-combo-empty">${esc(t('bp_combo_empty'))}</div>`);
+}
+
+/* ── PRESET ANIMATION COMBOBOX ──
+   Lists the HUD's preset animations for one field: this body part's first, then
+   every other part's under its own heading. Picking one fills the name and its
+   time, and (with "auto-pick the matching animation" on) the opposite field too:
+   wear_hat also sets remove_hat. Garments with sides keep the side already chosen
+   in the row, else start on _both. */
+const ANIM_AUTOPAIR_KEY = 'subbi_anim_autopair_v1' + KEY_SUFFIX;
+function animAutoPair() {
+  try { return localStorage.getItem(ANIM_AUTOPAIR_KEY) !== '0'; } catch (e) { return true; }
+}
+function setAnimAutoPair(on) {
+  try { localStorage.setItem(ANIM_AUTOPAIR_KEY, on ? '1' : '0'); } catch (e) {}
+  document.querySelectorAll('.f-anim-autopair').forEach(cb => { cb.checked = !!on; });
+}
+const ANIM_FIELD_CLS = { wear: 'bp-wear-anim', remove: 'bp-rem-anim' };
+const ANIM_TIME_CLS  = { wear: 'bp-wear-time', remove: 'bp-rem-time' };
+const animInput = (part, kind) => document.querySelector(`.${ANIM_FIELD_CLS[kind]}[data-part="${part}"]`);
+const animTimeInput = (part, kind) => document.querySelector(`.${ANIM_TIME_CLS[kind]}[data-part="${part}"]`);
+
+function openAnimCombo(anchorEl, part, kind) {
+  const input = anchorEl.closest('.bp-combo')?.querySelector('input');
+  if (!input) return;
+  const cur = animParse(input.value);
+  const item = preset => {
+    const name = `${kind}_${preset.g}`;
+    const time = preset.sides
+      ? `${animPresetTime(kind, preset, 'left').toFixed(1)}s / ${animPresetTime(kind, preset, 'both').toFixed(1)}s`
+      : `${animPresetTime(kind, preset).toFixed(1)}s`;
+    const active = cur && cur.preset === preset ? ' active' : '';
+    return `<div class="bp-combo-item anim-item${active}" data-value="${esc(preset.g)}">
+      <span class="anim-item-name">${esc(name)}${preset.sides ? `<span class="anim-item-sides">${t('anim_side_left')}/${t('anim_side_right')}/${t('anim_side_both')}</span>` : ''}</span>
+      <span class="anim-item-time">${time}</span>
+    </div>`;
+  };
+  const head = (label, own) => `<div class="bp-combo-head${own ? ' own' : ''}">${esc(label)}</div>`;
+  const others = BODY_PARTS.filter(p => p !== part)
+    .map(p => ({ p, list: ANIM_PRESETS.filter(x => x.part === p) }))
+    .filter(g => g.list.length);
+  const own = ANIM_PRESETS.filter(x => x.part === part);
+  const html =
+    (own.length ? head(part, true) + own.map(item).join('') : '') +
+    others.map(g => head(g.p) + g.list.map(item).join('')).join('');
+  if (!showBpComboMenu(input, html, g => {
+    const preset = ANIM_PRESETS.find(x => x.g === g);
+    if (preset) applyAnimPreset(part, kind, preset, animRowSide(part, kind, preset), true);
+  })) return;
+  // Bring the current pick (or this part's group) into view.
+  const menu = bpComboMenuEl();
+  const target = menu.querySelector('.anim-item.active');
+  if (target) target.scrollIntoView({ block: 'nearest' });
+}
+
+// The side to use when picking a garment with sides: the one already in this
+// field, else the one in the opposite field, else _both.
+function animRowSide(part, kind, preset) {
+  if (!preset.sides) return '';
+  for (const k of [kind, kind === 'wear' ? 'remove' : 'wear']) {
+    const a = animParse(animInput(part, k)?.value);
+    if (a && a.preset.sides) return a.side;
+  }
+  return 'both';
+}
+
+// Fills one field with a preset (name + time). `pair`: also fill the opposite
+// field when auto-pair is on.
+function applyAnimPreset(part, kind, preset, side, pair) {
+  const set = (k) => {
+    const input = animInput(part, k), time = animTimeInput(part, k);
+    if (input) { input.value = animPresetName(k, preset, side); refreshAnimSide(input); }
+    if (time) time.value = animPresetTime(k, preset, side).toFixed(1);
+  };
+  set(kind);
+  if (pair && animAutoPair()) set(kind === 'wear' ? 'remove' : 'wear');
+  updatePartEnabled(part);
+}
+
+// Side selector click: switch the field to that side. The opposite field follows
+// when auto-pair is on and it holds the same garment.
+function setAnimSide(part, kind, side) {
+  const a = animParse(animInput(part, kind)?.value);
+  if (!a || !a.preset.sides) return;
+  const other = animParse(animInput(part, kind === 'wear' ? 'remove' : 'wear')?.value);
+  applyAnimPreset(part, kind, a.preset, side, !!(other && other.preset === a.preset));
+  saveActiveEditor(); saveToStorage();
+}
+
+// Shows/hides a field's side selector to match what is typed in it.
+function refreshAnimSide(input) {
+  const box = input.closest('.anim-combo')?.querySelector('.anim-side');
+  if (!box) return;
+  const a = animParse(input.value);
+  const show = !!(a && a.preset.sides);
+  box.hidden = !show;
+  box.querySelectorAll('.anim-side-btn').forEach(b => b.classList.toggle('active', show && b.dataset.side === a.side));
 }
 function closeBpCombo() {
   const menu = document.getElementById('bpComboMenu');
   if (menu) menu.style.display = 'none';
   _bpComboInput = null;
+  _bpComboOnPick = null;
 }
 
 // Sections start folded in the All tab (an overview) and open in every other tab.
@@ -2241,6 +2381,8 @@ function saveActiveEditor() {
   };
   d.gender               = get('.f-gender').value;
   d.animations_enabled   = getTs('f-anim');
+  const _prio = document.querySelector('.tristate[data-field="f-anim-prio"] .ts-active');
+  if (_prio) d.anim_priority = _prio.dataset.val;
   d.skelfix_change       = getTs('f-skelfix-change');
   d.skelfix_reload       = getTs('f-skelfix-reload');
   d.nudity_permission    = getTs('f-nudity');

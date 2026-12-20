@@ -15,6 +15,85 @@ const BP_DEFAULTS = {
   bodysuit: { normal: 'bodysuit', underwear: 'midwear',       wear_anim: '',             wear_time: 1.0, remove_anim: '',               remove_time: 1.0 },
 };
 
+/* ── PRESET WEAR/REMOVE ANIMATIONS ──
+   The animations that ship inside the HUD, one entry per garment, grouped by the
+   body part they were made for. Names are wear_<g> / remove_<g>. Garments with
+   `sides` come in three versions, _left / _right / _both: `wear`/`remove` are the
+   times of the one-sided ones and `wear_both`/`remove_both` those of _both.
+   On export each preset name gets the priority suffix (ANIM_PRIORITIES). */
+const ANIM_PRESETS = [
+  { part: 'head',     g: 'hat',            wear: 1.0, remove: 1.0 },
+  { part: 'head',     g: 'helmet',         wear: 0.9, remove: 1.3 },
+  { part: 'head',     g: 'beanie',         wear: 0.9, remove: 1.5 },
+  { part: 'face',     g: 'glasses',        wear: 0.6, remove: 1.1 },
+  { part: 'face',     g: 'mask',           wear: 0.5, remove: 2.5 },
+  { part: 'face',     g: 'facemask',       wear: 0.5, remove: 1.8 },
+  { part: 'upper',    g: 'jacket_open',    wear: 0.6, remove: 2.4 },
+  { part: 'upper',    g: 'jacket_zip',     wear: 0.6, remove: 2.8 },
+  { part: 'upper',    g: 'jacket_buttons', wear: 0.6, remove: 2.8 },
+  { part: 'torso',    g: 'tshirt',         wear: 1.0, remove: 1.9 },
+  { part: 'torso',    g: 'shirt',          wear: 0.6, remove: 2.8 },
+  { part: 'torso',    g: 'bra',            wear: 0.3, remove: 2.2 },
+  { part: 'arms',     g: 'sleeves',        wear: 0.7, remove: 1.8 },
+  { part: 'arms',     g: 'armband',        sides: true, wear: 1.4, remove: 2.1, wear_both: 0.9, remove_both: 1.6 },
+  { part: 'arms',     g: 'bracers',        sides: true, wear: 0.3, remove: 2.5, wear_both: 0.5, remove_both: 1.6 },
+  { part: 'hands',    g: 'gloves',         wear: 0.7, remove: 1.5 },
+  { part: 'hands',    g: 'longgloves',     wear: 0.8, remove: 1.8 },
+  { part: 'hands',    g: 'bracelet',       sides: true, wear: 1.0, remove: 1.8, wear_both: 0.8, remove_both: 1.4 },
+  { part: 'waist',    g: 'belt_buckle',    wear: 0.8, remove: 2.0 },
+  { part: 'waist',    g: 'corset',         wear: 0.6, remove: 2.1 },
+  { part: 'waist',    g: 'sash',           wear: 0.9, remove: 2.0 },
+  { part: 'crotch',   g: 'pants',          wear: 0.9, remove: 2.0 },
+  { part: 'crotch',   g: 'skirt',          wear: 0.8, remove: 2.2 },
+  { part: 'crotch',   g: 'leggings',       wear: 0.3, remove: 2.3 },
+  { part: 'legs',     g: 'stockings',      wear: 0.6, remove: 2.9 },
+  { part: 'legs',     g: 'garter',         sides: true, wear: 0.5, remove: 2.2, wear_both: 0.5, remove_both: 1.6 },
+  { part: 'legs',     g: 'legwarmers',     wear: 0.5, remove: 1.7 },
+  { part: 'feet',     g: 'sneakers',       wear: 0.3, remove: 2.3 },
+  { part: 'feet',     g: 'heels',          wear: 0.5, remove: 0.9 },
+  { part: 'feet',     g: 'boots',          wear: 0.5, remove: 2.4 },
+  { part: 'bodysuit', g: 'catsuit',        wear: 0.5, remove: 2.6 },
+  { part: 'bodysuit', g: 'dress',          wear: 0.8, remove: 1.9 },
+  { part: 'bodysuit', g: 'swimsuit',       wear: 0.6, remove: 2.5 },
+];
+const ANIM_SIDES = ['left', 'right', 'both'];
+// Low / Medium / High, as the suffix the HUD's animation files carry.
+const ANIM_PRIORITIES = ['p2', 'p4', 'p6'];
+const ANIM_PRIORITY_DEFAULT = 'p4';
+
+// "wear_armband_left" -> { preset, kind: 'wear', side: 'left' }, for every preset name.
+const ANIM_PRESET_INDEX = (() => {
+  const idx = {};
+  ANIM_PRESETS.forEach(preset => ['wear', 'remove'].forEach(kind => {
+    if (preset.sides) ANIM_SIDES.forEach(side => { idx[`${kind}_${preset.g}_${side}`] = { preset, kind, side }; });
+    else idx[`${kind}_${preset.g}`] = { preset, kind, side: '' };
+  }));
+  return idx;
+})();
+
+function animPresetName(kind, preset, side) {
+  return `${kind}_${preset.g}${preset.sides ? '_' + (side || 'both') : ''}`;
+}
+function animPresetTime(kind, preset, side) {
+  return (preset.sides && (side || 'both') === 'both') ? preset[kind + '_both'] : preset[kind];
+}
+// Reads a typed/imported animation name. Returns null for a custom (non-preset)
+// name, else { preset, kind, side, prio } where prio is the _pN suffix it carried
+// ('' if none).
+function animParse(name) {
+  const s = String(name || '').trim();
+  const m = s.match(/^(.*)_(p[246])$/);
+  if (m && ANIM_PRESET_INDEX[m[1]]) return { ...ANIM_PRESET_INDEX[m[1]], prio: m[2] };
+  return ANIM_PRESET_INDEX[s] ? { ...ANIM_PRESET_INDEX[s], prio: '' } : null;
+}
+// Export name: a preset name gets the outfit's priority suffix. A suffix the user
+// typed by hand is kept as is, and custom animations are never touched.
+function animExportName(name, prio) {
+  const a = animParse(name);
+  if (!a || a.prio) return name;
+  return `${name.trim()}_${ANIM_PRIORITIES.includes(prio) ? prio : ANIM_PRIORITY_DEFAULT}`;
+}
+
 // Particle defaults, per layer (0 Principal, 1 Sub 1, 2 Sub 2). Glow is in UI units
 // (x100), size in meters, gravity is the z component of accel.
 //
@@ -454,6 +533,7 @@ const DEFAULT_SUBLAYER = () => ({
 const DEFAULT_OUTFIT = () => ({
   gender: 'Auto',
   animations_enabled: null,
+  anim_priority: ANIM_PRIORITY_DEFAULT,
   skelfix_change: null,
   skelfix_reload: null,
   nudity_permission: null,

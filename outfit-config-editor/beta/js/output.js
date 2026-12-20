@@ -115,10 +115,13 @@ function serializeSettingsBlock(key, d, opts) {
   if (enabled.length) {
     const sv = (v, fb) => v || fb || '';
     const nv = (v, fb) => (v === '' || isNaN(+v)) ? Number(fb ?? 1.0).toFixed(1) : Number(v).toFixed(1);
+    // Preset animations the user picked get the outfit's priority suffix (_p2/_p4/_p6).
+    // The HUD defaults (empty field) go out untouched.
+    const av = (v, fb) => v ? animExportName(v, d.anim_priority) : (fb || '');
     enabled.forEach(p => {
       const bp  = d.bodyparts[p];
       const def = BP_DEFAULTS[p] || {};
-      lines.push(`    "${p}": { "normal": "${sv(bp.normal, def.normal)}", "underwear": "${sv(bp.underwear, def.underwear)}", "wear_anim": "${sv(bp.wear_anim, def.wear_anim)}", "wear_time": ${nv(bp.wear_time, def.wear_time)}, "remove_anim": "${sv(bp.remove_anim, def.remove_anim)}", "remove_time": ${nv(bp.remove_time, def.remove_time)} },`);
+      lines.push(`    "${p}": { "normal": "${sv(bp.normal, def.normal)}", "underwear": "${sv(bp.underwear, def.underwear)}", "wear_anim": "${av(bp.wear_anim, def.wear_anim)}", "wear_time": ${nv(bp.wear_time, def.wear_time)}, "remove_anim": "${av(bp.remove_anim, def.remove_anim)}", "remove_time": ${nv(bp.remove_time, def.remove_time)} },`);
     });
     lines.push('');
   }
@@ -238,7 +241,7 @@ function parseSingleBlockToData(text) {
 
 function applyCategories(dst, src, cats) {
   cats.forEach(cat => {
-    if (cat === 'bodyparts') { dst.bodyparts = JSON.parse(JSON.stringify(src.bodyparts)); return; }
+    if (cat === 'bodyparts') { dst.bodyparts = JSON.parse(JSON.stringify(src.bodyparts)); dst.anim_priority = src.anim_priority; return; }
     (PASTE_CATEGORY_FIELDS[cat] || []).forEach(f => { dst[f] = src[f]; });
     // Sub 1/Sub 2's own extra params (pattern, accel, count...) live in subLayers,
     // not in a flat field PASTE_CATEGORY_FIELDS can list - copy it alongside subparticles.

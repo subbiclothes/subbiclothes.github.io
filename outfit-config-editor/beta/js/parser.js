@@ -232,6 +232,19 @@ function parseSettingsBlock(obj, d) {
       remove_time: parseFloat(obj[bpKey].remove_time || '')
     };
   });
+  // Preset animations come in as wear_hat_p4 etc. Keep the plain name in the field
+  // and move the suffix to the outfit's priority selector (first one found wins).
+  let animPrio = '';
+  BODY_PARTS.forEach(p => {
+    const bp = d.bodyparts[p];
+    ['wear_anim', 'remove_anim'].forEach(k => {
+      const a = animParse(bp[k]);
+      if (!a || !a.prio) return;
+      if (!animPrio) animPrio = a.prio;
+      if (a.prio === animPrio) bp[k] = bp[k].trim().slice(0, -('_' + a.prio).length);
+    });
+  });
+  if (animPrio) d.anim_priority = animPrio;
 
   if (obj.particles_enabled !== undefined) d.particles_enabled = obj.particles_enabled;
   if (obj.particles_texture)               d.particles_texture = obj.particles_texture;
