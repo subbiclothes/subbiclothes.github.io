@@ -21,7 +21,7 @@
       privacy:   'Privacy',
 
       footer_contact: 'Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.',
-      footer_version: 'Latest release: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: Early access',
+      footer_version: 'Recommended: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: coming soon &nbsp;·&nbsp; 3.3D: legacy',
     },
     es: {
       home:      'Inicio',
@@ -34,7 +34,7 @@
       discord:   'Discord',
       privacy:   'Privacidad',
       footer_contact: '¿Preguntas? Escribe a <strong>Souwind</strong> o <strong>Aratx</strong> en Second Life, o únete al <a href="/r/discord">Discord</a>.',
-      footer_version: 'Última versión: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: acceso anticipado',
+      footer_version: 'Recomendada: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: próximamente &nbsp;·&nbsp; 3.3D: legacy',
     }
   };
 
@@ -101,7 +101,7 @@
     <div class="footer-left">
       <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
       <p data-si-html="footer_contact">Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.</p>
-      <p class="footer-version" data-si-html="footer_version">Latest release: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: Early access</p>
+      <p class="footer-version" data-si-html="footer_version">Recommended: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: coming soon &nbsp;·&nbsp; 3.3D: legacy</p>
     </div>
     <nav class="footer-nav">
       <a href="/r/mp"                data-si="mp">Marketplace</a>

@@ -131,6 +131,12 @@
     .card.changelog .card-title { color: #00c4d4; }
     .card.changelog .card-arrow { color: #00c4d4; }
     .card.changelog:hover { border-color: #00c4d4; box-shadow: 0 8px 32px rgba(0,196,212,0.10); }
+    .card.legacy { border-left-color: var(--text-muted); }
+    .card.legacy .card-title, .card.legacy .card-arrow { color: var(--text-muted); }
+    .quickstart { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .quickstart li { font-size: var(--fs-meta); color: var(--text-muted); line-height: 1.55; }
+    .quickstart strong { color: var(--text); }
+    .quickstart code { font-family: 'Share Tech Mono', monospace; color: var(--pink); }
   </style>
 </head>
 <body>
@@ -180,18 +186,31 @@
     </p>
 
     <div class="cards">
-      <a href="https://docs.google.com/document/d/1NDiYi7shHj9DzMIr35uasNOvS0vTzGvx8MglADWJNeI" target="_blank" rel="noopener" class="card">
-        <span class="card-eyebrow"><span data-lc="en">Current release</span><span data-lc="es">Versión actual</span></span>
-        <span class="card-title">Guide 3.3D</span>
-        <span class="card-desc"><span data-lc="en">Complete guide for Subbi Clothes 3.3D - setup, folders, HUD navigation, and advanced features.</span><span data-lc="es">Guía completa para Subbi Clothes 3.3D - configuración, carpetas, navegación del HUD y funciones avanzadas.</span></span>
-        <span class="card-arrow"><span data-lc="en">Open in Google Docs</span><span data-lc="es">Abrir en Google Docs</span> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span>
-      </a>
-      <a href="https://docs.google.com/document/d/1Fa8ZtVqoi6xgJG9C8XQZUvDBL_cDEyN0NZAsW9kPDdg" target="_blank" rel="noopener" class="card wip">
-        <span class="card-eyebrow"><span data-lc="en">In development</span><span data-lc="es">En desarrollo</span></span>
+      <a href="https://docs.google.com/document/d/1Fa8ZtVqoi6xgJG9C8XQZUvDBL_cDEyN0NZAsW9kPDdg" target="_blank" rel="noopener" class="card">
+        <span class="card-eyebrow"><span data-lc="en">Recommended - Subbi Clothes 4</span><span data-lc="es">Recomendada - Subbi Clothes 4</span></span>
         <span class="card-title">Guide 4.0 <span class="wip-tag">(WIP)</span></span>
-        <span class="card-desc"><span data-lc="en">Newer, improved version of the guide - rewritten for the upcoming 4.0 release. More detailed, better organized, and actively updated. Work in progress.</span><span data-lc="es">Versión más reciente y mejorada de la guía - reescrita para la próxima versión 4.0. Más detallada, mejor organizada y en actualización activa. Trabajo en progreso.</span></span>
+        <span class="card-desc"><span data-lc="en">The guide for Subbi Clothes 4 (DEV-4.0a), the developer-recommended version. Work in progress, actively updated.</span><span data-lc="es">La guía de Subbi Clothes 4 (DEV-4.0a), la versión recomendada por el desarrollador. En progreso y en actualización activa.</span></span>
         <span class="card-arrow"><span data-lc="en">Open in Google Docs</span><span data-lc="es">Abrir en Google Docs</span> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span>
       </a>
+      <a href="https://docs.google.com/document/d/1NDiYi7shHj9DzMIr35uasNOvS0vTzGvx8MglADWJNeI" target="_blank" rel="noopener" class="card legacy">
+        <span class="card-eyebrow"><span data-lc="en">Legacy</span><span data-lc="es">Legacy</span></span>
+        <span class="card-title">Guide 3.3D</span>
+        <span class="card-desc"><span data-lc="en">Complete guide for the legacy Subbi Clothes 3.3D - setup, folders, HUD navigation, and advanced features.</span><span data-lc="es">Guía completa de la versión legacy Subbi Clothes 3.3D - configuración, carpetas, navegación del HUD y funciones avanzadas.</span></span>
+        <span class="card-arrow"><span data-lc="en">Open in Google Docs</span><span data-lc="es">Abrir en Google Docs</span> <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></span>
+      </a>
+    </div>
+
+    <div class="cards-section">
+      <div class="section-divider">
+        <span><span data-lc="en">Quick start</span><span data-lc="es">Inicio rápido</span></span>
+      </div>
+      <ol class="quickstart">
+        <li><span data-lc="en">Make sure your viewer has <strong>RLV (RLVa)</strong> enabled - Firestorm: <em>Preferences &gt; Firestorm &gt; Extras &gt; Allow Remote Scripted Viewer Controls (RLVa)</em>, then restart the viewer.</span><span data-lc="es">Asegúrate de que tu visor tiene <strong>RLV (RLVa)</strong> activado - Firestorm: <em>Preferences &gt; Firestorm &gt; Extras &gt; Allow Remote Scripted Viewer Controls (RLVa)</em>, y reinicia el visor.</span></li>
+        <li><span data-lc="en">Open the <strong>Unpacker</strong> from your Marketplace delivery. Use <strong>Subbi Clothes 4 DEV-4.0</strong> with its Clicker <strong>2.1a (For DEV-4)</strong>.</span><span data-lc="es">Abre el <strong>Unpacker</strong> de tu entrega del Marketplace. Usa <strong>Subbi Clothes 4 DEV-4.0</strong> con su Clicker <strong>2.1a (For DEV-4)</strong>.</span></li>
+        <li><span data-lc="en">Rez or wear <strong>SC Semi Automatic Folders v4 (SAF)</strong>, touch it and accept everything: it builds <code>~Subbi_Clothes</code> inside <code>#RLV</code>.</span><span data-lc="es">Rezzea o ponte <strong>SC Semi Automatic Folders v4 (SAF)</strong>, tócalo y acepta todo: crea <code>~Subbi_Clothes</code> dentro de <code>#RLV</code>.</span></li>
+        <li><span data-lc="en">Put your avatar in <code>~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code> using links: body, head, skin, shape and hair in <code>+Avatar</code>; clothes in each body part's <code>Dressed</code> / <code>Underwear</code> / <code>Bits</code> folders.</span><span data-lc="es">Coloca tu avatar en <code>~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code> usando links: cuerpo, cabeza, piel, shape y pelo en <code>+Avatar</code>; la ropa en las carpetas <code>Dressed</code> / <code>Underwear</code> / <code>Bits</code> de cada parte del cuerpo.</span></li>
+        <li><span data-lc="en">Add the HUD and the Clicker (usually on the chest), touch the HUD, press <strong>START</strong> and pick your group and outfit.</span><span data-lc="es">Añade el HUD y el Clicker (normalmente en el pecho), toca el HUD, pulsa <strong>START</strong> y elige tu grupo y outfit.</span></li>
+      </ol>
     </div>
 
     <div class="cards-section">
@@ -215,7 +234,7 @@
     <div class="footer-left">
       <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
       <p data-si-html="footer_contact">Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.</p>
-      <p class="footer-version" data-si-html="footer_version">Latest release: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: Early access</p>
+      <p class="footer-version" data-si-html="footer_version">Recommended: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: coming soon &nbsp;·&nbsp; 3.3D: legacy</p>
     </div>
     <nav class="footer-nav">
       <a href="/r/mp"                data-si="mp">Marketplace</a>

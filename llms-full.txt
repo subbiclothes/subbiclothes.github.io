@@ -20,38 +20,48 @@ permission system (Public/Friends/Group/Whitelist) governs who can manage your l
 submission dynamics, and the owner always keeps ultimate control over their own HUD.
 
 Works with any mesh body and any avatar type - not locked to a specific body brand or system.
-Requires a viewer with RLVa support (Firestorm 7.2+ strongly recommended; also compatible:
-Alchemy, Aperture, Restrained Love Viewer, Kokua, Catznip, Genesis, Singularity, Lumiya; NOT
-compatible: Second Life's Official Viewer, Black Dragon).
+On bodies with active deformers (e.g. Kemono, non-humanoid avatars) some dress/undress
+animations can sit slightly off; everything else works the same.
+Requires an up-to-date viewer with RLV (RLVa) support and RLV enabled. Firestorm 7.2+ is
+strongly recommended. Any up-to-date RLV viewer works; Alchemy has a few known viewer-side
+issues but the HUD can still work there. Outdated viewers and builds from the first PBR release
+(around the 7.1 era) often have bugs that stop the HUD from working. NOT compatible: the
+official Second Life viewer and Black Dragon (neither supports RLV).
 
-Licensing: the HUD is Copy and partially Modify (sounds, animations, and some content on the
-HUD/Clicker are customizable; the scripts themselves are not modifiable). It is not Transfer.
+Licensing: the HUD and the Clicker are Copy and Modify, not Transfer (sounds, animations and
+some content are customizable; the scripts themselves are not editable). Sales are final: no
+refunds. Updates are always free.
 
-Pricing: base price 850L$ (as of July 2026, occasionally on sale), on the Second Life
-Marketplace. Discord discounts: "Visitor" role for ≥1 month with some participation → 10% off;
+Pricing: 850L$ (occasional holiday discounts), on the Second Life Marketplace. Discord discounts: "Visitor" role for ≥1 month with some participation → 10% off;
 "Wishlisted" role (granted by the creator on genuine interest) for ≥1 week → 15% off. Seasonal
-discounts around Christmas and the product's anniversary. A demo version exists (not always kept
-fully up to date); live demonstrations can be arranged on request. There is a public Second Life
+discounts around Christmas and the product's anniversary. A demo version exists but is outdated and not
+recommended, since it no longer reflects the current HUD; live demonstrations can be arranged
+on request. There is a public Second Life
 group, searchable in-world, automatically invited on purchase or requestable via chat command.
 
-## Versions currently shipping
+## Versions
 
-- **3.3D** - current stable release, sold on the Marketplace.
-- **4.0 DEV** - Early access, publicly available (launched 2026-07-09) as a parallel track
-  alongside 3.3D, not a replacement for it. Still officially in development. The same
-  Marketplace pack that used to include 3.3D + an earlier DEV build now includes 3.3D + 4.0 DEV.
-  Comes with the new SC4 box edition: SAF v4, an in-world OCE (Outfit Config Editor) shortcut
-  object that links to the web tool, and BOM Creator v3.
-- **DEV-4.1** - work in progress, not yet released. Do not describe anything from it as shipping
-  or confirmed; treat it as roadmap only.
+- **Subbi Clothes 4 - DEV-4.0a**: the current, developer-recommended version.
+- **DEV-5.x**: in development and coming soon (a new version of Subbi Clothes 4). Do not
+  describe 5.x features as available until it is released.
+- **3.3D** (Subbi Clothes 3): legacy, no longer supported.
 
-Request a redelivery of the latest available version any time with `/55 redelivery`.
+The Marketplace delivers a single **Unpacker** object. Its current contents: the notecards
+"!What version use??" and "IMPORTANT NOTES", "SC BOM Creator v3 (BC3)", "SC Outfit Config
+Editor (OCE)", "SC Semi Automatic Folders v4 (SAF)", "Subbi Clothes 4 DEV-4.0", "Subbi Clothes
+Clicker 2.1a (For DEV-4)", and the legacy "Subbi Clothes 3.3D" with "Subbi Clothes Clicker 1.9
+(For 3.3D)". Always wear the Clicker made for your HUD version; the HUD warns on a mismatch.
+
+Updates are always free and the HUD checks for them by itself. Redelivery: from the Marketplace
+order history, through CasperVend, or with the HUD's redelivery chat command (see
+https://subbiclothes.com/commands-guide/).
 
 ## Setup
 
 1. Unpack the HUD.
 2. Create your folder structure with SAF (Semi-Automatic Folders, currently v4) - an in-world
-   helper object. Rez or attach it and touch it to start. It builds most of the required
+   helper object. Rez or wear it and touch it to start. It creates the folder
+   `#RLV/~Subbi_Clothes/` (the tilde is expected; the HUD works with it as is). It builds most of the required
    structure automatically (14 folders) but does not create every possible folder, only the ones
    considered essential; more advanced folders can be added manually, or via the follow-up
    commands SAF v4 itself offers right after finishing:
@@ -60,8 +70,10 @@ Request a redelivery of the latest available version any time with `/55 redelive
      bodypart folder, e.g. Torso).
    SAF's own leftover/trash objects are universal textures, not physical objects - lower impact
    if a user forgets to delete them.
-3. Upload your avatar/clothes into the structure (Firestorm recommended).
-4. Attach the HUD and start using it.
+3. Upload your avatar/clothes into `~Subbi_Clothes/<Group>/<Outfit>/` using links (Firestorm
+   recommended): body, head, skin, shape and hair go in `+Avatar`; clothes go in each body-part
+   folder's Dressed / Underwear / Bits folders.
+4. Add the HUD and its Clicker, touch the HUD, press START and pick your group and outfit.
 
 ### Groups/Avatars and Outfits
 
@@ -128,17 +140,15 @@ Feet, Bodysuit. Alongside them, system folders: `+Avatar`, `Accessories`, `HairS
 - **Random Outfit/Avatar**: scope-aware - run globally it picks from everything available, run
   inside a specific group it only picks from that group. Private (`#`) entries are never
   included.
-- **The Clicker**: a separate touchable object (not the HUD attachment itself) that shows your
-  title and particles above your head and opens the same menu as the Mini HUD when touched. It
-  also includes an auto-alpha system: applies an alpha layer over your body if you don't have one
-  equipped, useful during avatar changes.
+- **The Clicker**: a separate attachment worn on the body (usually the chest; neck or head also
+  work), not the HUD itself. It shows your title and particles above your head and lets others
+  open your menu by touching you. It is optional but highly recommended: without it there is no
+  touch menu for others, no title, no particles and no auto alpha.
 - **HUD buttons**: quick access to the most-used functions (public permission toggles, quick
   actions like a PG-Safe+ trigger, Accessories, a Stop button that cancels someone else's current
   interaction with your HUD). The full menu adds per-category permissions and options like
   **Lock Avatar** - keeps your current avatar from being replaced when switching outfits/groups,
-  handy for trying clothes on a different avatar. (DEV-4.1, WIP, is developing an expanded,
-  experimental Lock Avatar system alongside a new Lock Clothes option - not yet shipped, don't
-  present those as more than roadmap.)
+  handy for trying clothes on a different avatar.
 - **Replace Clothes**: as of DEV-4.0, fully redesigned and integrated organically into the
   system - no longer experimental (older documentation describing it as experimental is
   outdated).
@@ -179,10 +189,7 @@ These are commonly confused; they are not the same thing:
 
 PG-Safe+ is an automatic or manual safety system. Depending on the configured mode it can
 re-dress you, swap you to a pre-set safe avatar, or send you back to a safe location, and can
-lock down public access. Confirmed modes still in effect: DressMe, Replace, BackHome, B.N (these
-carry over unchanged from older documentation). Two additional modes/triggers, "Safe Sit" and
-"Safe Foes", are under evaluation but are **not official** - do not present them as confirmed
-features anywhere public.
+lock down public access. Modes: DressMe, Replace, BackHome, B.N (Block Nudity).
 
 Safe/Dangerous Regions lists you configure take **priority** over the general Safe Rating
 (region G/M/A). Even so, PG-Safe+ still triggers via Safe-Away (disableable) or if manually
@@ -197,9 +204,8 @@ opening menus.
 
 - `/55` - Owner only (or an object owned by the owner, message prefixed with `sc:`). Standard
   user commands, basic and advanced functions.
-- `/65` - VIP/Masters: the owner, an actively-granted admin, anyone on the Masterlist, or anyone
-  whose access category has the `Adv.Commands` permission enabled. Broadly equivalent in power
-  to `/55`.
+- `/65` - Masters: anyone on the Masterlist, or an actively-granted admin. Broadly equivalent in
+  power to `/55`.
 - `/45` - External/remote: anyone, only if "Remote Access" is enabled and their access category
   has the `Remote` permission enabled. The message must be prefixed with the owner's legacy name
   (e.g. `Jane Doe wear.outfit MyLook`).
@@ -215,7 +221,7 @@ without needing a value; the rest need `=on`/`=off` explicitly. `remote` control
 in that category can use the `/45` external channel; `random` controls access to Random
 Outfit/Avatar.
 
-### Command reference (DEV-4.1 tables, most current available; WIP/not fully complete)
+### Command reference (summary - the Commands Guide at https://subbiclothes.com/commands-guide/ is authoritative)
 
 | Category | Command | Description |
 |---|---|---|
@@ -241,7 +247,6 @@ Outfit/Avatar.
 | Hair | `hair.menu` | Open hairstyle menu |
 | Clothing (bodyparts) | `<part>++` / `<part>--` | Cycle state (dressed → underwear → undressed) |
 | Clothing (bodyparts) | `<part>.set <state>` | Set state directly (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit) |
-| Clothing (bodyparts) | `clothes.lock` / `.hardlock` / `.unlock [part]` | Lock/unlock clothing (see note below - roleplay feature, not a real restriction) |
 | Lists | `+<list> <name>` / `-<list> <name>` / `=<list>` | Add/remove/view a list (wl/whitelist/wlist, bl/blacklist/blist, twl, tbl, sreg, dreg, m/masters) |
 | Config | `settings.<opt>=<val>` / `stg.` / `set.` | General settings |
 | Config | `access.<opt>` / `perm.<opt>` | Permissions and access |
@@ -265,22 +270,7 @@ Outfit/Avatar.
 | Utility | `sc.stop` / `sc stop` | Stop active interactions |
 | Utility | `cls` / `clear` / `scls [-s\|-m]` | Clear chat |
 | Utility | `alpha` | Toggle alpha view |
-| Utility | `scfind [-v]` | Broadcast search (see SCFind note below) |
 | Admin | `admin.eject` | Revoke an active admin's control |
-
-Notes on specific commands:
-
-- **`clothes.lock` / `.hardlock` / `.unlock`**: currently a WIP feature, roleplay/submission-
-  themed - not a technical lock against third parties. `clothes.lock [part]`: anyone who isn't
-  the owner/master sees the option greyed out as `[LOCKED]` and it does nothing if touched; the
-  owner can still interact with that part normally. `clothes.hardlock [part]`: same lock effect,
-  but also applied to the owner themself - though the owner can disable it any time via a direct
-  button, so it isn't a real restriction, just a roleplay affordance.
-- **`scfind [-v]`**: WIP, in active development for the DEV-4.1 line. Broadcasts a message to the
-  whole region/parcel; other Subbi Clothes HUDs with the option enabled respond with
-  `<username> - {gender} - {bio} - {custom message}` (gender, bio, and message are optional; bio
-  only shows if set). Intended for finding people to interact/roleplay with in the region.
-  Redelivery: `/55 redelivery` resends the latest available version.
 
 ## Troubleshooting
 
@@ -358,13 +348,13 @@ more detail in the sections above - this is a fast lookup, not a replacement for
 
 ## Support
 
-Message Souwind or Aratx in Second Life, or join the official Discord server (linked from the
-homepage). Personal support and constant updates are included with the HUD.
+Message Souwind or Aratx in Second Life (direct support in English or Spanish), or join the
+official Discord server (English), linked from the homepage. Bug reports are welcome either way.
+Personal support and free updates are included with the HUD.
 
 ---
 
 *A note on scope: this file intentionally omits the `/75` administration channel's exact command
 syntax (creator/hardcoded-admin-only maintenance and security tooling) - it carries no value for
-end users and isn't meant to be public reference material. It also omits anything still under
-internal evaluation and not yet confirmed as an official feature (e.g. unreleased PG-Safe+ modes,
-or DEV-4.1 roadmap items not yet built) - don't present those as shipping.*
+end users and isn't meant to be public reference material. It also omits roadmap items and features
+still under internal evaluation - don't present anything not listed here as shipping.*

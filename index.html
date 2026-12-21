@@ -22,20 +22,51 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://subbiclothes.com/#software",
-    "name": "Subbi Clothes",
-    "alternateName": "Subbi Clothes RLV Wardrobe HUD",
-    "description": "Subbi Clothes is an RLV wardrobe HUD for Second Life. A complete management and automation system for your Second Life wardrobe. Swap avatars, manage outfits, control who can interact - with animations, sounds, and particles on every change. Works with any body, any avatar.",
-    "applicationCategory": "Game",
-    "operatingSystem": "Second Life",
-    "softwareVersion": "3.3D",
-    "url": "https://subbiclothes.com/",
-    "offers": {
-      "@type": "Offer",
-      "url": "https://marketplace.secondlife.com/p/Subbi-Clothes-Wardrobe-HUD/22234935"
-    },
-    "keywords": "Second Life, RLV, RLVa, wardrobe HUD, outfit manager, avatar swap, avatar switcher, Subbi Clothes, virtual fashion, clothing system, Firestorm, PG-Safe, outfit HUD, Second Life clothes HUD, permission control HUD, BOM tattoos"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://subbiclothes.com/#org",
+        "name": "Subbi Clothes",
+        "alternateName": [
+          "SubbiClothes",
+          "Subbi Clothes HUD"
+        ],
+        "url": "https://subbiclothes.com/",
+        "logo": "https://subbiclothes.com/img/subbiclothes_logo.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Souwind"
+        },
+        "sameAs": [
+          "https://marketplace.secondlife.com/p/Subbi-Clothes-Wardrobe-HUD/22234935",
+          "https://discord.com/invite/STcN46YVxG"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://subbiclothes.com/#software",
+        "name": "Subbi Clothes",
+        "alternateName": [
+          "SubbiClothes",
+          "Subbi Clothes RLV Wardrobe HUD"
+        ],
+        "description": "Subbi Clothes is an RLV wardrobe HUD for Second Life: a complete management and automation system to swap avatars, manage outfits, dress and undress each body part, and control who can interact with you - with animations, sounds, and particles on every change. Works with any body and any avatar. Requires a viewer with RLV (RLVa) enabled. 850 L$ on the Second Life Marketplace; Copy and Modify, not Transfer.",
+        "applicationCategory": "Game",
+        "operatingSystem": "Second Life",
+        "softwareVersion": "4.0a",
+        "url": "https://subbiclothes.com/",
+        "publisher": {
+          "@id": "https://subbiclothes.com/#org"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "850",
+          "priceCurrency": "L$",
+          "url": "https://marketplace.secondlife.com/p/Subbi-Clothes-Wardrobe-HUD/22234935"
+        },
+        "keywords": "Second Life, RLV, RLVa, wardrobe HUD, outfit manager, avatar swap, avatar switcher, Subbi Clothes, SubbiClothes, virtual fashion, clothing system, Firestorm, PG-Safe, outfit HUD, Second Life clothes HUD, permission control HUD, BOM tattoos"
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -274,11 +305,11 @@
         <a href="/r/mp" class="btn-primary" style="margin-top:8px;"><i class="fa-solid fa-store"></i> <span data-lc="en">Get it on Marketplace</span><span data-lc="es">Obtenerlo en Marketplace</span></a>
       </div>
       <ul class="included-list">
-        <li><i class="fa-solid fa-check"></i><div><strong>Subbi Clothes HUD</strong><span data-lc="en">The main system</span><span data-lc="es">El sistema principal</span></div></li>
-        <li><i class="fa-solid fa-check"></i><div><strong>Body Clicker</strong><span data-lc="en">For overhead messages and click interaction</span><span data-lc="es">Para mensajes sobre la cabeza e interacción por clic</span></div></li>
-        <li><i class="fa-solid fa-check"></i><div><strong>Extra Clickers</strong><span data-lc="en">For a more immersive experience</span><span data-lc="es">Para una experiencia más inmersiva</span></div></li>
+        <li><i class="fa-solid fa-check"></i><div><strong>Subbi Clothes 4 HUD</strong><span data-lc="en">DEV-4.0a, the main system (3.3D legacy also included)</span><span data-lc="es">DEV-4.0a, el sistema principal (también incluye la 3.3D legacy)</span></div></li>
+        <li><i class="fa-solid fa-check"></i><div><strong>Clicker</strong><span data-lc="en">Touch menu for others, overhead title, particles and auto alpha - optional, highly recommended</span><span data-lc="es">Menú táctil para otros, título, partículas y auto alpha - opcional, muy recomendado</span></div></li>
         <li><i class="fa-solid fa-check"></i><div><strong>SAF v4</strong><span data-lc="en">Semi-Automatic Folders Creator</span><span data-lc="es">Creador Semi-Automático de Carpetas</span></div></li>
-        <li><i class="fa-solid fa-check"></i><div><strong>Outfit Config Editor</strong><span data-lc="en">Free web tool - no install required</span><span data-lc="es">Herramienta web gratuita - sin instalación</span></div></li>
+        <li><i class="fa-solid fa-check"></i><div><strong>BOM Creator v3</strong><span data-lc="en">Creates BOM folders - only if you use BOM layers</span><span data-lc="es">Crea carpetas BOM - solo si usas capas BOM</span></div></li>
+        <li><i class="fa-solid fa-check"></i><div><strong>Outfit Config Editor</strong><span data-lc="en">Free web tool, plus an in-world shortcut</span><span data-lc="es">Herramienta web gratuita, más un acceso directo in-world</span></div></li>
         <li><i class="fa-solid fa-check"></i><div><strong><span data-lc="en">Guide &amp; personal support</span><span data-lc="es">Guía y soporte personal</span></strong><span data-lc="en">Message Souwind or Aratx in SL</span><span data-lc="es">Escribe a Souwind o Aratx en SL</span></div></li>
       </ul>
     </div>
@@ -334,11 +365,11 @@
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Does it work with my body / avatar?</span><span data-lc="es">¿Funciona con mi cuerpo / avatar?</span></summary>
-          <p><span data-lc="en">Yes. Subbi Clothes works with any mesh body, any avatar type, and any clothing - including BOM layers and alpha fixes. It is not locked to any specific body brand or system.</span><span data-lc="es">Sí. Subbi Clothes funciona con cualquier cuerpo mesh, cualquier tipo de avatar y cualquier ropa - incluidas capas BOM y alpha fixes. No está vinculado a ninguna marca de cuerpo o sistema específico.</span></p>
+          <p><span data-lc="en">Yes. Subbi Clothes works with any mesh body, any avatar type, and any clothing - including BOM layers and alpha fixes. It is not locked to any specific body brand or system. On bodies with active deformers (Kemono, non-humanoid avatars...) some dress and undress animations can look slightly off; everything else works the same.</span><span data-lc="es">Sí. Subbi Clothes funciona con cualquier cuerpo mesh, cualquier tipo de avatar y cualquier ropa - incluidas capas BOM y alpha fixes. No está vinculado a ninguna marca de cuerpo o sistema. En cuerpos con deformers activos (Kemono, avatares no humanoides...) algunas animaciones de vestir y desvestir pueden encajar un poco mal; todo lo demás funciona igual.</span></p>
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Is RLV required?</span><span data-lc="es">¿Es obligatorio RLV?</span></summary>
-          <p><span data-lc="en">Yes. Subbi Clothes is an RLV HUD and requires a viewer with RLVa support - Firestorm 7.2 or higher is strongly recommended. You also need to have RLV enabled in your viewer settings.</span><span data-lc="es">Sí. Subbi Clothes es un HUD RLV y requiere un visor con soporte RLVa - se recomienda Firestorm 7.2 o superior. También necesitas tener RLV activado en los ajustes de tu visor.</span></p>
+          <p><span data-lc="en">Yes. Subbi Clothes is an RLV HUD: it needs an up-to-date viewer with RLV (RLVa) support, with RLV enabled in the viewer settings. Firestorm 7.2 or higher is strongly recommended. The official Second Life viewer and Black Dragon do not support RLV.</span><span data-lc="es">Sí. Subbi Clothes es un HUD RLV: necesita un visor actualizado con soporte RLV (RLVa) y con RLV activado en los ajustes. Se recomienda Firestorm 7.2 o superior. El visor oficial de Second Life y Black Dragon no soportan RLV.</span></p>
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Do I need scripting knowledge?</span><span data-lc="es">¿Necesito conocimientos de scripting?</span></summary>
@@ -346,7 +377,7 @@
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Is it Copy, Modify, or Transfer?</span><span data-lc="es">¿Es Copy, Mod o Transfer?</span></summary>
-          <p><span data-lc="en">Copy and partially Modify - you can customize sounds, animations, and some content, but the scripts themselves aren't modifiable. It is not Transfer.</span><span data-lc="es">Copy y parcialmente Mod - puedes personalizar sonidos, animaciones y algo de contenido, pero los scripts en sí no son modificables. No es Transfer.</span></p>
+          <p><span data-lc="en">The HUD and the Clicker are Copy and Modify, not Transfer. You can customize sounds, animations, and some content; the scripts themselves are not editable.</span><span data-lc="es">El HUD y el Clicker son Copy y Modify, no Transfer. Puedes personalizar sonidos, animaciones y algo de contenido; los scripts en sí no se pueden editar.</span></p>
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Can others interact with my HUD?</span><span data-lc="es">¿Pueden otros interactuar con mi HUD?</span></summary>
@@ -354,11 +385,11 @@
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">What version is current?</span><span data-lc="es">¿Cuál es la versión actual?</span></summary>
-          <p><span data-lc="en">The latest public release is <strong>v3.3D</strong>. A new major version (<strong>4.0 DEV</strong>) is now available as <strong>Early access</strong> - still officially in development, but it's the <strong>developer-recommended</strong> branch going forward. Owners can request redelivery via <code>/55 redelivery</code> in-world. See the full <a href="/stable-vs-dev/">Stable vs DEV comparison</a> for what's different.</span><span data-lc="es">La última versión pública es <strong>v3.3D</strong>. Una nueva versión mayor (<strong>4.0 DEV</strong>) ya está disponible en <strong>acceso anticipado</strong> - sigue oficialmente en desarrollo, pero es la rama <strong>recomendada por el desarrollador</strong> de cara al futuro. Los propietarios pueden solicitar reenvío con <code>/55 redelivery</code> en el mundo. Consulta la <a href="/stable-vs-dev/">comparativa completa Stable vs DEV</a> para ver las diferencias.</span></p>
+          <p><span data-lc="en">The developer-recommended version is <strong>Subbi Clothes 4 DEV-4.0a</strong>. <strong>DEV-5.x</strong> is in development and coming soon. <strong>3.3D</strong> (Subbi Clothes 3) is the legacy version and no longer receives support. Updates are always free: the HUD checks for them by itself, and you can request a redelivery from the Marketplace, CasperVend, or a HUD chat command. See <a href="/stable-vs-dev/">Stable vs DEV</a> for what changed.</span><span data-lc="es">La versión recomendada por el desarrollador es <strong>Subbi Clothes 4 DEV-4.0a</strong>. <strong>DEV-5.x</strong> está en desarrollo y llegará pronto. <strong>3.3D</strong> (Subbi Clothes 3) es la versión legacy y ya no recibe soporte. Las actualizaciones son siempre gratuitas: el HUD las busca solo, y puedes pedir un reenvío desde el Marketplace, CasperVend o con un comando de chat del HUD. Consulta <a href="/stable-vs-dev/">Stable vs DEV</a> para ver los cambios.</span></p>
         </details>
         <details class="faq-item">
           <summary><span data-lc="en">Where do I get help?</span><span data-lc="es">¿Dónde obtengo ayuda?</span></summary>
-          <p><span data-lc="en">Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life. Personal support and constant updates are included.</span><span data-lc="es">Escribe a <strong>Souwind</strong> o <strong>Aratx</strong> en Second Life. El soporte personal y las actualizaciones constantes están incluidos.</span></p>
+          <p><span data-lc="en">Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life (English or Spanish), or ask on the official <a href="/r/discord">Discord</a> (English). Bug reports are welcome either way. Personal support and free updates are included.</span><span data-lc="es">Escribe a <strong>Souwind</strong> o <strong>Aratx</strong> en Second Life (inglés o español), o pregunta en el <a href="/r/discord">Discord</a> oficial (inglés). Los reportes de bugs son bienvenidos por cualquiera de las dos vías. El soporte personal y las actualizaciones gratuitas están incluidos.</span></p>
         </details>
       </div>
       <p class="faq-more"><a href="/faq/"><span data-lc="en">See the full FAQ</span><span data-lc="es">Ver el FAQ completo</span> <i class="fa-solid fa-arrow-right"></i></a></p>
@@ -372,7 +403,7 @@
     <div class="footer-left">
       <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
       <p data-si-html="footer_contact">Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.</p>
-      <p class="footer-version" data-si-html="footer_version">Latest release: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: Early access</p>
+      <p class="footer-version" data-si-html="footer_version">Recommended: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: coming soon &nbsp;·&nbsp; 3.3D: legacy</p>
     </div>
     <nav class="footer-nav">
       <a href="/r/mp"                data-si="mp">Marketplace</a>
