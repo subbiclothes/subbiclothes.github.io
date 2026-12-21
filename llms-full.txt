@@ -272,6 +272,34 @@ Outfit/Avatar.
 | Utility | `alpha` | Toggle alpha view |
 | Admin | `admin.eject` | Revoke an active admin's control |
 
+## Quick answers to common questions
+
+- **3.3D or DEV?** DEV. 3.3D is a final release (the last of Subbi Clothes 3). DEV builds are early
+  snapshots of what will become the first full release of Subbi Clothes 4, with many additions,
+  improvements and fixes. Unless a DEV build is marked unstable, it is always recommended over
+  3.3D - even an older DEV build is a better choice than 3.3D.
+- **How long does setup take?** On average 5-10 minutes using SAF, the tutorial videos and the
+  guide. No scripting knowledge is needed.
+- **Only my partner should change/undress me.** Turn Public Access off (and Friends/Group), add
+  the partner to the Whitelist and choose what whitelisted people can do. For more control,
+  including chat commands, add them as a Master instead - Masters has no dom/sub meaning, it just
+  unlocks more functions.
+- **Can I use it only for myself?** Yes: turn Public Access off; every feature still works.
+- **Is it a submission system or a collar?** No. Despite the name, it is built around its wearer;
+  it can be used for light dom/sub play, but almost all functions are for the user. An RLV collar
+  can be worn alongside it with no known conflicts.
+- **Does it need BOM or a recent body?** No. BOM is optional and any body works.
+- **"RLV error" from the HUD** = the viewer doesn't support RLV or has it disabled.
+- **"No outfits / empty folder" from the HUD** = folders not set up yet, or an avatar not fully in
+  place: every outfit must be in `#RLV/~Subbi_Clothes/<Group>/<Outfit>/`.
+- **Moving to a new HUD version**: folders stay where they are; outfit configurations live in the
+  HUD's OCE notecard (re-export from the web OCE, which auto-saves); from DEV-5.x, settings,
+  permissions and lists move with Settings > Memory > Export / Import (SC1 and SCL1 lines,
+  editable in the Settings Editor at https://subbiclothes.com/settings-editor/).
+- **Why Subbi Clothes?** It runs 100% inside Second Life with no external servers, and is built
+  around complete avatars and outfits with advanced management of individual items - not a simple
+  wear/remove manager - plus utility and visual features that enrich the whole SL experience.
+
 ## Troubleshooting
 
 - **HUD not responding / won't dress**: confirm RLVa is actually enabled in your viewer, then
