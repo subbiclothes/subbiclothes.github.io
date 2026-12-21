@@ -178,7 +178,7 @@
           <div class="info-grid">
             <div class="info-card blue"><i class="fa-solid fa-desktop"></i> <strong>Recommended Viewer</strong>Firestorm 7.2 or higher, or any viewer with RLVa support. The official Second Life viewer does not support RLV.</div>
             <div class="info-card teal"><i class="fa-solid fa-shield-halved"></i> <strong>RLV Toggle</strong>Firestorm: Avatar → Avatar Health → Allow Remote Scripted Viewer Controls (RLVa). Restart the viewer afterwards.</div>
-            <div class="info-card pink"><i class="fa-solid fa-hand-pointer"></i> <strong>The Clicker</strong>Wear the Clicker (the touchable attachment that shows your title and particles) together with the HUD. The HUD needs Clicker v3.0 or newer.</div>
+            <div class="info-card pink"><i class="fa-solid fa-hand-pointer"></i> <strong>The Clicker</strong>Optional but highly recommended: the attachment (usually on the chest) that lets others open your menu by touch and shows your title and particles. Always use the Clicker from the same box as your HUD - the HUD warns you if they don't match.</div>
             <div class="info-card green"><i class="fa-solid fa-comments"></i> <strong>Need Help?</strong>Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Official Discord Server</a>.</div>
           </div>
 
@@ -224,7 +224,7 @@
               <div class="step-body">
                 <h4>Move everything into your Group / Outfit</h4>
                 <p>Move the body-part folders, <code>+Avatar</code> and <code>Accessories</code> inside <code>Group/Outfit/</code> and rename the group and outfit to whatever you like. Keep an untouched copy as a template for future avatars.</p>
-                <div class="code-block">#RLV/Subbi_Clothes/
+                <div class="code-block">#RLV/~Subbi_Clothes/
   Legacy Perky/        ← Group
     Neko Maid/         ← Outfit
       +Avatar/
@@ -234,9 +234,9 @@
             </div>
           </div>
 
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>The HUD reads the folder <code>#RLV/Subbi_Clothes/</code> - that exact name, directly inside <code>#RLV</code>. Folder names are matched exactly, so keep the system folder names spelled as shown in this guide.</p>
+          <div class="callout">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>SAF names the main folder <code>~Subbi_Clothes</code>, with a tilde - that's expected, keep it as it is. Inside it, keep the system folder names spelled exactly as shown in this guide.</p>
           </div>
         </div>
 
@@ -263,7 +263,7 @@
             </div>
             <div class="step-item">
               <div class="step-num blue">3</div>
-              <div class="step-body"><h4>Locate both folders</h4><p>First window → <code>#RLV/Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code>. Second window → <strong>Current Outfit</strong>.</p></div>
+              <div class="step-body"><h4>Locate both folders</h4><p>First window → <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code>. Second window → <strong>Current Outfit</strong>.</p></div>
             </div>
             <div class="step-item">
               <div class="step-num blue">4</div>
@@ -278,7 +278,7 @@
           <div class="steps-list">
             <div class="step-item">
               <div class="step-num green">1</div>
-              <div class="step-body"><h4>Press START</h4><p>The HUD lists the groups it finds in <code>#RLV/Subbi_Clothes/</code>. If there are none, it shows <em>"No avatars detected"</em>.</p></div>
+              <div class="step-body"><h4>Press START</h4><p>The HUD lists the groups it finds in <code>#RLV/~Subbi_Clothes/</code>. If there are none, it shows <em>"No avatars detected"</em>.</p></div>
             </div>
             <div class="step-item">
               <div class="step-num green">2</div>
@@ -302,11 +302,11 @@
           <i class="fa-solid fa-folder-tree"></i>
           <h2>Folder Structure</h2>
         </div>
-        <p class="section-intro">Everything Subbi Clothes does is driven by your <code>#RLV/Subbi_Clothes/</code> folders. This section is the complete reference.</p>
+        <p class="section-intro">Everything Subbi Clothes does is driven by your <code>#RLV/~Subbi_Clothes/</code> folders. This section is the complete reference.</p>
 
         <div class="guide-card">
           <h3 id="folder-tree"><i class="fa-solid fa-sitemap"></i> Full Tree</h3>
-          <div class="code-block">#RLV/Subbi_Clothes/
+          <div class="code-block">#RLV/~Subbi_Clothes/
 ├── +Avatar/              ← worn with every outfit (optional)
 ├── Accessories/          ← available to every outfit (optional)
 ├── Hairstyle/  HUDs/  BOM/   (optional, global)
@@ -335,7 +335,7 @@
 
         <div class="guide-card">
           <h3 id="groups"><i class="fa-solid fa-layer-group"></i> Groups and Outfits</h3>
-          <p>Inside <code>Subbi_Clothes</code> you create <strong>Groups</strong> (also called avatar groups or avatars - usually one per body or character type, e.g. "Legacy Perky", "Reborn") and, inside each group, <strong>Outfits</strong> (the individual looks, e.g. "Neko Maid", "Red Demon"). Name them freely.</p>
+          <p>Inside <code>~Subbi_Clothes</code> you create <strong>Groups</strong> (also called avatar groups or avatars - usually one per body or character type, e.g. "Legacy Perky", "Reborn") and, inside each group, <strong>Outfits</strong> (the individual looks, e.g. "Neko Maid", "Red Demon"). Name them freely.</p>
 
           <div class="callout warn">
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -373,7 +373,7 @@
         <div class="guide-card">
           <h3 id="shared-states"><i class="fa-solid fa-share-nodes"></i> Group-Shared States (+Dressed, +Midwear, +Underwear, +Bits)</h3>
           <p>Items that are the same for every outfit of a group (for example, the same genital mesh or the same socks) don't need to be copied into every outfit. Put them in these folders at <strong>group level</strong>, with one sub-folder per body part:</p>
-          <div class="code-block">Subbi_Clothes/&lt;Group&gt;/
+          <div class="code-block">~Subbi_Clothes/&lt;Group&gt;/
   +Bits/
     Crotch/      ← worn whenever Crotch is Naked, in any outfit of the group
     Torso/
@@ -408,9 +408,9 @@
           <table class="guide-table">
             <thead><tr><th>Location</th><th>Scope</th><th>Used by</th></tr></thead>
             <tbody>
-              <tr><td><code>Subbi_Clothes/Accessories/</code></td><td><strong>Global</strong></td><td>Every outfit</td></tr>
-              <tr><td><code>Subbi_Clothes/&lt;Group&gt;/Accessories/</code></td><td><strong>Group</strong></td><td>Every outfit of that group</td></tr>
-              <tr><td><code>Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/Accessories/</code></td><td><strong>Outfit</strong></td><td>Only that outfit</td></tr>
+              <tr><td><code>~Subbi_Clothes/Accessories/</code></td><td><strong>Global</strong></td><td>Every outfit</td></tr>
+              <tr><td><code>~Subbi_Clothes/&lt;Group&gt;/Accessories/</code></td><td><strong>Group</strong></td><td>Every outfit of that group</td></tr>
+              <tr><td><code>~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/Accessories/</code></td><td><strong>Outfit</strong></td><td>Only that outfit</td></tr>
             </tbody>
           </table>
           <table class="guide-table">
@@ -501,7 +501,7 @@ $Hats
         <div class="guide-card">
           <h3 id="bom"><i class="fa-solid fa-layer-group"></i> BOM (Bakes on Mesh)</h3>
           <p>Put each BOM layer (tattoo, skin overlay...) in a numbered folder inside <code>BOM</code>: <code>1</code>, <code>2</code>, <code>3</code>... in the order they should bake. Add a final folder called <code>patcher</code> with an empty universal layer; the HUD wears and removes it automatically to force the bake. BOM is loaded every time the outfit loads or refreshes, in this order: global <code>BOM</code>, then group, then outfit.</p>
-          <div class="code-block">Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/BOM/
+          <div class="code-block">~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/BOM/
   1/        ← first layer
   2/
   3/
@@ -1027,7 +1027,7 @@ $Hats
               <tr><td><strong>ERROR #201</strong></td><td>RLVa is off. Enable it, restart the viewer and re-attach the HUD.</td></tr>
               <tr><td><strong>ERROR #202</strong></td><td>Your Clicker is too old (the HUD needs Clicker v3.0). Wear the Clicker from the same package as your HUD.</td></tr>
               <tr><td><strong>ERROR #203</strong></td><td>The chosen group has no outfit folders inside.</td></tr>
-              <tr><td><strong>No avatars detected / No folders found</strong></td><td>The HUD can't find <code>#RLV/Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;</code>. Check the names and that the folders are inside <code>#RLV</code>.</td></tr>
+              <tr><td><strong>No avatars detected / No folders found</strong></td><td>The HUD can't find <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;</code>. Check the names and that the folders are inside <code>#RLV</code>.</td></tr>
               <tr><td><strong>ERROR #602</strong></td><td>The outfit given to a command (<code>@@...</code>) doesn't exist or is empty.</td></tr>
               <tr><td><strong>ERROR #502</strong></td><td>A new hairstyle couldn't be fully attached - usually too many attachments worn.</td></tr>
               <tr><td><strong>ERROR #701</strong></td><td>An outfit block in the OCE notecard is broken; defaults were loaded. Export it again from OCE.</td></tr>
