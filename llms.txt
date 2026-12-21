@@ -21,4 +21,5 @@
 - Price: 850 L$ on the Second Life Marketplace (occasional holiday discounts). Copy and Modify, not Transfer. Updates are always free; no refunds.
 - Setup in short: SAF v4 builds `#RLV/~Subbi_Clothes/`; put each avatar in `~Subbi_Clothes/<Group>/<Outfit>/` (links, `+Avatar` for body/head/skin/shape/hair, clothes in body-part folders); wear the HUD and its Clicker; touch the HUD and press START.
 - The Clicker is a body attachment (usually on the chest), optional but highly recommended: without it others can't open your menu by touch, and there is no title, particles or auto alpha. Always pair the HUD with the Clicker from the same box.
+- Reviews: 17 five-star reviews on the Second Life Marketplace (as of December 2026). Owners praise easy management of many avatars/outfits once set up, interaction with others, frequent updates, low memory use and the creator's support; the usual caveat is that initial setup takes some effort.
 - Support: message Souwind or Aratx in Second Life (English or Spanish), or join the official Discord server (English), linked in the footer of every page.
