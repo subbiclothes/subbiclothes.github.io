@@ -3,1103 +3,196 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Subbi Clothes - Official Guide (Revised)</title>
-  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-  <meta name="description" content="Revised official guide for Subbi Clothes, the RLV Wardrobe HUD for Second Life: setup, folder structure, HUD, settings, permissions, PG-Safe+, OCE, Clicker and troubleshooting.">
+  <title>Subbi Clothes Guide</title>
+  <meta name="description" content="The official guide for Subbi Clothes, the RLV wardrobe HUD for Second Life: setup, folders, everyday use, sharing, PG-Safe+, per-outfit settings and troubleshooting.">
   <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="../css/header.css">
-  <link rel="stylesheet" href="../css/guide.css">
-  <style>
-    .guide-sidebar { max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: thin; }
-    .guide-content ul.plain { margin: 10px 0 14px 20px; }
-    .guide-content ul.plain li { color: var(--text-muted); margin-bottom: 6px; }
-    .guide-content kbd { font-family: 'Share Tech Mono', monospace; font-size: 13px; background: var(--bg-panel); border: 1px solid var(--border-dim); border-radius: 4px; padding: 1px 6px; color: var(--text); }
-  </style>
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/guide.css">
+  <link rel="stylesheet" href="/official-guide-rev/rev.css">
 </head>
 <body>
-
-  <nav class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="/" class="site-logo">
-        <div class="logo-icon">
-          <img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true">
-        </div>
-        <div class="logo-wordmark">
-          <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
-          <span class="logo-sub">Official Guide</span>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/guide/">Guide</a>
-        <a href="/faq/">FAQ</a>
-        <a href="../outfit-config-editor/">Config Editor</a>
-        <a href="../r/mp" class="nav-cta">Marketplace <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      </div>
-      <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false">
-        <i class="fa-solid fa-bars" id="nav-hamburger-icon"></i>
-      </button>
+<!-- guide:topnav -->
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="site-logo">
+      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-wordmark"><b>SUBBI</b><span class="logo-pink">CLOTHES</span><span class="logo-sub">Subbi Clothes Guide</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/official-guide-rev/">Guide</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/outfit-config-editor/">Config Editor</a>
+      <a href="/r/mp" class="nav-cta">Marketplace <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
     </div>
-    <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
-      <a href="/" onclick="closeMobileNav()">Home</a>
-      <a href="/guide/" onclick="closeMobileNav()">Guide</a>
-      <a href="/faq/" onclick="closeMobileNav()">FAQ</a>
-      <a href="../outfit-config-editor/" onclick="closeMobileNav()">Config Editor</a>
-      <a href="../r/mp" class="nav-cta" onclick="closeMobileNav()">Marketplace <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-    </div>
-  </nav>
-
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
+      <i class="fa-solid fa-bars" id="nav-hamburger-icon" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="/">Home</a>
+    <a href="/official-guide-rev/">Guide</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/outfit-config-editor/">Config Editor</a>
+    <a href="/r/mp" class="nav-cta">Marketplace <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </div>
+</nav>
+<!-- /guide:topnav -->
   <div class="guide-wrap">
-
     <aside class="guide-sidebar">
-      <div class="sidebar-label">Contents</div>
-      <nav class="sidebar-nav" id="sidebar-nav">
-        <a href="#offers">What Subbi Clothes Offers</a>
-        <a href="#setup">Setting Up</a>
-        <a href="#setup-notes" class="sidebar-sub">Requirements</a>
-        <a href="#saf" class="sidebar-sub">SAF v4</a>
-        <a href="#uploading" class="sidebar-sub">Uploading Avatars</a>
-        <a href="#first-start" class="sidebar-sub">First Start</a>
-        <div class="sidebar-divider"></div>
-        <a href="#folders">Folder Structure</a>
-        <a href="#folder-tree" class="sidebar-sub">Full Tree</a>
-        <a href="#groups" class="sidebar-sub">Groups &amp; Outfits</a>
-        <a href="#bodyparts" class="sidebar-sub">Body Parts &amp; States</a>
-        <a href="#shared-states" class="sidebar-sub">Group-Shared States</a>
-        <a href="#folder-reference" class="sidebar-sub">System Folders</a>
-        <a href="#scope" class="sidebar-sub">Scope</a>
-        <a href="#symbols" class="sidebar-sub">Symbols # @ $ * +</a>
-        <a href="#accessories" class="sidebar-sub">Accessories</a>
-        <a href="#hairstyle" class="sidebar-sub">Hairstyle</a>
-        <a href="#huds" class="sidebar-sub">HUDs</a>
-        <a href="#bom" class="sidebar-sub">BOM</a>
-        <div class="sidebar-divider"></div>
-        <a href="#navigation">Daily Use</a>
-        <a href="#opening" class="sidebar-sub">Main Menu</a>
-        <a href="#others-view" class="sidebar-sub">What Others See</a>
-        <a href="#bodypart-menu" class="sidebar-sub">Body Part Menu</a>
-        <a href="#avatars-menu" class="sidebar-sub">Avatars Menu</a>
-        <a href="#mix" class="sidebar-sub">MixOutfits</a>
-        <a href="#stop" class="sidebar-sub">Stop!</a>
-        <div class="sidebar-divider"></div>
-        <a href="#hud">The HUD</a>
-        <a href="#mini-hud" class="sidebar-sub">Mini HUD</a>
-        <a href="#page-one" class="sidebar-sub">Page One</a>
-        <a href="#page-two" class="sidebar-sub">Page Two</a>
-        <div class="sidebar-divider"></div>
-        <a href="#settings">Settings Menu</a>
-        <a href="#access">Access &amp; Permissions</a>
-        <a href="#perm-list" class="sidebar-sub">Permission List</a>
-        <a href="#lists" class="sidebar-sub">Lists</a>
-        <a href="#elevated" class="sidebar-sub">Masters &amp; Admin</a>
-        <a href="#remote" class="sidebar-sub">Remote (/45)</a>
-        <a href="#pg-safe">PG-Safe+</a>
-        <a href="#oce">Outfit Config Editor</a>
-        <a href="#clicker">The Clicker</a>
-        <a href="#animations">Animations &amp; Sounds</a>
-        <a href="#memory">Backup &amp; Updates</a>
-        <a href="#commands">Chat Commands</a>
-        <a href="#troubleshooting">Troubleshooting</a>
-        <div class="sidebar-divider"></div>
-        <a href="/commands-guide/">Commands Guide →</a>
-      </nav>
+<!-- guide:sidebar -->
+<nav class="sidebar-nav" aria-label="Guide chapters">
+<a href="/official-guide-rev/" class="active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Guide home</a>
+<div class="sidebar-label">Start</div>
+<a href="/official-guide-rev/getting-started/"><span class="ch-num">1</span> Getting started</a>
+<a href="/official-guide-rev/folders/"><span class="ch-num">2</span> How folders work</a>
+<div class="sidebar-label">Use</div>
+<a href="/official-guide-rev/everyday/"><span class="ch-num">3</span> Everyday use</a>
+<a href="/official-guide-rev/hud/"><span class="ch-num">4</span> The HUD buttons</a>
+<a href="/official-guide-rev/accessories/"><span class="ch-num">5</span> Accessories, hair &amp; HUDs</a>
+<div class="sidebar-label">Share &amp; protect</div>
+<a href="/official-guide-rev/sharing/"><span class="ch-num">6</span> Sharing &amp; permissions</a>
+<a href="/official-guide-rev/pg-safe/"><span class="ch-num">7</span> PG-Safe+</a>
+<div class="sidebar-label">Customize</div>
+<a href="/official-guide-rev/personalize/"><span class="ch-num">8</span> Clicker, animations &amp; sounds</a>
+<a href="/official-guide-rev/oce/"><span class="ch-num">9</span> Per-outfit settings (OCE)</a>
+<a href="/official-guide-rev/settings/"><span class="ch-num">10</span> Settings reference</a>
+<div class="sidebar-label">Help</div>
+<a href="/official-guide-rev/backup/"><span class="ch-num">11</span> Backup &amp; updates</a>
+<a href="/official-guide-rev/commands/"><span class="ch-num">12</span> Chat commands</a>
+<a href="/official-guide-rev/troubleshooting/"><span class="ch-num">13</span> Troubleshooting</a>
+<div class="sidebar-divider"></div>
+<a href="/commands-guide/">Full commands reference <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+</nav>
+<!-- /guide:sidebar -->
     </aside>
+    <main class="guide-content" id="main">
+<!-- guide:mobilenav -->
+<details class="guide-mobilenav">
+  <summary><i class="fa-solid fa-list" aria-hidden="true"></i> Chapters</summary>
+  <nav class="sidebar-nav" aria-label="Guide chapters">
+<a href="/official-guide-rev/" class="active" aria-current="page"><i class="fa-solid fa-house" aria-hidden="true"></i> Guide home</a>
+<div class="sidebar-label">Start</div>
+<a href="/official-guide-rev/getting-started/"><span class="ch-num">1</span> Getting started</a>
+<a href="/official-guide-rev/folders/"><span class="ch-num">2</span> How folders work</a>
+<div class="sidebar-label">Use</div>
+<a href="/official-guide-rev/everyday/"><span class="ch-num">3</span> Everyday use</a>
+<a href="/official-guide-rev/hud/"><span class="ch-num">4</span> The HUD buttons</a>
+<a href="/official-guide-rev/accessories/"><span class="ch-num">5</span> Accessories, hair &amp; HUDs</a>
+<div class="sidebar-label">Share &amp; protect</div>
+<a href="/official-guide-rev/sharing/"><span class="ch-num">6</span> Sharing &amp; permissions</a>
+<a href="/official-guide-rev/pg-safe/"><span class="ch-num">7</span> PG-Safe+</a>
+<div class="sidebar-label">Customize</div>
+<a href="/official-guide-rev/personalize/"><span class="ch-num">8</span> Clicker, animations &amp; sounds</a>
+<a href="/official-guide-rev/oce/"><span class="ch-num">9</span> Per-outfit settings (OCE)</a>
+<a href="/official-guide-rev/settings/"><span class="ch-num">10</span> Settings reference</a>
+<div class="sidebar-label">Help</div>
+<a href="/official-guide-rev/backup/"><span class="ch-num">11</span> Backup &amp; updates</a>
+<a href="/official-guide-rev/commands/"><span class="ch-num">12</span> Chat commands</a>
+<a href="/official-guide-rev/troubleshooting/"><span class="ch-num">13</span> Troubleshooting</a>
+<div class="sidebar-divider"></div>
+<a href="/commands-guide/">Full commands reference <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </nav>
+</details>
+<!-- /guide:mobilenav -->
 
-    <main class="guide-content">
-
-      <div class="callout neutral">
-        <i class="fa-solid fa-circle-info"></i>
-        <p>This revised guide describes <strong>Subbi Clothes SC4 (DEV-5.2)</strong>. Button and menu names are written exactly as they appear in the HUD. For the latest changes, see the <a href="/changelog/">Changelog</a>.</p>
-      </div>
-
-      <!-- ══ WHAT IT OFFERS ══ -->
-      <section class="guide-section" id="offers">
-        <div class="section-header">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <h2>What Subbi Clothes Offers</h2>
+      <section class="hero-box">
+        <h1>Subbi Clothes <span>Guide</span></h1>
+        <p class="page-lead">Everything you need to set up Subbi Clothes and get the most out of it - one short chapter per topic, from your first outfit to the advanced tricks.</p>
+        <div class="page-meta">
+          <span class="chip"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> For SC4 DEV-5.3</span>
+          <span class="chip"><i class="fa-regular fa-clock" aria-hidden="true"></i> Setup takes 5-10 minutes</span>
+          <span class="chip"><i class="fa-solid fa-language" aria-hidden="true"></i> Button names appear exactly as in-world</span>
         </div>
-
-        <div class="guide-card">
-          <p class="section-intro">Subbi Clothes is a wardrobe management and automation HUD for Second Life, built on RLVa. It changes avatars and outfits, dresses and undresses each body part, manages accessories, hairstyles and HUDs, and lets other people interact with your look under rules you set.</p>
-          <div class="feature-grid">
-            <div class="feature-card">
-              <div class="feature-card-icon">✨</div>
-              <h4>Immersion</h4>
-              <p>Dress and undress animations, sounds, an overhead title and particle effects on every change - configurable globally or per outfit.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-card-icon">🫂</div>
-              <h4>Interactivity</h4>
-              <p>Let other people change your outfit, dress or undress you, add accessories or comb your hair - especially fun for couples and roleplay.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-card-icon">👀</div>
-              <h4>Privacy &amp; Management</h4>
-              <p>Decide who can touch your HUD (Public, Friends, Group, Whitelist) and what each of them can do, permission by permission - even per person.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-card-icon">🛡️</div>
-              <h4>Security</h4>
-              <p>PG-Safe+ reacts to region ratings, regions you mark, or going AFK: it can re-dress you, swap to a safe avatar, send you home, block nudity, remove accessories and close public access.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-card-icon">🧰</div>
-              <h4>Per-Outfit Configuration</h4>
-              <p>The free <a href="../outfit-config-editor/">Outfit Config Editor (OCE)</a> gives every outfit its own titles, particles, animations, permissions, tags, biography and more.</p>
-            </div>
-            <div class="feature-card">
-              <div class="feature-card-icon">⌨️</div>
-              <h4>Automation</h4>
-              <p>Chat commands, gestures and your own scripted objects can drive the HUD; outfits can even run commands when they load.</p>
-            </div>
-          </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/official-guide-rev/getting-started/"><i class="fa-solid fa-rocket" aria-hidden="true"></i> New here? Start the setup</a>
+          <a class="btn" href="/official-guide-rev/everyday/"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Everyday use</a>
+          <a class="btn" href="/official-guide-rev/troubleshooting/"><i class="fa-solid fa-life-ring" aria-hidden="true"></i> Something's wrong</a>
         </div>
       </section>
 
-      <!-- ══ SETTING UP ══ -->
-      <section class="guide-section" id="setup">
-        <div class="section-header">
-          <i class="fa-solid fa-gear"></i>
-          <h2>Setting Up</h2>
-        </div>
-        <p class="section-intro">Follow these steps in order for a successful Subbi Clothes setup.</p>
+      <section class="guide-section" aria-labelledby="tasks">
+        <h2 id="tasks"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>I want to…</h2>
+        <ul class="task-list">
+          <li><a href="/official-guide-rev/getting-started/#upload"><i class="fa-solid fa-upload" aria-hidden="true"></i> Add my avatar to the HUD</a></li>
+          <li><a href="/official-guide-rev/everyday/#change-outfit"><i class="fa-solid fa-shirt" aria-hidden="true"></i> Change my outfit</a></li>
+          <li><a href="/official-guide-rev/sharing/#recipes"><i class="fa-solid fa-heart" aria-hidden="true"></i> Let only my partner dress or undress me</a></li>
+          <li><a href="/official-guide-rev/sharing/#recipes"><i class="fa-solid fa-user-lock" aria-hidden="true"></i> Keep everyone else out</a></li>
+          <li><a href="/official-guide-rev/accessories/#basics"><i class="fa-solid fa-glasses" aria-hidden="true"></i> Wear glasses, hats, tails… on demand</a></li>
+          <li><a href="/official-guide-rev/accessories/#hairstyle"><i class="fa-solid fa-scissors" aria-hidden="true"></i> Switch hairstyles</a></li>
+          <li><a href="/official-guide-rev/pg-safe/#recipes"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Get dressed automatically in PG places</a></li>
+          <li><a href="/official-guide-rev/personalize/#title"><i class="fa-solid fa-heading" aria-hidden="true"></i> Show a title over my head</a></li>
+          <li><a href="/official-guide-rev/oce/#what"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Give each outfit its own settings</a></li>
+          <li><a href="/official-guide-rev/backup/#new-hud"><i class="fa-solid fa-right-left" aria-hidden="true"></i> Move my settings to a new HUD</a></li>
+          <li><a href="/official-guide-rev/troubleshooting/#problems"><i class="fa-solid fa-person-circle-question" aria-hidden="true"></i> Fix a look that went wrong</a></li>
+          <li><a href="/official-guide-rev/commands/#most-used"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Use chat commands or gestures</a></li>
+        </ul>
+      </section>
 
-        <div class="guide-card">
-          <h3 id="setup-notes"><i class="fa-solid fa-clipboard-list"></i> Requirements &amp; Notes</h3>
+      <section class="guide-section" aria-labelledby="chapters">
+        <h2 id="chapters"><i class="fa-solid fa-book-open" aria-hidden="true"></i>All chapters</h2>
 
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p><strong>RLVa must be enabled at all times.</strong> Without it the HUD shows <em>ERROR #201</em> and does nothing. Turning RLVa on requires restarting the viewer.</p>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-card blue"><i class="fa-solid fa-desktop"></i> <strong>Recommended Viewer</strong>Firestorm 7.2 or higher, or any viewer with RLVa support. The official Second Life viewer does not support RLV.</div>
-            <div class="info-card teal"><i class="fa-solid fa-shield-halved"></i> <strong>RLV Toggle</strong>Firestorm: Avatar → Avatar Health → Allow Remote Scripted Viewer Controls (RLVa). Restart the viewer afterwards.</div>
-            <div class="info-card pink"><i class="fa-solid fa-hand-pointer"></i> <strong>The Clicker</strong>Optional but highly recommended: the attachment (usually on the chest) that lets others open your menu by touch and shows your title and particles. Always use the Clicker from the same box as your HUD - the HUD warns you if they don't match.</div>
-            <div class="info-card green"><i class="fa-solid fa-comments"></i> <strong>Need Help?</strong>Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Official Discord Server</a>.</div>
-          </div>
-
-          <div class="callout tip">
-            <i class="fa-solid fa-lightbulb"></i>
-            <p>If something looks stuck (for example, a menu option that should be there is missing), detach and re-attach the HUD. It re-checks RLV and re-reads your folders.</p>
-          </div>
+        <div class="group-title">Start</div>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="/official-guide-rev/getting-started/"><span class="ch-num">1</span><strong>Getting started</strong><p>Set up the HUD and your first avatar, step by step.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/folders/"><span class="ch-num">2</span><strong>How folders work</strong><p>Groups, outfits, body parts and states - the logic behind everything.</p></a>
         </div>
 
-        <div class="guide-card">
-          <h3 id="saf"><i class="fa-solid fa-folder-tree"></i> Basic Folder Setup with SAF v4</h3>
-          <p>Semi-Automatic Folders (SAF) is a helper object included in the box that creates the folders you need for basic Subbi Clothes use. Second Life does not let scripts create a full folder hierarchy by themselves, so a few manual steps remain.</p>
-
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/OUh9iOEGYMk" title="SAF - Folder creation" loading="lazy" allowfullscreen></iframe>
-          </div>
-          <p><em>The video was recorded with SAF v3.</em></p>
-
-          <div class="callout">
-            <i class="fa-solid fa-circle-info"></i>
-            <p>SAF only creates the most essential folders. Everything else (extra body parts, Hairstyle, HUDs, AlphaFix...) can be added by hand - see <a href="#folders">Folder Structure</a>.</p>
-          </div>
-
-          <div class="steps-list">
-            <div class="step-item">
-              <div class="step-num">1</div>
-              <div class="step-body"><h4>Rez or attach SAF v4</h4><p>Rez or attach the object <strong>"Semi Automatic Folders v4"</strong> and touch it to start.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num">2</div>
-              <div class="step-body"><h4>Accept everything SAF sends</h4><p>Accept all the folders SAF sends you - <strong>14 in total</strong>. When it finishes, SAF v4 offers two optional follow-up commands (run one at a time): one adds the extra body-part folders (<code>Face</code>, <code>Upper</code>, <code>Hands</code>, <code>Waist</code>, <code>Legs</code>), the other adds the group-shared state folders (<code>+Dressed</code>, <code>+Underwear</code>, <code>+Bits</code>).</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num">3</div>
-              <div class="step-body"><h4>Delete the DELETE_ME leftovers</h4><p>Search your inventory for <code>DELETE_ME</code> and delete those items.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num">4</div>
-              <div class="step-body"><h4>Copy the state folders into each body part</h4><p>Copy <code>Dressed</code>, <code>Underwear</code> and <code>Bits</code> and paste them inside each body-part folder you use (<code>Head</code>, <code>Torso</code>, <code>Arms</code>, <code>Crotch</code>, <code>Feet</code>...). For body parts that should never show explicit nudity, use <code>Undressed</code> instead of <code>Bits</code> - see <a href="#bodyparts">Body Parts &amp; States</a>.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num">5</div>
-              <div class="step-body">
-                <h4>Move everything into your Group / Outfit</h4>
-                <p>Move the body-part folders, <code>+Avatar</code> and <code>Accessories</code> inside <code>Group/Outfit/</code> and rename the group and outfit to whatever you like. Keep an untouched copy as a template for future avatars.</p>
-                <div class="code-block">#RLV/~Subbi_Clothes/
-  Legacy Perky/        ← Group
-    Neko Maid/         ← Outfit
-      +Avatar/
-      Accessories/
-      Head/  Torso/  Arms/  Crotch/  Feet/</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="callout">
-            <i class="fa-solid fa-circle-info"></i>
-            <p>SAF names the main folder <code>~Subbi_Clothes</code>, with a tilde - that's expected, keep it as it is. Inside it, keep the system folder names spelled exactly as shown in this guide.</p>
-          </div>
+        <div class="group-title">Use</div>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="/official-guide-rev/everyday/"><span class="ch-num">3</span><strong>Everyday use</strong><p>Change outfits, dress and undress, quick actions and mixing.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/hud/"><span class="ch-num">4</span><strong>The HUD buttons</strong><p>What every button on the Mini HUD and the large HUD does.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/accessories/"><span class="ch-num">5</span><strong>Accessories, hair &amp; HUDs</strong><p>Wear items on demand, swap hairstyles, auto-load and smart folders.</p></a>
         </div>
 
-        <div class="guide-card">
-          <h3 id="uploading"><i class="fa-solid fa-upload"></i> Uploading Your Avatars</h3>
-
-          <div class="video-wrap">
-            <iframe src="https://www.youtube.com/embed/pEBKrMhseH0" title="Uploading avatar to Subbi Clothes" loading="lazy" allowfullscreen></iframe>
-          </div>
-
-          <div class="callout">
-            <i class="fa-solid fa-circle-info"></i>
-            <p>Always use <strong>links</strong> to your items, never the originals. Links let the same item live in several folders (for example, your hair in <code>+Avatar</code> and in <code>Hairstyle</code>) without duplicating it.</p>
-          </div>
-
-          <div class="steps-list">
-            <div class="step-item">
-              <div class="step-num blue">1</div>
-              <div class="step-body"><h4>Wear the avatar</h4><p>Wear the avatar you want to upload, the usual way (for example, from viewer outfits).</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num blue">2</div>
-              <div class="step-body"><h4>Open two inventory panels</h4><p>In Firestorm, click the <strong>bag icon</strong> (lower-left corner of the inventory) to open a second inventory window.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num blue">3</div>
-              <div class="step-body"><h4>Locate both folders</h4><p>First window → <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code>. Second window → <strong>Current Outfit</strong>.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num blue">4</div>
-              <div class="step-body"><h4>Copy items into place</h4><p>Select items in Current Outfit (<kbd>Ctrl</kbd> or <kbd>Shift</kbd> to multi-select), <kbd>Ctrl+C</kbd>, then <kbd>Ctrl+V</kbd> into the right folder: body, head, skin, shape, hair... into <code>+Avatar</code>; each piece of clothing into the <code>Dressed</code>, <code>Underwear</code>... folder of its body part. Pasting from Current Outfit creates links.</p></div>
-            </div>
-          </div>
+        <div class="group-title">Share &amp; protect</div>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="/official-guide-rev/sharing/"><span class="ch-num">6</span><strong>Sharing &amp; permissions</strong><p>Decide who can touch your HUD and what they can do.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/pg-safe/"><span class="ch-num">7</span><strong>PG-Safe+</strong><p>Make yourself presentable automatically - by region, AFK or button.</p></a>
         </div>
 
-        <div class="guide-card">
-          <h3 id="first-start"><i class="fa-solid fa-flag-checkered"></i> First Start</h3>
-          <p>The first time you wear the HUD with no outfit selected, touching it shows a <strong>Welcome</strong> dialog:</p>
-          <div class="steps-list">
-            <div class="step-item">
-              <div class="step-num green">1</div>
-              <div class="step-body"><h4>Press START</h4><p>The HUD lists the groups it finds in <code>#RLV/~Subbi_Clothes/</code>. If there are none, it shows <em>"No avatars detected"</em>.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num green">2</div>
-              <div class="step-body"><h4>Step 1 - Choose your Avatar Group</h4><p>Pick the group your first outfit lives in.</p></div>
-            </div>
-            <div class="step-item">
-              <div class="step-num green">3</div>
-              <div class="step-body"><h4>Step 2 - Choose your Outfit</h4><p>The HUD removes what you're wearing, puts on the outfit's <code>+Avatar</code> folders and dresses it. From then on, touching the HUD opens the main menu.</p></div>
-            </div>
-          </div>
-          <div class="callout">
-            <i class="fa-solid fa-circle-info"></i>
-            <p>Other people cannot interact with you until you have an outfit selected - and by default, nobody but you has access. See <a href="#access">Access &amp; Permissions</a> to open it up.</p>
-          </div>
+        <div class="group-title">Customize</div>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="/official-guide-rev/personalize/"><span class="ch-num">8</span><strong>Clicker, animations &amp; sounds</strong><p>Your title, particles, messages, animations and sounds.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/oce/"><span class="ch-num">9</span><strong>Per-outfit settings (OCE)</strong><p>Give each outfit its own title, particles, permissions, tags and more.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/settings/"><span class="ch-num">10</span><strong>Settings reference</strong><p>Every option of the Settings menu and its default value.</p></a>
+        </div>
+
+        <div class="group-title">Help</div>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="/official-guide-rev/backup/"><span class="ch-num">11</span><strong>Backup &amp; updates</strong><p>Export, import, updates, and moving to a new HUD.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/commands/"><span class="ch-num">12</span><strong>Chat commands</strong><p>Control the HUD from chat and gestures.</p></a>
+          <a class="chapter-card" href="/official-guide-rev/troubleshooting/"><span class="ch-num">13</span><strong>Troubleshooting</strong><p>Error messages and common problems, with fixes.</p></a>
         </div>
       </section>
 
-      <!-- ══ FOLDER STRUCTURE ══ -->
-      <section class="guide-section" id="folders">
-        <div class="section-header">
-          <i class="fa-solid fa-folder-tree"></i>
-          <h2>Folder Structure</h2>
-        </div>
-        <p class="section-intro">Everything Subbi Clothes does is driven by your <code>#RLV/~Subbi_Clothes/</code> folders. This section is the complete reference.</p>
-
-        <div class="guide-card">
-          <h3 id="folder-tree"><i class="fa-solid fa-sitemap"></i> Full Tree</h3>
-          <div class="code-block">#RLV/~Subbi_Clothes/
-├── +Avatar/              ← worn with every outfit (optional)
-├── Accessories/          ← available to every outfit (optional)
-├── Hairstyle/  HUDs/  BOM/   (optional, global)
-│
-└── &lt;Group&gt;/              ← e.g. "Legacy Perky"
-    ├── +Avatar/          ← worn with every outfit of this group
-    ├── +Dressed/  +Midwear/  +Underwear/  +Bits/   ← group-shared states
-    ├── Accessories/  Hairstyle/  HUDs/  BOM/        (optional, group)
-    │
-    └── &lt;Outfit&gt;/         ← e.g. "Neko Maid"
-        ├── +Avatar/      ← body, head, skin, shape, hair...
-        ├── Accessories/  Hairstyle/  HUDs/  BOM/    (optional, outfit)
-        ├── AlphaFix/     ← items re-attached ~25 s after loading
-        │
-        ├── Torso/        ← one folder per body part used
-        │   ├── Dressed/
-        │   ├── Midwear/
-        │   ├── Underwear/
-        │   └── Bits/   (or Undressed/)
-        └── Crotch/  Feet/  ...</div>
-          <div class="callout tip">
-            <i class="fa-solid fa-lightbulb"></i>
-            <p>Avoid commas in folder names, and keep names short: menu buttons show about 20 characters, longer names are cut.</p>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="groups"><i class="fa-solid fa-layer-group"></i> Groups and Outfits</h3>
-          <p>Inside <code>~Subbi_Clothes</code> you create <strong>Groups</strong> (also called avatar groups or avatars - usually one per body or character type, e.g. "Legacy Perky", "Reborn") and, inside each group, <strong>Outfits</strong> (the individual looks, e.g. "Neko Maid", "Red Demon"). Name them freely.</p>
-
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>Every group needs at least one outfit inside it. A group with no outfits shows <em>ERROR #203</em> when you open it.</p>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-card blue"><i class="fa-solid fa-forward-fast"></i> <strong>Auto Outfit Pick</strong>With only one group, the group list is skipped; with only one outfit in a group, it is picked automatically. On by default - <em>Settings → Avatar Rules</em>.</div>
-            <div class="info-card pink"><i class="fa-solid fa-dice"></i> <strong>Random 🎲</strong>From the group list it picks a random outfit from any group; inside a group, only from that group. Hidden (<code>#</code>) outfits are never picked. Others need the <em>Random</em> permission.</div>
-          </div>
-          <p>Folder names that are system folders (<code>+Avatar</code>, <code>Accessories</code>, <code>HUDs</code>, <code>Hairstyle</code>, <code>BOM</code>, <code>AlphaFix</code>, <code>+Dressed</code>, <code>+Midwear</code>, <code>+Uwear</code>, <code>+Underwear</code>, <code>+Bits</code>, <code>-Avatar-</code>, <code>Outfits</code>) never appear as groups or outfits.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="bodyparts"><i class="fa-solid fa-person"></i> Body Parts &amp; States</h3>
-          <p>An outfit can use up to <strong>11 body-part folders</strong>. Only the ones that exist in the outfit appear in the menu, so use just the ones you need - and follow body-part logic (pants go in <code>Crotch</code> or <code>Legs</code>, not <code>Torso</code>).</p>
-          <div class="code-block">Head · Face · Upper · Torso · Arms · Hands · Waist · Crotch · Legs · Feet · Bodysuit</div>
-          <p>Each body part can be in one of three states. The folders inside the body part decide what each state wears:</p>
-          <table class="guide-table">
-            <thead><tr><th>Folder</th><th>Worn in state</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td><code>Dressed</code></td><td><strong>Dressed</strong></td><td>The normal clothes. Needed for the <em>Dress</em> button to appear.</td></tr>
-              <tr><td><code>Underwear</code></td><td><strong>Underwear</strong></td><td>Removed when you dress again (unless <em>Keep Undies</em> is on).</td></tr>
-              <tr><td><code>Midwear</code></td><td><strong>Dressed</strong> and <strong>Underwear</strong></td><td>Layers that stay on in both states (a bra under a shirt, tights...). <code>Uwear</code> is the old name and still works.</td></tr>
-              <tr><td><code>Bits</code></td><td><strong>Naked</strong></td><td>Explicit (NSFW) nudity: genitals, nipples... Shown as <em>Naked</em>. Hidden from people without the <em>Nudity</em> permission.</td></tr>
-              <tr><td><code>Undressed</code></td><td><strong>Naked</strong></td><td>Safe (SFW) nudity for face, arms, hands, feet... Shown as <em>Undress</em>, available even without the Nudity permission. Ignored if a <code>Bits</code> folder exists in the same body part.</td></tr>
-            </tbody>
-          </table>
-          <div class="callout">
-            <i class="fa-solid fa-circle-info"></i>
-            <p>If a body part has neither <code>Bits</code> nor <code>Undressed</code>, its menu still offers <em>Naked</em>: it simply removes everything in that body part. It is also hidden from people without the Nudity permission.</p>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="shared-states"><i class="fa-solid fa-share-nodes"></i> Group-Shared States (+Dressed, +Midwear, +Underwear, +Bits)</h3>
-          <p>Items that are the same for every outfit of a group (for example, the same genital mesh or the same socks) don't need to be copied into every outfit. Put them in these folders at <strong>group level</strong>, with one sub-folder per body part:</p>
-          <div class="code-block">~Subbi_Clothes/&lt;Group&gt;/
-  +Bits/
-    Crotch/      ← worn whenever Crotch is Naked, in any outfit of the group
-    Torso/
-  +Dressed/
-    Feet/
-  +Underwear/
-  +Midwear/      (or +Uwear/)</div>
-          <p>They follow the same rules as the folders inside each outfit: <code>+Dressed</code> is worn in Dressed state, <code>+Underwear</code> in Underwear, <code>+Midwear</code> in both, and <code>+Bits</code> in Naked (unless <em>Safe Undress</em> is on).</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="folder-reference"><i class="fa-solid fa-table-list"></i> System Folders</h3>
-          <table class="guide-table">
-            <thead><tr><th>Folder</th><th>What goes inside</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td><code>+Avatar</code></td><td>Body, head, skin, shape, eyes, ears, tail, default hair...</td><td>The parts that never change with the clothes. Worn when the outfit loads. Global, group and outfit level are all worn together.</td></tr>
-              <tr><td><code>Accessories</code> 🗂️</td><td>One folder per accessory</td><td>Items must be inside their own folder, never loose. See <a href="#accessories">Accessories</a>.</td></tr>
-              <tr><td><code>Hairstyle</code> 🗂️</td><td>One folder per hairstyle</td><td>See <a href="#hairstyle">Hairstyle</a>.</td></tr>
-              <tr><td><code>HUDs</code> 🗂️</td><td>One folder per HUD</td><td>See <a href="#huds">HUDs</a>.</td></tr>
-              <tr><td><code>BOM</code> 🗂️</td><td>Bakes on Mesh layers in numbered folders</td><td>Folders named <code>1</code>, <code>2</code>, <code>3</code>... plus <code>patcher</code>. See <a href="#bom">BOM</a>.</td></tr>
-              <tr><td><code>AlphaFix</code></td><td>Items that load badly the first time (alpha HUD-controlled bodies, late-rezzing attachments)</td><td>Outfit level only. About <strong>25 seconds</strong> after the outfit loads (or after Refresh), these items are detached and attached again.</td></tr>
-              <tr><td>Body parts</td><td><code>Head</code> · <code>Face</code> · <code>Upper</code> · <code>Torso</code> · <code>Arms</code> · <code>Hands</code> · <code>Waist</code> · <code>Crotch</code> · <code>Legs</code> · <code>Feet</code> · <code>Bodysuit</code></td><td>See <a href="#bodyparts">Body Parts &amp; States</a>.</td></tr>
-              <tr><td><code>-Avatar-</code> <span class="badge badge-dim">Legacy</span></td><td>Old group-level avatar folder</td><td>Still loaded at group level for compatibility, but use <code>+Avatar</code> for new setups.</td></tr>
-            </tbody>
-          </table>
-          <p>🗂️ = items go in sub-folders, one per item.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="scope"><i class="fa-solid fa-sitemap"></i> Scope</h3>
-          <p>Several system folders can exist at three levels at the same time. Where you put them decides which outfits use them; the HUD combines all levels.</p>
-          <table class="guide-table">
-            <thead><tr><th>Location</th><th>Scope</th><th>Used by</th></tr></thead>
-            <tbody>
-              <tr><td><code>~Subbi_Clothes/Accessories/</code></td><td><strong>Global</strong></td><td>Every outfit</td></tr>
-              <tr><td><code>~Subbi_Clothes/&lt;Group&gt;/Accessories/</code></td><td><strong>Group</strong></td><td>Every outfit of that group</td></tr>
-              <tr><td><code>~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/Accessories/</code></td><td><strong>Outfit</strong></td><td>Only that outfit</td></tr>
-            </tbody>
-          </table>
-          <table class="guide-table">
-            <thead><tr><th>Folder</th><th>Global</th><th>Group</th><th>Outfit</th></tr></thead>
-            <tbody>
-              <tr><td><code>+Avatar</code>, <code>Accessories</code>, <code>HUDs</code>, <code>Hairstyle</code>, <code>BOM</code></td><td>✔️</td><td>✔️</td><td>✔️</td></tr>
-              <tr><td><code>+Dressed</code>, <code>+Midwear</code>, <code>+Underwear</code>, <code>+Bits</code>, <code>-Avatar-</code></td><td>✖️</td><td>✔️</td><td>✖️</td></tr>
-              <tr><td><code>AlphaFix</code>, body-part folders</td><td>✖️</td><td>✖️</td><td>✔️</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="symbols"><i class="fa-solid fa-hashtag"></i> Symbols # @ $ * +</h3>
-          <p>A symbol at the start of a folder name (within its first three characters) changes how it behaves:</p>
-          <table class="guide-table">
-            <thead><tr><th>Symbol</th><th>Meaning</th><th>Works on</th></tr></thead>
-            <tbody>
-              <tr><td><code>#</code> 🔒</td><td><strong>Hidden.</strong> Only you, and whitelisted people with the <em>Hid.Folders</em> permission, can see it. Never picked by Random.</td><td>Groups, outfits, accessories, HUDs</td></tr>
-              <tr><td><code>@</code> 📂</td><td><strong>Sub-menu.</strong> Opens a sub-menu with the items inside, for better organisation. Items inside still need their own folders.</td><td>Accessories, HUDs</td></tr>
-              <tr><td><code>$</code> 📁</td><td><strong>Exclusive sub-menu.</strong> Like <code>@</code>, but wearing one item removes the others in the same folder - for mutually exclusive options (hats, transformations...).</td><td>Accessories, HUDs</td></tr>
-              <tr><td><code>*</code></td><td><strong>Auto-load.</strong> The accessory is worn automatically whenever the outfit loads and on Refresh.</td><td>Accessories (top level of an <code>Accessories</code> folder)</td></tr>
-              <tr><td><code>+&lt;BodyPart&gt;&lt;D|U|N&gt;</code></td><td><strong>State-locked.</strong> Its items only work while that body part is Dressed (<code>D</code>), in Underwear (<code>U</code>) or Naked (<code>N</code>). See <a href="#accessories">Accessories</a>.</td><td>Accessories, HUDs</td></tr>
-            </tbody>
-          </table>
-          <div class="code-block">#Private Outfit
-@Glasses
-$Hats
-*Collar
-+CrotchN</div>
-          <div class="callout"><i class="fa-solid fa-circle-info"></i><p><code>#</code> only hides a folder from Subbi Clothes menus - other RLV devices (collars, relays) can still see it. A folder whose name starts with <code>.</code> (dot) is hidden from RLV entirely, so Subbi Clothes cannot use it either.</p></div>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p>Hiding or un-hiding an outfit with <code>#</code> doesn't break its OCE configuration: the HUD finds the outfit's settings with or without the <code>#</code>.</p></div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="accessories"><i class="fa-solid fa-box-open"></i> Accessories</h3>
-          <p>Independent items you can wear or remove at any time, whatever the clothing state. The menu shows the real state of each item, even if you wore or removed it without the HUD.</p>
-          <div class="callout warn"><i class="fa-solid fa-triangle-exclamation"></i><p>Each accessory must be in its own folder. A folder can hold several pieces (objects, clothing layers, a shape...).</p></div>
-
-          <table class="guide-table">
-            <thead><tr><th>Icon</th><th>Meaning</th></tr></thead>
-            <tbody>
-              <tr><td>✔️ / ✖️</td><td>Worn / not worn</td></tr>
-              <tr><td>☐</td><td>Partially worn</td></tr>
-              <tr><td>📂 / 📁</td><td><code>@</code> / <code>$</code> sub-menu</td></tr>
-              <tr><td>🔒</td><td>Hidden item (<code>#</code>)</td></tr>
-              <tr><td>🛑</td><td>Locked by body-part state (<code>+BodyPartX</code> folder)</td></tr>
-            </tbody>
-          </table>
-          <p>The menu text also has <strong>🔍 Search</strong>, and inside sub-menus <strong>⏫ Attach All</strong> / <strong>⏬ Detach All</strong> (not in <code>$</code> folders).</p>
-
-          <h4>Special folders inside an accessory: Attach &amp; Detach</h4>
-          <table class="guide-table">
-            <thead><tr><th>Folder</th><th>When</th><th>Effect</th></tr></thead>
-            <tbody>
-              <tr><td><code>Attach</code></td><td>The accessory is <strong>removed</strong></td><td>Everything inside is <strong>worn</strong></td></tr>
-              <tr><td><code>Detach</code></td><td>The accessory is <strong>worn</strong></td><td>Everything inside is <strong>removed</strong></td></tr>
-            </tbody>
-          </table>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p><strong>Example:</strong> you wear <em>Cute Cat Ears</em> and put on a <em>Mexican Hat</em>. Put a link of the ears in the hat's <code>Detach</code> folder and another in its <code>Attach</code> folder: the ears come off when the hat goes on, and come back when the hat comes off.</p></div>
-
-          <h4>State-locked folders (+BodyPartX)</h4>
-          <p>A folder named <code>+</code> + body part + letter (<code>D</code> Dressed, <code>U</code> Underwear, <code>N</code> Naked) - for example <code>+TorsoD</code>, <code>+UpperU</code>, <code>+CrotchN</code> - is not shown as a folder: its items appear directly in the list. They can only be worn while that body part is in that state (otherwise they show 🛑 and explain what is needed), and they are <strong>removed automatically</strong> when the body part changes state.</p>
-          <div class="code-block">Accessories/
-  +CrotchN/
-    Piercing/     ← only usable while Crotch is Naked; removed when it's dressed again</div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="hairstyle"><i class="fa-solid fa-scissors"></i> Hairstyle</h3>
-          <p>An optional folder where each sub-folder is one hairstyle. It works at global, group and outfit level, and the <strong>Hairstyle</strong> button appears in the main menu only when a Hairstyle folder is available for the current outfit. When you change hairstyle, your current hair stays on until the new one has loaded.</p>
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>Your default hair is the one worn by <code>+Avatar</code>. Put a <strong>link of that same hair inside one of the Hairstyle sub-folders</strong> too: that's how the HUD knows which style is active and can remove it when you pick another. Otherwise you'll see the warning <em>"A HairStyle folder is in use, but the actual hair isn't located there"</em>.</p>
-          </div>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p>If the outfit's Hairstyle folder contains a single style and no hair from it is worn, the HUD wears it automatically.</p></div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="huds"><i class="fa-solid fa-display"></i> HUDs</h3>
-          <p>The <code>HUDs</code> folder works like Accessories: global, group and outfit level, one folder per HUD, and <code>@</code>, <code>$</code> and <code>#</code> sub-folders. The <strong>📱 HUDs</strong> button appears only when a HUDs folder exists.</p>
-          <div class="info-grid">
-            <div class="info-card blue"><i class="fa-solid fa-user-lock"></i> <strong>Access</strong>Other people only see HUDs if they have the <em>Huds</em> permission (off by default for everyone).</div>
-            <div class="info-card pink"><i class="fa-solid fa-ban"></i> <strong>No auto-load</strong>The <code>*</code> auto-load symbol works in Accessories, not in HUDs.</div>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="bom"><i class="fa-solid fa-layer-group"></i> BOM (Bakes on Mesh)</h3>
-          <p>Put each BOM layer (tattoo, skin overlay...) in a numbered folder inside <code>BOM</code>: <code>1</code>, <code>2</code>, <code>3</code>... in the order they should bake. Add a final folder called <code>patcher</code> with an empty universal layer; the HUD wears and removes it automatically to force the bake. BOM is loaded every time the outfit loads or refreshes, in this order: global <code>BOM</code>, then group, then outfit.</p>
-          <div class="code-block">~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/BOM/
-  1/        ← first layer
-  2/
-  3/
-  patcher/  ← empty universal layer</div>
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p><strong>BOM ordering isn't 100% guaranteed.</strong> RLVa has no native way to control bake order, and recent Second Life optimizations broke the old ways of forcing it. The numbered folders work in most cases, but treat it as best-effort. Number the folders without gaps, and keep skins, alphas and brows out of them. Removing and re-adding a tattoo by hand sometimes fixes the order.</p>
-          </div>
-        </div>
+      <section class="guide-card" aria-labelledby="help">
+        <h2 id="help"><i class="fa-solid fa-comments" aria-hidden="true"></i>Need a hand?</h2>
+        <p>Stuck at any point? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life - in English or Spanish - or ask on the <a href="/r/discord">official Discord</a> (English). Bug reports and suggestions are always welcome.</p>
       </section>
 
-      <!-- ══ DAILY USE ══ -->
-      <section class="guide-section" id="navigation">
-        <div class="section-header">
-          <i class="fa-solid fa-compass"></i>
-          <h2>Daily Use</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="opening"><i class="fa-solid fa-bars"></i> Opening the Main Menu</h3>
-          <p>Open the main menu by touching the logo on the Mini HUD, by touching your Clicker, or with <code>/55 menu</code>. The owner's main menu shows:</p>
-          <ul class="plain">
-            <li><strong>🔐 Access</strong> - Public, Friends and Group access on/off, plus <em>🔑 Admin ✔️</em> while a support admin has control.</li>
-            <li><strong>👤 Current Outfit</strong> - your active <code>Group/Outfit</code>; 🔀 means some body parts are mixed from other outfits.</li>
-            <li><strong>ℹ️ Settings</strong> - PG-Safe on/off and its mode, whether you are in a Safe or Dangerous region, how messages are shown, the minimum range, and what others can replace (<em>G+O</em> groups and outfits, or <em>O</em> outfits only).</li>
-          </ul>
-          <p>Buttons: one per body part of the current outfit, <strong>⚙️ Settings</strong>, <strong>👤 Avatars</strong>, <strong>Accessories</strong>, and - when they exist - <strong>Hairstyle</strong>, <strong>📱 HUDs</strong> and <strong>ℹ️ Bio</strong> (the outfit's biography, set in OCE).</p>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p>Long menus have <strong>🔍 Search</strong> in their text: type part of a name to filter the buttons.</p></div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="others-view"><i class="fa-solid fa-users"></i> What Others See</h3>
-          <p>When someone else touches you, they get a menu with only the options their permissions allow: the body parts (Clothes), <strong>Avatars</strong> or <strong>Outfits</strong> (Outfits permission), <strong>Accessories</strong>, <strong>Hairstyle</strong>, <strong>HUDs</strong> and <strong>Bio</strong>. Whitelisted people see a <em>⭐ VIP</em> tag. If they don't have permission for something, the option simply isn't there.</p>
-          <p>Nothing happens when they touch you if: they are blacklisted, they have no access, they are farther than your minimum range (they get your range message instead), RLV is off, you haven't picked an outfit yet, or you stopped them with <a href="#stop">Stop!</a> and the cooldown hasn't expired.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="bodypart-menu"><i class="fa-solid fa-shirt"></i> Body Part Menu</h3>
-          <p>Touching a body-part button opens its menu, showing the current state (👔 Dressed, 👙 In Underwear, 🔞 Naked) and the available options: <strong>Dress</strong>, <strong>Underwear</strong>, <strong>Naked</strong> or <strong>Undress</strong>, depending on the folders the body part has (see <a href="#bodyparts">Body Parts &amp; States</a>). You also get <strong>🔀 Replace...</strong> to take that body part's clothes from another outfit (see <a href="#mix">MixOutfits</a>).</p>
-          <p>Each change can play a dress/undress animation and sound, and announces it (for example <em>"Anna puts on her t-shirt"</em>). The item names (<em>t-shirt</em>, <em>pants</em>...) and animations come from the <code>![SC] - DefaultValues</code> notecard and can be changed per outfit with OCE.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="avatars-menu"><i class="fa-solid fa-user"></i> Avatars Menu</h3>
-          <p><strong>👤 Avatars</strong> lists your groups, then the outfits of the chosen group. Picking an outfit removes the current one, wears the new outfit's <code>+Avatar</code> folders, dresses it, loads its BOM and applies its OCE configuration. Picking the outfit you are already wearing refreshes it.</p>
-          <p>The menu text has quick links:</p>
-          <ul class="plain">
-            <li><strong>🔍 Search</strong> - filter by name.</li>
-            <li><strong>🏷 Tags</strong> (outfit list) - filter the group's outfits by the tags you set in OCE.</li>
-            <li><strong>⭐ Favs</strong> - your favourite outfits (set in OCE): from the group list, favourites of every group; inside a group, that group's favourites.</li>
-            <li><strong>🎲 Random</strong> - random outfit from all groups (group list) or from the current group (outfit list).</li>
-          </ul>
-          <div class="info-grid">
-            <div class="info-card blue"><i class="fa-solid fa-user-lock"></i> <strong>Lock Avatar</strong>Keeps your current body when changing outfit or group: only the clothes change. Handy to try clothes on another avatar.</div>
-            <div class="info-card pink"><i class="fa-solid fa-users-viewfinder"></i> <strong>Only Outfits</strong>Others can only switch between outfits of your current group, never change your group. Their button reads <em>Outfits</em> instead of <em>Avatars</em>.</div>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="mix"><i class="fa-solid fa-shuffle"></i> MixOutfits (Replace Clothes)</h3>
-          <p>Takes the clothes of one body part from a different outfit, creating a mixed look. Two ways to use it:</p>
-          <ul class="plain">
-            <li><strong>From a body part menu → 🔀 Replace...</strong>: choose a group, and the HUD lists only the outfits that have that body part.</li>
-            <li><strong>Settings → Clothes → MixOutfits</strong>, or <strong>Replace Clothes</strong> on HUD page two: choose a group, an outfit, then the body part. <span class="badge badge-yellow">Experimental</span></li>
-          </ul>
-          <p>The mix stays until you change outfit or use Refresh. MixOutfits is for the owner only.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="stop"><i class="fa-solid fa-hand"></i> Stop!</h3>
-          <p>When someone else opens one of your menus, you get a chat notice (<em>"Anna is touching your torso"</em>) and the <strong>Stop!</strong> button appears on the HUD for 60 seconds. Pressing it closes every menu other people have open on your HUD, shows them your stop message and plays a push animation.</p>
-          <ul class="plain">
-            <li><strong>Notifications</strong> must be on, or turn on <strong>Stop w/o Notifs</strong> to get the button without the chat notices.</li>
-            <li><strong>Stop Msg</strong> sets the message they see (write <code>default</code> to restore it).</li>
-            <li><strong>Stop CD</strong> blocks the stopped person from touching you again for that many seconds (0 = off).</li>
-          </ul>
-          <p>All three are in <em>Settings → Messages</em>. <code>/55 sc.stop</code> does the same from chat.</p>
-        </div>
-      </section>
-
-      <!-- ══ THE HUD ══ -->
-      <section class="guide-section" id="hud">
-        <div class="section-header">
-          <i class="fa-solid fa-table-columns"></i>
-          <h2>The HUD</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="mini-hud"><i class="fa-solid fa-mobile-screen"></i> Mini HUD</h3>
-          <div class="hud-grid">
-            <div class="hud-card"><i class="fa-solid fa-hand-pointer"></i><h4>Main Menu</h4><p>Opens your main menu - the same one you get by touching your Clicker.</p></div>
-            <div class="hud-card green"><i class="fa-solid fa-expand"></i><h4>Open HUD</h4><p>Opens the large HUD panel (pages one and two).</p></div>
-            <div class="hud-card teal"><i class="fa-solid fa-box-open"></i><h4>Accessories</h4><p>Opens the Accessories menu directly.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-compress"></i><h4>Close HUD</h4><p>Closes the large HUD panel.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-shield-halved"></i><h4>PG-Safe+</h4><p>Separate button that runs PG-Safe+ right away, in your current mode.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-hand"></i><h4>Stop!</h4><p>Appears for 60 s when someone interacts with you. See <a href="#stop">Stop!</a>.</p></div>
-            <div class="hud-card blue"><i class="fa-solid fa-bell"></i><h4>New Update</h4><p>Appears when a new version is available; touch it to receive it. See <a href="#memory">Updates</a>.</p></div>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="page-one"><i class="fa-solid fa-sliders"></i> HUD Page One</h3>
-
-          <h4>Access</h4>
-          <table class="guide-table">
-            <thead><tr><th>Button</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Public</strong></td><td>Public Access on/off: anyone can use your HUD (with the Public permissions).</td></tr>
-              <tr><td><strong>Friends</strong></td><td>Friends Access on/off: your Second Life friends can use it - no need to add them one by one.</td></tr>
-              <tr><td><strong>Whitelist</strong></td><td>Opens the Whitelist menu.</td></tr>
-              <tr><td><strong>Blacklist</strong></td><td>Opens the Blacklist menu.</td></tr>
-            </tbody>
-          </table>
-          <p><strong>Group Access</strong> (people wearing the same active group tag as you) is in <em>Settings → Access</em>.</p>
-
-          <h4>Public Permissions</h4>
-          <p>These buttons switch the <strong>Public</strong> permissions on and off. The other categories are set in <em>Settings → Access → Permissions</em>.</p>
-          <table class="guide-table">
-            <thead><tr><th>Button</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Clothes</strong></td><td>Body-part menus: dressing and undressing.</td></tr>
-              <tr><td><strong>Outfits</strong></td><td>The Avatars / Outfits menu.</td></tr>
-              <tr><td><strong>Accessories</strong></td><td>The Accessories menu.</td></tr>
-              <tr><td><strong>Hairstyle</strong></td><td>The Hairstyle menu.</td></tr>
-              <tr><td><strong>Nudity</strong></td><td>The <em>Naked</em> option (Bits). <em>Undress</em> (Undressed folders) is not affected.</td></tr>
-              <tr><td><strong>Remote</strong></td><td>Master switch for remote commands on <code>/45</code> (off by default). The same as <em>Settings → CMD → Remote</em>. See <a href="#remote">Remote</a>.</td></tr>
-            </tbody>
-          </table>
-
-          <h4>More Options</h4>
-          <table class="guide-table">
-            <thead><tr><th>Button</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>PG-Safe</strong></td><td>Automatic PG-Safe+ on/off (region-based triggers).</td></tr>
-              <tr><td><strong>Notifications</strong></td><td>Chat notices when someone interacts with you. Needed for the Stop! button unless <em>Stop w/o Notifs</em> is on.</td></tr>
-              <tr><td><strong>Min. Range</strong></td><td>Minimum distance requirement on/off (5 m by default; set it in <em>Settings → Range</em>).</td></tr>
-              <tr><td><strong>Lock Avatar</strong></td><td>Keeps your current body when changing outfit or group.</td></tr>
-              <tr><td><strong>Sounds</strong></td><td>All HUD sounds on/off.</td></tr>
-              <tr><td><strong>More</strong> / <strong>Settings</strong></td><td>Switch to page two / open the Settings menu.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="page-two"><i class="fa-solid fa-table-columns"></i> HUD Page Two</h3>
-          <h4>Actions</h4>
-          <div class="hud-grid">
-            <div class="hud-card teal"><i class="fa-solid fa-arrows-rotate"></i><h4>Refresh</h4><p>Reloads the whole outfit: removes everything, wears it again, reloads BOM and AlphaFix and clears any mix. Fixes leftover clothes or a broken skeleton.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-bolt"></i><h4>Quick Dress</h4><p>Dresses every body part at once.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-bolt"></i><h4>Quick Undress</h4><p>Undresses every body part at once (Bits/Undressed, and the group's <code>+Bits</code>).</p></div>
-            <div class="hud-card green"><i class="fa-solid fa-shuffle"></i><h4>Replace Clothes</h4><p>Opens <a href="#mix">MixOutfits</a>.</p></div>
-            <div class="hud-card"><i class="fa-solid fa-dice"></i><h4>Random Avatar</h4><p>Wears a random outfit from any group (hidden outfits excluded).</p></div>
-            <div class="hud-card"><i class="fa-solid fa-user"></i><h4>Change Outfit</h4><p>Opens the outfit list of your current group.</p></div>
-            <div class="hud-card blue"><i class="fa-solid fa-map-location-dot"></i><h4>Regions</h4><p>Opens the PG-Safe settings (Safe / Dangerous regions).</p></div>
-          </div>
-          <h4>Options</h4>
-          <table class="guide-table">
-            <thead><tr><th>Button</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Gender</strong> (3 buttons)</td><td>Neutral / Male / Female - the pronoun used in your messages (their / his / her).</td></tr>
-              <tr><td><strong>Keep Undies</strong></td><td>Underwear stays on under your clothes when the outfit is dressed.</td></tr>
-              <tr><td><strong>Undies Top</strong> / <strong>Undies Bottom</strong></td><td>The same, only for the Torso / Crotch underwear.</td></tr>
-              <tr><td><strong>Display</strong> (4 buttons)</td><td>How interaction messages are shown: OverHead (Clicker title), Private chat, Public chat, or Mute.</td></tr>
-              <tr><td><strong>Safe Away</strong></td><td>Runs PG-Safe+ when you go Away (AFK).</td></tr>
-              <tr><td><strong>G / M / A</strong></td><td>Region ratings that trigger PG-Safe+ (General / Moderate / Adult).</td></tr>
-              <tr><td><strong>Animations</strong></td><td>Dress/undress animations on/off.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ══ SETTINGS ══ -->
-      <section class="guide-section" id="settings">
-        <div class="section-header">
-          <i class="fa-solid fa-gears"></i>
-          <h2>Settings Menu</h2>
-        </div>
-        <p class="section-intro">Open it from the main menu (⚙️ Settings) or the HUD's Settings button. Each submenu describes its options; this table is a quick reference with the default values.</p>
-
-        <div class="guide-card">
-          <table class="guide-table">
-            <thead><tr><th>Submenu</th><th>Options (default)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>🔐 Access</strong></td><td>Whitelist · Blacklist · Masters · Public Access (off) · Group Access (off) · Friends Access (off) · Permissions. See <a href="#access">Access &amp; Permissions</a>.</td></tr>
-              <tr><td><strong>🎬 Animations</strong></td><td>Animations (on) · Anims onsit (off) · Lock Ankles (off) · SkelFix (C) (off) · SkelFix (R) (off) · Replace Anim · Cover Anims. See <a href="#animations">Animations</a>.</td></tr>
-              <tr><td><strong>🎭 Avatar Rules</strong></td><td>Lock Avatar (off) · Reload Avatar (off): re-dress your last outfit when the HUD starts · Auto Outfit Pick (on) · Only Outfits (off).</td></tr>
-              <tr><td><strong>✨ Clicker</strong></td><td>Opens the Clicker menu (the Clicker must be worn). See <a href="#clicker">The Clicker</a>.</td></tr>
-              <tr><td><strong>👕 Clothes</strong></td><td>MixOutfits · Load default cloth names (re-read the <code>![SC] - DefaultValues</code> notecard) · Keep Undies (off) · Local BP (off): touching a Clicker extension opens its body part directly · Safe Undress (off): <code>Bits</code> folders are never worn.</td></tr>
-              <tr><td><strong>⌨️ CMD</strong></td><td>cmdWarning (off): tell you about unknown commands · Remote (off) · Commands Guide · Export Folders (for OCE) · Eject Admin (only while a support admin is active).</td></tr>
-              <tr><td><strong>🖥️ HUD</strong></td><td>Swap HUD side · Resize HUD (±1, ±5, ±25 %, Reset Size; 50–150 %) · Replace Textures (<code>b1</code>, <code>b2</code>, <code>w1</code>, <code>w2</code> = texture UUID).</td></tr>
-              <tr><td><strong>💾 Memory</strong></td><td>Export · Import · Memory Report · Protect Lists. See <a href="#memory">Backup &amp; Updates</a>.</td></tr>
-              <tr><td><strong>💬 Messages</strong></td><td>Display (OverHead) · Gender (Neutral) · Stop Msg · Stop CD (0) · Notifications (on) · Short Names (on): drop "Resident" from names · Stop w/o Notifs (off).</td></tr>
-              <tr><td><strong>🧰 OCE (WEB)</strong></td><td>Opens the Outfit Config Editor in your browser.</td></tr>
-              <tr><td><strong>🛡️ PG-SAFE</strong></td><td>Reg.Rating (G on, M off, A off) · Safe Regions · Dang Regions · Mode (Dress me) · Set Safe Avatar · Set My Region · PG Safe (on) · Safe Away (off). See <a href="#pg-safe">PG-Safe+</a>.</td></tr>
-              <tr><td><strong>📏 Range</strong></td><td>Set range (5 m, minimum 1) · Response: message for people out of range (<code>{R}</code> = the range) · Notifs CD (2 s) · Min.Range (on) · R.Notifs (on): tell you when someone out of range touches you.</td></tr>
-              <tr><td><strong>🔊 Sounds</strong></td><td>Sounds (on) · Dress SFX (on): dress, undress and hairstyle sounds · Avatar SFX (on): outfit change sound · Volume (100 %).</td></tr>
-            </tbody>
-          </table>
-          <div class="callout"><i class="fa-solid fa-circle-info"></i><p>Some options can be overridden by the current outfit's OCE configuration (gender, animations, SkelFix, Lock Ankles, PG-Safe mode, some public permissions). The override lasts while that outfit is worn; your own values come back with the next outfit that doesn't override them.</p></div>
-        </div>
-      </section>
-
-      <!-- ══ ACCESS & PERMISSIONS ══ -->
-      <section class="guide-section" id="access">
-        <div class="section-header">
-          <i class="fa-solid fa-user-shield"></i>
-          <h2>Access &amp; Permissions</h2>
-        </div>
-        <p class="section-intro">Two questions decide what another person can do: <strong>can they use your HUD at all</strong> (access), and <strong>what can they do once in</strong> (permissions).</p>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-door-open"></i> Who Gets Access</h3>
-          <p>Someone can use your HUD if <strong>any</strong> of these is true - they are cumulative, not exclusive tiers:</p>
-          <ul class="plain">
-            <li><strong>Public Access</strong> is on.</li>
-            <li><strong>Friends Access</strong> is on and they are on your friends list.</li>
-            <li><strong>Group Access</strong> is on and they share your currently active group.</li>
-            <li>They are on your <strong>Whitelist</strong> (even with everything else off).</li>
-            <li>They are a <strong>Master</strong>, or the active support <strong>Admin</strong>.</li>
-          </ul>
-          <p>The <strong>Blacklist</strong> blocks someone completely, whatever else applies (only an active support Admin is exempt). Everything is off by default: until you open access, only you can use your HUD.</p>
-
-          <h4>What they can do</h4>
-          <p>Permissions are set per category in <em>Settings → Access → Permissions</em>: <strong>Public Perms</strong>, <strong>Friend Perms</strong>, <strong>Group Perms</strong> and <strong>Wlist Perms</strong>. They add up:</p>
-          <ul class="plain">
-            <li><strong>Public Perms apply to everyone who gets access</strong> - including friends, group members and whitelisted people.</li>
-            <li>Friend, Group and Whitelist perms add extra permissions on top, for the people in those categories.</li>
-            <li>Masters and the active Admin have every permission.</li>
-          </ul>
-          <p>The <em>🔍 List Perms</em> link in the Permissions menu (or <code>/55 show.perms</code>) prints the whole table in chat.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="perm-list"><i class="fa-solid fa-list-check"></i> Permission List</h3>
-          <table class="guide-table">
-            <thead><tr><th>Permission</th><th>Allows</th><th>Public default</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Clothes</strong></td><td>Body-part menus (dressing/undressing).</td><td>✔️</td></tr>
-              <tr><td><strong>Outfits</strong></td><td>The Avatars / Outfits menu.</td><td>✔️</td></tr>
-              <tr><td><strong>Accessories</strong></td><td>The Accessories menu.</td><td>✔️</td></tr>
-              <tr><td><strong>Hairstyle</strong></td><td>The Hairstyle menu.</td><td>✖️</td></tr>
-              <tr><td><strong>Nudity</strong></td><td>The <em>Naked</em> option (Bits, or plain removal).</td><td>✔️</td></tr>
-              <tr><td><strong>Remote</strong></td><td>Basic commands on <code>/45</code> (when Remote is on).</td><td>✔️</td></tr>
-              <tr><td><strong>Random</strong></td><td>The 🎲 Random links.</td><td>✖️</td></tr>
-              <tr><td><strong>Distance</strong></td><td>Ignore your minimum range.</td><td>✖️ (the Public value always mirrors <em>Min.Range</em>)</td></tr>
-              <tr><td><strong>Huds</strong></td><td>The HUDs menu.</td><td>✖️</td></tr>
-              <tr><td><strong>Biography</strong></td><td>The ℹ️ Bio button.</td><td>✔️</td></tr>
-              <tr><td><strong>MixOutfit</strong></td><td>Reserved - MixOutfits is currently owner-only.</td><td>✖️</td></tr>
-              <tr><td><strong>Adv.Commands</strong> <span class="badge badge-dim">Whitelist only</span></td><td>Advanced commands on <code>/45</code>: refresh, quick dress/undress, add/remove accessories, status.</td><td>-</td></tr>
-              <tr><td><strong>Hid.Folders</strong> <span class="badge badge-dim">Whitelist only</span></td><td>See hidden (<code>#</code>) outfits, accessories and HUDs.</td><td>-</td></tr>
-            </tbody>
-          </table>
-          <p>Friend, Group and Whitelist permissions are all off by default.</p>
-
-          <h4>Per-person permissions</h4>
-          <p><em>Permissions → Per-person</em> lets you give one whitelisted person their own permission set. In <em>Wlist Perms</em>, <strong>Excl. Perms</strong> decides how it combines:</p>
-          <ul class="plain">
-            <li><strong>Off (default)</strong> - the person's own permissions are added to everything else they qualify for.</li>
-            <li><strong>On</strong> - only their own permissions count, even if Public would allow more.</li>
-          </ul>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="lists"><i class="fa-solid fa-address-book"></i> Whitelist, Blacklist &amp; Regions Lists</h3>
-          <table class="guide-table">
-            <thead><tr><th>Button</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Add (Direct)</strong></td><td>Type the person's name (legacy format: <code>Firstname Lastname</code>).</td></tr>
-              <tr><td><strong>Add (Detect)</strong></td><td>Pick from people within 20 m.</td></tr>
-              <tr><td><strong>Add (Temp)</strong></td><td>Added until you log out or re-attach the HUD.</td></tr>
-              <tr><td><strong>Remove</strong> / <strong>List Names</strong></td><td>Remove someone / list everyone in chat.</td></tr>
-            </tbody>
-          </table>
-          <div class="callout warn">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>A full reset of the HUD's scripts erases the Whitelist, Blacklist, Masters and Safe/Dangerous regions. Before a reset, turn on <strong>Protect Lists</strong> (<em>Settings → Memory</em>) - it keeps them through the <strong>next</strong> reset only - or save them with <strong>Export</strong>.</p>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="elevated"><i class="fa-solid fa-user-gear"></i> Masters vs. Admin</h3>
-          <p>Two kinds of elevated access, easy to confuse:</p>
-          <div class="info-grid">
-            <div class="info-card pink"><i class="fa-solid fa-user-shield"></i> <strong>Master</strong>Someone you add by name in <em>Access → Masters</em>. They get every permission, skip access checks and can use owner commands on <code>/65</code>. Permanent until you remove them - add only people you fully trust.</div>
-            <div class="info-card blue"><i class="fa-solid fa-user-clock"></i> <strong>Admin</strong>Official Subbi Clothes support staff only. An admin can <em>request</em> control of your HUD to help you; you get a Grant/Deny dialog. It ends when you detach the HUD or log out, or with <em>CMD → Eject Admin</em> (<code>/55 admin.eject</code>).</div>
-          </div>
-        </div>
-
-        <div class="guide-card">
-          <h3 id="remote"><i class="fa-solid fa-tower-broadcast"></i> Remote Commands (/45)</h3>
-          <p>With <strong>Remote</strong> on, people with access can control your HUD by chat on channel <code>/45</code>, starting the message with your name:</p>
-          <div class="code-block">/45 Anna Resident outfit.menu
-/45 Anna menu</div>
-          <ul class="plain">
-            <li>The <em>Remote</em> permission allows the basic commands: <code>menu</code>, <code>outfit.menu</code>, <code>acc.menu</code>, <code>hair.menu</code>, <code>bio</code>.</li>
-            <li>The <em>Adv.Commands</em> permission (whitelist) adds: <code>refresh</code>, <code>qdress</code>, <code>qundress</code>, <code>acc.add</code> / <code>acc.remove</code>, <code>show.status</code>, <code>show.version</code> - each still checked against the matching permission.</li>
-            <li>Your minimum range applies, unless they have the <em>Distance</em> permission.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ══ PG-SAFE ══ -->
-      <section class="guide-section" id="pg-safe">
-        <div class="section-header">
-          <i class="fa-solid fa-shield-halved"></i>
-          <h2>PG-Safe+</h2>
-        </div>
-        <p class="section-intro">PG-Safe+ makes you presentable automatically, or when you press the PG-Safe+ button. Configure it in <em>Settings → PG-SAFE</em>.</p>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-bolt"></i> When It Runs</h3>
-          <table class="guide-table">
-            <thead><tr><th>Trigger</th><th>Condition</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Region rating</strong></td><td><em>PG Safe</em> is on and you arrive in a region whose rating is ticked in <em>Reg.Rating</em> (General by default) - unless the region is in your Safe Regions.</td></tr>
-              <tr><td><strong>Dangerous Regions</strong></td><td><em>PG Safe</em> is on and you arrive in a region from your Dangerous list - always, whatever its rating. If a region is in both lists, Dangerous wins.</td></tr>
-              <tr><td><strong>Safe Away</strong></td><td>You go Away (AFK). Works even in Safe Regions and with <em>PG Safe</em> off.</td></tr>
-              <tr><td><strong>Manual</strong></td><td>The PG-Safe+ button or <code>/55 outfit.safe</code>. Always runs.</td></tr>
-            </tbody>
-          </table>
-          <p>Manage the region lists with <strong>Add Region</strong> (current region), <strong>Del Region</strong>, <strong>Del by Name</strong> and <strong>List Regions</strong>. The main menu shows when you are in a Safe or Dangerous region.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-list"></i> Modes</h3>
-          <table class="guide-table">
-            <thead><tr><th>Mode</th><th>What it does</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Dress me</strong> (default)</td><td>Removes nudity (Bits/Undressed) and underwear (unless kept) and dresses your current outfit completely.</td></tr>
-              <tr><td><strong>Replace Avatar</strong></td><td>Switches to your Safe Avatar. Set it with <em>Set Safe Avatar</em> while wearing the outfit you want to use.</td></tr>
-              <tr><td><strong>Back Home</strong></td><td>After 5 seconds, teleports you to the place saved with <em>Set My Region</em> (region and position). If you never saved one, sends you to your Second Life Home.</td></tr>
-              <tr><td><strong>Block Nudity</strong></td><td>Turns on <em>Safe Undress</em> and switches off the public <em>Nudity</em> permission (an outfit's OCE setting can't switch it back on until you do).</td></tr>
-            </tbody>
-          </table>
-          <p>Two extras run with any mode (both on by default):</p>
-          <ul class="plain">
-            <li><strong>Rem Accessories</strong> - removes all your accessories.</li>
-            <li><strong>Block Public</strong> - turns Public Access off.</li>
-          </ul>
-          <div class="callout"><i class="fa-solid fa-circle-info"></i><p>The Safe Avatar and the saved place are kept until the HUD's scripts are reset; set them again afterwards. Each outfit can also choose its own PG-Safe mode in OCE.</p></div>
-        </div>
-      </section>
-
-      <!-- ══ OCE ══ -->
-      <section class="guide-section" id="oce">
-        <div class="section-header">
-          <i class="fa-solid fa-toolbox"></i>
-          <h2>Outfit Config Editor (OCE)</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-wand-magic"></i> Per-Outfit Configuration</h3>
-          <p>The <a href="../outfit-config-editor/">Outfit Config Editor</a> is a free web tool (also opened from <em>Settings → OCE (WEB)</em>) that writes the notecard <code>![SC] - OutfitsSettings (OCE)</code> inside the HUD. Each outfit can have its own:</p>
-          <ul class="plain">
-            <li><strong>Gender</strong>, <strong>animations</strong> on/off, <strong>SkelFix</strong>, <strong>Lock Ankles</strong> and <strong>PG-Safe mode</strong>.</li>
-            <li><strong>Public permissions</strong> for Clothes, Accessories, Hairstyle and Nudity.</li>
-            <li><strong>Body-part names and animations</strong>: what each item is called in messages, and the wear/remove animations and times.</li>
-            <li><strong>Replace</strong> and <strong>Cover animations</strong>.</li>
-            <li><strong>Title</strong> (on/off, text, color) and the three <strong>particle layers</strong> of the Clicker.</li>
-            <li><strong>Hover</strong>: a height offset (in metres) applied when the outfit loads.</li>
-            <li><strong>Commands</strong> run when the outfit loads, separated by <code>;;</code> - for example <code>/55 hud.size -10;;/85 on</code>.</li>
-            <li><strong>Biography</strong> (the ℹ️ Bio button), <strong>tags</strong> (the 🏷 Tags filter) and <strong>favourites</strong> (⭐ Favs).</li>
-          </ul>
-          <div class="info-grid">
-            <div class="info-card blue"><i class="fa-solid fa-layer-group"></i> <strong>Group defaults</strong>A block named <code>Group/*</code> applies to every outfit of that group; an outfit's own block overrides it field by field.</div>
-            <div class="info-card pink"><i class="fa-solid fa-rotate-left"></i> <strong>Never permanent</strong>OCE values only last while the outfit is worn. An outfit without configuration goes back to your own settings.</div>
-          </div>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p><em>Settings → CMD → Export Folders</em> prints the list of your groups and outfits in chat, ready to paste into OCE so it knows your folders.</p></div>
-
-          <h4>Legacy tags (not recommended)</h4>
-          <p>Before OCE, tags were added to the folder name after <code>~~</code>, separated by spaces (<code>Red Demon ~~ Anime Hot Evil</code>). Use OCE tags instead: they don't change folder names, so they don't break paths, commands or configurations.</p>
-        </div>
-      </section>
-
-      <!-- ══ CLICKER ══ -->
-      <section class="guide-section" id="clicker">
-        <div class="section-header">
-          <i class="fa-solid fa-hand-pointer"></i>
-          <h2>The Clicker</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-circle-dot"></i> What It Does</h3>
-          <p>The Clicker is a separate attachment worn on your body. Touching it opens your menu (for you and for others), and it shows your overhead <strong>title</strong>, interaction messages and <strong>particles</strong>. Open its menu with <em>Settings → Clicker</em> or <code>/55 clicker.menu</code>.</p>
-          <table class="guide-table">
-            <thead><tr><th>Option</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Title</strong></td><td>Title submenu (below).</td></tr>
-              <tr><td><strong>Particles</strong></td><td>Three layers - <em>Principal</em>, <em>Sub 1</em>, <em>Sub 2</em> - each with Enable, Texture, Color, Duration, Pattern (drop, explode, angle, cone) and Advanced (Rate, Life, Radius, Accel, Count, Speed, Size, Alpha, Glow, Emissive, Follow).</td></tr>
-              <tr><td><strong>Auto Alpha</strong></td><td>Applies the Clicker's alpha textures on/off.</td></tr>
-              <tr><td><strong>(A)Particles</strong> / <strong>(R)Particles</strong></td><td>Play particles on avatar change / on Refresh.</td></tr>
-              <tr><td><strong>Dynamic Time</strong></td><td>Particles keep going while attachments are still loading (up to 60 s extra).</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-heading"></i> Title</h3>
-          <table class="guide-table">
-            <thead><tr><th>Option</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Title</strong></td><td>Show/hide the title.</td></tr>
-              <tr><td><strong>Set Color</strong></td><td>Vector (<code>&lt;1,0.5,1&gt;</code>), hex (<code>#E50D31</code>), a color name, <code>Random</code>, <code>Rainbow</code> or <code>RGB</code> (cycling).</td></tr>
-              <tr><td><strong>Set Duration</strong></td><td>Seconds that interaction messages stay visible.</td></tr>
-              <tr><td><strong>Set Position</strong></td><td>Move the text up or down.</td></tr>
-              <tr><td><strong>Replace Title</strong></td><td>Your title text; <code>\n</code> = new line.</td></tr>
-              <tr><td><strong>Auto Hide</strong></td><td>Hide the title while Public Access is off.</td></tr>
-              <tr><td><strong>Hide on Sit (S)</strong> / <strong>(C)</strong></td><td>Hide it while you sit / only while you sit together with someone else.</td></tr>
-            </tbody>
-          </table>
-          <p>Variables replaced automatically: <code>{outfit}</code>, <code>{avatar}</code> (group), <code>{me}</code> (your name), <code>{range}</code>. Animated titles:</p>
-          <div class="code-block">#SEQ#Hello|I'm {me}|Wearing {outfit}      ← shows each phrase in turn
-#SEQ:5#One|Two|Three                      ← 5 seconds per phrase
-#SCROLL#A long text that scrolls sideways  ← scrolling ticker</div>
-        </div>
-      </section>
-
-      <!-- ══ ANIMATIONS & SOUNDS ══ -->
-      <section class="guide-section" id="animations">
-        <div class="section-header">
-          <i class="fa-solid fa-person-walking"></i>
-          <h2>Animations &amp; Sounds</h2>
-        </div>
-
-        <div class="guide-card">
-          <table class="guide-table">
-            <thead><tr><th>Option</th><th>Function</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Animations</strong></td><td>Dress/undress animations on each body-part change.</td></tr>
-              <tr><td><strong>Anims onsit</strong></td><td>Also play them while sitting (off by default).</td></tr>
-              <tr><td><strong>Lock Ankles</strong></td><td>Keeps your ankles locked to avoid heel animation glitches.</td></tr>
-              <tr><td><strong>SkelFix (C)</strong> / <strong>SkelFix (R)</strong></td><td>Reset a broken skeleton after changing avatar / after Refresh. Off by default.</td></tr>
-              <tr><td><strong>Replace Anim</strong></td><td>Animation played while the avatar changes: on/off (on), Duration (7 s, 1–120), Animation, and On Refresh (on).</td></tr>
-              <tr><td><strong>Cover Anims</strong></td><td>Pose that covers the chest (Top, off) or crotch (Bottom, on) while that body part is Naked through <code>Bits</code>, with selectable sizes.</td></tr>
-            </tbody>
-          </table>
-          <p>Sounds: <em>Settings → Sounds</em> switches all sounds, dress sounds and outfit-change sounds separately, with one volume for all. The <em>anim.*</em> commands change the Replace/Cover options from chat (<code>/55 anim.reset</code> restores the defaults).</p>
-        </div>
-      </section>
-
-      <!-- ══ BACKUP & UPDATES ══ -->
-      <section class="guide-section" id="memory">
-        <div class="section-header">
-          <i class="fa-solid fa-floppy-disk"></i>
-          <h2>Backup &amp; Updates</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-box-archive"></i> Export &amp; Import</h3>
-          <ul class="plain">
-            <li><strong>Export</strong> (<em>Settings → Memory</em>) prints your settings and permissions as an <code>SC1|…</code> line plus a link to the <a href="/settings-editor/">Settings Editor</a>, and your lists (whitelist, blacklist, masters, regions) as <code>SCL1</code> lines. Temporary lists are not exported.</li>
-            <li><strong>Import</strong> reads those lines from a notecard named <code>![SC] - Import</code> in the HUD. A single settings line can also be pasted in chat: <code>/55 import SC1|…</code>.</li>
-            <li>Use it to move your configuration to a new HUD, or to keep a backup before a reset.</li>
-          </ul>
-          <p><strong>Memory Report</strong> shows the free memory of each script - useful when support asks for it.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-cloud-arrow-down"></i> Updates</h3>
-          <p>The HUD checks for new versions by itself; when one is available, the <strong>New Update</strong> button appears on the Mini HUD - touch it to receive the update. To get the latest version again at any time, use <code>/55 get.redelivery</code>.</p>
-          <div class="callout"><i class="fa-solid fa-circle-info"></i><p>A new HUD starts with default settings and empty lists. Export from the old HUD and Import into the new one.</p></div>
-        </div>
-      </section>
-
-      <!-- ══ COMMANDS ══ -->
-      <section class="guide-section" id="commands">
-        <div class="section-header">
-          <i class="fa-solid fa-terminal"></i>
-          <h2>Chat Commands - Quick Start</h2>
-        </div>
-        <p class="section-intro">Every function can be used from chat or gestures. This is a short introduction - the full syntax is in the <a href="/commands-guide/">Commands Guide</a>.</p>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-tower-cell"></i> Channels</h3>
-          <table class="guide-table">
-            <thead><tr><th>Channel</th><th>Who</th></tr></thead>
-            <tbody>
-              <tr><td><code>/55</code></td><td>You. Objects you own can use it too, starting the message with <code>sc:</code>.</td></tr>
-              <tr><td><code>/65</code></td><td>Your Masters and the active support Admin. They can start with your name to target only your HUD.</td></tr>
-              <tr><td><code>/45</code></td><td>Other people with Remote - see <a href="#remote">Remote Commands</a>.</td></tr>
-              <tr><td><code>/75</code></td><td>Official support staff only.</td></tr>
-            </tbody>
-          </table>
-          <p>Several commands can go in one line, separated by <code>;;</code> followed by a space: <code>/55 qdress;; hud.swap</code>.</p>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-keyboard"></i> Most Used</h3>
-          <table class="guide-table">
-            <thead><tr><th>Command</th><th>Action</th></tr></thead>
-            <tbody>
-              <tr><td><code>menu</code></td><td>Open the main menu</td></tr>
-              <tr><td><code>@@Group/Outfit</code></td><td>Wear an outfit (just <code>@@Outfit</code> uses your current group)</td></tr>
-              <tr><td><code>outfit.random</code> · <code>outfit.back</code></td><td>Random outfit from any group · go back to the previous outfit</td></tr>
-              <tr><td><code>refresh</code> · <code>qdress</code> · <code>qundress</code></td><td>Refresh · Quick Dress · Quick Undress</td></tr>
-              <tr><td><code>outfit.safe</code></td><td>Run PG-Safe+ now</td></tr>
-              <tr><td><code>++Item</code> · <code>--Item</code></td><td>Wear / remove an accessory</td></tr>
-              <tr><td><code>torso.set dressed|underwear|naked</code></td><td>Set a body part's state (any body part name)</td></tr>
-              <tr><td><code>torso++</code> · <code>torso--</code></td><td>Cycle a body part Dressed → Underwear → Naked, or the other way</td></tr>
-              <tr><td><code>hair.set Style</code></td><td>Change hairstyle</td></tr>
-              <tr><td><code>+wl Name</code> · <code>-wl Name</code> · <code>=wl</code></td><td>Add / remove / list the whitelist (also <code>bl</code>, <code>masters</code>, <code>sreg</code>, <code>dreg</code>, <code>twl</code>, <code>tbl</code>)</td></tr>
-              <tr><td><code>hud.size +10</code> · <code>hud.swap</code></td><td>Resize the HUD · swap its side</td></tr>
-              <tr><td><code>title.set Text</code> · <code>title.say Text</code></td><td>Set your title · show a temporary message</td></tr>
-              <tr><td><code>show.status</code> · <code>show.perms</code> · <code>show.version</code></td><td>Information in chat</td></tr>
-              <tr><td><code>sc.stop</code></td><td>Stop! from chat</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ══ TROUBLESHOOTING ══ -->
-      <section class="guide-section" id="troubleshooting">
-        <div class="section-header">
-          <i class="fa-solid fa-screwdriver-wrench"></i>
-          <h2>Troubleshooting</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-triangle-exclamation"></i> Error Messages</h3>
-          <table class="guide-table">
-            <thead><tr><th>Message</th><th>Meaning / Solution</th></tr></thead>
-            <tbody>
-              <tr><td><strong>ERROR #201</strong></td><td>RLVa is off. Enable it, restart the viewer and re-attach the HUD.</td></tr>
-              <tr><td><strong>ERROR #202</strong></td><td>Your Clicker is too old (the HUD needs Clicker v3.0). Wear the Clicker from the same package as your HUD.</td></tr>
-              <tr><td><strong>ERROR #203</strong></td><td>The chosen group has no outfit folders inside.</td></tr>
-              <tr><td><strong>No avatars detected / No folders found</strong></td><td>The HUD can't find <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;</code>. Check the names and that the folders are inside <code>#RLV</code>.</td></tr>
-              <tr><td><strong>ERROR #602</strong></td><td>The outfit given to a command (<code>@@...</code>) doesn't exist or is empty.</td></tr>
-              <tr><td><strong>ERROR #502</strong></td><td>A new hairstyle couldn't be fully attached - usually too many attachments worn.</td></tr>
-              <tr><td><strong>ERROR #701</strong></td><td>An outfit block in the OCE notecard is broken; defaults were loaded. Export it again from OCE.</td></tr>
-              <tr><td><strong>ERROR #401–#404</strong></td><td>Internal menu errors. Re-open the menu; if it repeats, contact support.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="guide-card">
-          <h3><i class="fa-solid fa-circle-question"></i> Common Problems</h3>
-          <table class="guide-table">
-            <thead><tr><th>Problem</th><th>What to check</th></tr></thead>
-            <tbody>
-              <tr><td>Others can't use my HUD</td><td>Access (Public / Friends / Group / Whitelist) and the permission they need; your minimum range; the Blacklist; Stop CD; that you have an outfit selected and RLV on.</td></tr>
-              <tr><td>Leftover clothes or broken skeleton after a change</td><td>Use <strong>Refresh</strong>. Turn on SkelFix (C) / (R) if it happens often.</td></tr>
-              <tr><td>An option doesn't appear in a body-part menu</td><td>The folder for it is missing (Dress needs <code>Dressed</code>, Underwear needs <code>Underwear</code> or <code>Midwear</code>), or the person lacks the Nudity permission.</td></tr>
-              <tr><td>Hairstyle warning after changing outfit</td><td>Put a link of the hair worn by <code>+Avatar</code> inside a Hairstyle sub-folder.</td></tr>
-              <tr><td>An accessory shows 🛑</td><td>It's inside a <code>+BodyPartX</code> folder and that body part is in another state.</td></tr>
-              <tr><td>My lists are gone</td><td>The HUD's scripts were reset. Import your <code>SCL1</code> backup; next time use Protect Lists.</td></tr>
-              <tr><td>BOM layers bake in the wrong order</td><td>Numbered folders without gaps, a <code>patcher</code> folder, no skins/alphas inside. Ordering is best-effort.</td></tr>
-              <tr><td>My title disappeared</td><td>Auto Hide (hides it while Public Access is off), Hide on Sit, or the outfit's OCE title.</td></tr>
-            </tbody>
-          </table>
-          <div class="callout tip"><i class="fa-solid fa-lightbulb"></i><p>Still stuck? <code>/55 get.support</code> prints the support contact. Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or ask on the <a href="/r/discord">Discord</a>.</p></div>
-        </div>
-      </section>
-
+<!-- guide:pager -->
+<nav class="pager" aria-label="Previous and next chapter">
+  <span></span>
+  <a class="pager-next" href="/official-guide-rev/getting-started/"><span>Next</span>Getting started</a>
+</nav>
+<!-- /guide:pager -->
     </main>
   </div>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
-      <p>Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life.</p>
-      <p>Guide version: <strong>SC4 DEV-5.2 (revised)</strong> &nbsp;·&nbsp; Last revised: 21/12/2026</p>
-    </div>
-  </footer>
-
-  <script>
-    function toggleMobileNav() {
-      var m = document.getElementById('nav-mobile'), btn = document.getElementById('nav-hamburger'), icon = document.getElementById('nav-hamburger-icon');
-      var open = m.classList.toggle('open');
-      m.setAttribute('aria-hidden', !open);
-      btn.setAttribute('aria-expanded', open);
-      icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-    }
-    function closeMobileNav() {
-      var m = document.getElementById('nav-mobile');
-      if (m.classList.contains('open')) toggleMobileNav();
-    }
-    document.addEventListener('click', function (e) {
-      var nav = document.getElementById('site-nav');
-      if (nav && !nav.contains(e.target)) closeMobileNav();
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 640) closeMobileNav();
-    });
-
-    (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('#sidebar-nav a[href^="#"]'));
-      var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-      function update() {
-        var y = window.scrollY + 120, current = -1;
-        for (var i = 0; i < targets.length; i++) {
-          if (targets[i] && targets[i].getBoundingClientRect().top + window.scrollY <= y) current = i;
-        }
-        links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
-      }
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
-  </script>
-
+<!-- guide:footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
+    <p>Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life (English or Spanish), or join the <a href="/r/discord">Discord</a>.</p>
+    <p>Guide for <strong>SC4 DEV-5.3</strong> &nbsp;·&nbsp; Last revised: 21/12/2026</p>
+  </div>
+</footer>
+<script src="/official-guide-rev/rev.js"></script>
+<!-- /guide:footer -->
 </body>
 </html>

@@ -148,9 +148,105 @@ function bakeSitemap() {
   return writeIfChanged(file, out);
 }
 
+/* ── 4. Guide chapters (official-guide-rev/chapters.json) ──
+   Every page under the guide folder carries <!-- guide:topnav|sidebar|mobilenav|pager|footer -->
+   markers; their content is rendered here from chapters.json so the chapter list, numbering and
+   prev/next links live in one place. */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function bakeGuide() {
+  const cfgFile = path.join(ROOT, 'official-guide-rev/chapters.json');
+  if (!fs.existsSync(cfgFile)) return [];
+  const cfg = JSON.parse(read(cfgFile));
+  const ch = cfg.chapters;
+  const url = c => cfg.base + (c.slug ? c.slug + '/' : '');
+  const num = c => ch.filter(x => x.slug).indexOf(c) + 1;
+
+  const chapterLinks = cur => {
+    let out = '', group = null;
+    for (const c of ch) {
+      const here = c === cur ? ' class="active" aria-current="page"' : '';
+      if (!c.slug) { out += `<a href="${url(c)}"${here}><i class="fa-solid ${c.icon}" aria-hidden="true"></i> ${esc(c.title)}</a>\n`; continue; }
+      if (c.group !== group) { group = c.group; out += `<div class="sidebar-label">${esc(group)}</div>\n`; }
+      out += `<a href="${url(c)}"${here}><span class="ch-num">${num(c)}</span> ${esc(c.title)}</a>\n`;
+    }
+    return out + `<div class="sidebar-divider"></div>\n<a href="/commands-guide/">Full commands reference <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`;
+  };
+
+  const topnav = `<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="site-logo">
+      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-wordmark"><b>SUBBI</b><span class="logo-pink">CLOTHES</span><span class="logo-sub">${esc(cfg.guideTitle)}</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="${cfg.base}">Guide</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/outfit-config-editor/">Config Editor</a>
+      <a href="/r/mp" class="nav-cta">Marketplace <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu" aria-expanded="false" aria-controls="nav-mobile">
+      <i class="fa-solid fa-bars" id="nav-hamburger-icon" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="/">Home</a>
+    <a href="${cfg.base}">Guide</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/outfit-config-editor/">Config Editor</a>
+    <a href="/r/mp" class="nav-cta">Marketplace <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </div>
+</nav>`;
+
+  const footer = `<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
+    <p>Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life (English or Spanish), or join the <a href="/r/discord">Discord</a>.</p>
+    <p>Guide for <strong>${esc(cfg.version)}</strong> &nbsp;·&nbsp; Last revised: ${esc(cfg.revised)}</p>
+  </div>
+</footer>
+<script src="${cfg.base}rev.js"></script>`;
+
+  const changed = [];
+  const dir = path.join(ROOT, 'official-guide-rev');
+  for (const c of ch) {
+    const file = path.join(dir, c.slug, 'index.html');
+    if (!fs.existsSync(file)) continue;
+    let src = read(file);
+    if (!/<!-- guide:sidebar -->/.test(src)) continue;
+    const i = ch.indexOf(c), prev = ch[i - 1], next = ch[i + 1];
+    const mobile = `<details class="guide-mobilenav">
+  <summary><i class="fa-solid fa-list" aria-hidden="true"></i> Chapters${c.slug ? ' · ' + esc(c.title) : ''}</summary>
+  <nav class="sidebar-nav" aria-label="Guide chapters">
+${chapterLinks(c)}
+  </nav>
+</details>`;
+    const pager = `<nav class="pager" aria-label="Previous and next chapter">
+${prev ? `  <a class="pager-prev" href="${url(prev)}"><span>Previous</span>${esc(prev.title)}</a>` : '  <span></span>'}
+${next ? `  <a class="pager-next" href="${url(next)}"><span>Next</span>${esc(next.title)}</a>` : '  <span></span>'}
+</nav>`;
+    const blocks = {
+      'guide:topnav': topnav,
+      'guide:sidebar': `<nav class="sidebar-nav" aria-label="Guide chapters">\n${chapterLinks(c)}\n</nav>`,
+      'guide:mobilenav': mobile,
+      'guide:pager': pager,
+      'guide:footer': footer,
+    };
+    for (const [name, html] of Object.entries(blocks)) {
+      if (!new RegExp(`<!-- ${name} -->`).test(src)) throw new Error(`${rel(file)}: missing <!-- ${name} --> markers`);
+      src = upsertBlock(src, name, html);
+    }
+    if (writeIfChanged(file, src)) changed.push(rel(file));
+  }
+  return changed;
+}
+
 /* ── Run ── */
 const changed = [];
 for (const f of walk(ROOT)) if (bakeShell(f)) changed.push(rel(f));
+changed.push(...bakeGuide());
 if (await bakeChangelog()) changed.push('changelog/index.html');
 if (bakeSitemap()) changed.push('sitemap.xml');
 console.log(changed.length ? 'Baked:\n  ' + [...new Set(changed)].join('\n  ') : 'Nothing to bake (already up to date).');

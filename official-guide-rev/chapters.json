@@ -1,0 +1,22 @@
+{
+  "base": "/official-guide-rev/",
+  "guideTitle": "Subbi Clothes Guide",
+  "version": "SC4 DEV-5.3",
+  "revised": "21/12/2026",
+  "chapters": [
+    { "slug": "",                "group": "",                 "title": "Guide home",                    "icon": "fa-house" },
+    { "slug": "getting-started", "group": "Start",            "title": "Getting started",               "icon": "fa-rocket",              "desc": "Set up the HUD and your first avatar, step by step." },
+    { "slug": "folders",         "group": "Start",            "title": "How folders work",              "icon": "fa-folder-tree",         "desc": "Groups, outfits, body parts and states - the logic behind everything." },
+    { "slug": "everyday",        "group": "Use",              "title": "Everyday use",                  "icon": "fa-shirt",               "desc": "Change outfits, dress and undress, quick actions and mixing." },
+    { "slug": "hud",             "group": "Use",              "title": "The HUD buttons",               "icon": "fa-table-columns",       "desc": "What every button on the Mini HUD and the large HUD does." },
+    { "slug": "accessories",     "group": "Use",              "title": "Accessories, hair & HUDs",      "icon": "fa-box-open",            "desc": "Wear items on demand, swap hairstyles, auto-load and smart folders." },
+    { "slug": "sharing",         "group": "Share & protect",  "title": "Sharing & permissions",         "icon": "fa-user-shield",         "desc": "Decide who can touch your HUD and what they can do." },
+    { "slug": "pg-safe",         "group": "Share & protect",  "title": "PG-Safe+",                      "icon": "fa-shield-halved",       "desc": "Make yourself presentable automatically - by region, AFK or button." },
+    { "slug": "personalize",     "group": "Customize",        "title": "Clicker, animations & sounds",  "icon": "fa-wand-magic-sparkles", "desc": "Your title, particles, messages, animations and sounds." },
+    { "slug": "oce",             "group": "Customize",        "title": "Per-outfit settings (OCE)",     "icon": "fa-toolbox",             "desc": "Give each outfit its own title, particles, permissions, tags and more." },
+    { "slug": "settings",        "group": "Customize",        "title": "Settings reference",            "icon": "fa-gears",               "desc": "Every option of the Settings menu and its default value." },
+    { "slug": "backup",          "group": "Help",             "title": "Backup & updates",              "icon": "fa-floppy-disk",         "desc": "Export, import, updates, and moving to a new HUD." },
+    { "slug": "commands",        "group": "Help",             "title": "Chat commands",                 "icon": "fa-terminal",            "desc": "Control the HUD from chat and gestures." },
+    { "slug": "troubleshooting", "group": "Help",             "title": "Troubleshooting",               "icon": "fa-screwdriver-wrench",  "desc": "Error messages and common problems, with fixes." }
+  ]
+}
