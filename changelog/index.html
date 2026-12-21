@@ -435,6 +435,42 @@
   </style>
 </head>
 <body>
+<!-- shell:nav -->
+<nav class="site-nav" id="shell-nav">
+  <div class="nav-inner">
+    <a href="/" class="site-logo">
+      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-wordmark">
+        <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
+        <span class="logo-sub">Changelog</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" data-si="home">Home</a>
+      <a href="/guide/" data-si="guide">Guide</a>
+      <a href="/faq/" data-si="faq">FAQ</a>
+      <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
+      <a href="/r/mp" class="nav-cta"><span data-si="mp">Marketplace</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button data-lang="en" onclick="window.__shell.setLang('en')">EN</button>
+        <button data-lang="es" onclick="window.__shell.setLang('es')">ES</button>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="window.__shell.toggleMobile()" aria-label="Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" id="nav-hamburger-icon"></i>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="/" data-si="home" onclick="window.__shell.closeMobile()">Home</a>
+    <a href="/guide/" data-si="guide" onclick="window.__shell.closeMobile()">Guide</a>
+    <a href="/faq/" data-si="faq" onclick="window.__shell.closeMobile()">FAQ</a>
+    <a href="/outfit-config-editor/" data-si="editor" onclick="window.__shell.closeMobile()">Config Editor</a>
+    <a href="/r/mp" class="nav-cta" onclick="window.__shell.closeMobile()"><span data-si="mp">Marketplace</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</nav>
+<!-- /shell:nav -->
 
   <main>
     <p class="page-eyebrow"><span data-lc="en">Release history</span><span data-lc="es">Historial de versiones</span></p>
@@ -491,10 +527,1426 @@
     </div>
 
     <div class="timeline" id="timeline">
-      <div class="cl-loading">
-        <i class="fa-solid fa-circle-notch fa-spin"></i>
-        <span data-lc="en">Loading changelog…</span><span data-lc="es">Cargando changelog…</span>
-      </div>
+<!-- changelog:static -->
+        <div class="cl-entry dev" data-type="dev" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-5.1</div>
+            <div class="cl-date">2026-08-27</div>
+            <span class="cl-badge dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Medium SC4 DEV update introducing group-level configuration through GCE, experimental Lock Clothes and Lock Avatar systems, new Titler modes, and expanded permission controls - including public access to MixOutfit - alongside a fully rebuilt command system, an overhauled update pipeline, and improvements to Particles, AlphaFix, and administrative access handling.</p>
+              <div class="cl-stats"><span class="cl-stat new">18 new</span><span class="cl-stat chg">17 chg</span><span class="cl-stat fix">9 fix</span></div>
+            </div>
+            <button class="cl-toggle open" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Hide changes</span><span data-lc="es">Ocultar cambios</span>
+            </button>
+            <div class="cl-details open">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added support for <strong>GCE</strong>, the <strong>Group</strong>-level counterpart of OCE, extending per-outfit configuration to entire groups.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <em>experimental</em> <strong>Lock Clothes</strong> functionality.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <em>experimental</em> <strong>Lock Avatar</strong> functionality.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new <strong>Titler</strong> modes:</span></div>
+          <ul class="cl-sublist"><li><strong>Sequential Mode</strong></li><li><strong>Scroll Mode</strong></li></ul>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added subparticles in initial phase (replace texture, color).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Favorite outfits</strong> (Configurable via OCE and notecard).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added Say function.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new <strong>Invite</strong> feature.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a command to restore the previously worn avatar.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a command to protect lists (Whitelist, Blacklist, Masters, Regions) from script resets.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a new experimental function to <strong>transfer lists, permissions, and options to new HUDs</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new web interface for editing options and backups.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added multiple new utility commands. <a href="https://subbiclothes.com/commands-guide/" class="cl-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> See the Commands Guide for details.</a></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a direct access to OCE (your browser) via Settings in the HUD.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Completely rebuilt the command system from the ground up, improving interoperability, consistency, and overall user experience.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Completely overhauled the update system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved Particles system with the following new options:</span></div>
+          <ul class="cl-sublist"><li>Radius</li><li>Alpha start - alpha end</li><li>Glow start - glow end</li><li>Size start - size end</li></ul>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved <strong>AlphaFix</strong> with active support for objects attached to body parts.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Masters now have full access to all options and can no longer be disabled.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Authorized admins will retain access even if they appear on the blacklist.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Bio now works behind a permission. Public allowed by default.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-wip cl-tag-pill" onclick="this.classList.toggle('expanded')" title="WIP"><i class="fa-solid fa-clock"></i><span class="cl-tag-label">&nbsp;WIP</span></span> Added support for <strong>MixOutfit</strong> being accessible to the public through a permission (previously limited to the owner).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-wip cl-tag-pill" onclick="this.classList.toggle('expanded')" title="WIP"><i class="fa-solid fa-clock"></i><span class="cl-tag-label">&nbsp;WIP</span></span> Now supports multiple commands in one line, separated by a semicolon. Example: <code>/55 command1; command2; command3</code></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Changed the default Reload Avatar option from ON to OFF. (By default, avatars will no longer reload.)</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">New submenus in Settings: Permissions, Sounds, and Memory (re-added).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Now you can disable individual HUD sounds and adjust their volume individually (same volume for all).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed an issue where <strong>STOP!</strong> did not trigger visual effects when executed through a command.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed an issue where <strong>Min.Range</strong> and <strong>Public.Distance</strong> were not synchronized. <em>Yes, they're the same setting.</em></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a potential storage issue affecting the <strong>Whitelist</strong> and <strong>Blacklist</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed an issue with HUD texture switching. <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> Currently disabled</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed an issue that could prevent accessories from being removed correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed error where AnimsOnSit OFF was running.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label bug">
+            <i class="fa-solid fa-bug"></i> <span data-lc="en">Known Bugs</span><span data-lc="es">Bugs Conocidos</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">None currently known.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-subversions">
+          <div class="cl-subversions-title"><i class="fa-solid fa-code-branch"></i> <span data-lc="en">Patch history</span><span data-lc="es">Historial de parches</span></div>
+        <div class="cl-sv middle">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Mid</span>
+            <span class="cl-sv-version">DEV-5.1</span>
+            <span class="cl-sv-date">2026-10-05</span>
+            <div class="cl-sv-stats"><span class="cl-stat new">2 new</span><span class="cl-stat chg">1 chg</span><span class="cl-stat fix">3 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Minor fixes and QoL features</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added the option to automatically hide the title when seated, whether alone or with others.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added the ability to block access to accessories based on specific body part states.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Reset Skeleton (C) and Reset Skeleton (R) are now disabled by default. They can be re-enabled through the Settings menu.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Missing descriptions have been corrected.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Memory issues have been fixed.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">An error that increased the likelihood of a stack-heap collision in Clicker has been fixed.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry dev" data-type="dev" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-4.0a</div>
+            <div class="cl-date">2026-07-09</div>
+            <span class="cl-badge dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Major SC4 DEV update focused on administrative control expansion, restoration of legacy systems with modernized behavior, deeper command integration, large-scale menu and memory optimizations, and major improvements to Replace Clothes, Safe Regions, and avatar configuration workflows.</p>
+              <div class="cl-stats"><span class="cl-stat new">9 new</span><span class="cl-stat chg">20 chg</span><span class="cl-stat fix">8 fix</span><span class="cl-stat bug">2 bugs</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 39 changes</span><span data-lc="es">Ver 39 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>extended administrator controls</strong>, which can be requested directly from the HUD owner.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added feature allowing authorized users to <strong>execute commands directly on another user's HUD</strong> (<strong>use with caution</strong>).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Random Outfit</strong> has returned and has been repositioned for greater visibility and easier access.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Reintroduced and improved <strong>Safe Dangerous Regions</strong> system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Replace Clothes</strong> has been fully redesigned and integrated organically into the system. It is <strong>no longer experimental</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Replaced the old per-avatar notecard storage system with the new <strong>OCE (Outfit Config Editor)</strong> tool.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Re-added and improved the hidden <strong>Whitelist/Blacklist easter egg</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added the possibility to create individual <strong>biographies</strong> for each outfit (Use <strong>OCE</strong>)</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The HUD is now resizable through a menu (HUD) and commands. <code>/55 hud size=[value]</code> where [value] is a number between -50 and +50.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Reworked syntax of several commands to improve usability and consistency.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Random Avatar</strong> is now displayed directly inside the <strong>Avatars menu</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The <strong>Commands</strong> HUD option now acts as a direct enable/disable toggle for command execution.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Stop!</strong> can now replace the currently displayed message dynamically.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved visual representation of the <strong>memory report</strong> system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Optimized internal <strong>RLV script</strong> behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Applied minor optimizations to <strong>Settings</strong> and <strong>Outfits</strong> systems.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved main menu appearance with additional visual indicators.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved descriptions and navigation clarity in introduction menus.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Removed legacy scripts: <code>Mem_Regs_List.lsl</code> and <code>Mem_Outfits.lsl</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added visual indicator showing when a user has access through the <strong>Whitelist</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Backhome</strong> now defaults to the user's SL Home location (custom regions can still be configured manually).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new Settings category for improved navigation and future scalability.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added options to enable/disable <strong>SkeletonFix</strong> during avatar replacement and refresh operations.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Updated several default option values:</span></div>
+          <ul class="cl-sublist"><li>Short Names → <strong>True</strong></li><li>Anims OnSit → <strong>False</strong></li><li>Avatars Access → <strong>True</strong></li></ul>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The "Memory" menu was moved inside Others; its future removal is being evaluated.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added "HUD" menu to center all HUD options.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed the <strong>Title Easter Egg</strong> behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where enabling all interaction systems (Clothes, Avatars, Accessories, Hairstyles, and Commands) prevented other users from opening the menu.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Random Avatar</strong> selecting invalid or inappropriate folders.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed truncation issues affecting Outfit, Group, and Accessory names longer than 24 characters.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed outfit replacement message failing to correctly detect the owner's name.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed whitelist/blacklist command management still using parts of the legacy system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Attempt #5: improved recovery handling for the <code>Menu.lsl</code> crash/restart issue, where the HUD menu could stop responding after unexpected simulator failures.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label bug">
+            <i class="fa-solid fa-bug"></i> <span data-lc="en">Known Bugs</span><span data-lc="es">Bugs Conocidos</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Some older command aliases may still behave inconsistently with the revised syntax system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">OCE migration may require manual cleanup for legacy avatar configurations in certain setups.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-subversions">
+          <div class="cl-subversions-title"><i class="fa-solid fa-code-branch"></i> <span data-lc="en">Patch history</span><span data-lc="es">Historial de parches</span></div>
+        <div class="cl-sv hotfix">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Hotfix</span>
+            <span class="cl-sv-version">DEV-4.0a</span>
+            <span class="cl-sv-date">2026-07-15</span>
+            <div class="cl-sv-stats"><span class="cl-stat fix">1 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Fix for the HUD becoming unresponsive after changing regions.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a bug where the <strong>HUD stopped responding when changing regions</strong>.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-dev" data-type="legacy-dev" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-3.1</div>
+            <div class="cl-date">2026-05-12</div>
+            <span class="cl-badge legacy-dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Major SC4 DEV build introducing new avatar-level configuration systems, expanded permission architecture, dynamic title tagging, particle persistence improvements, and a broad restructuring of menus, animations, and core clothing logic, alongside multiple stability fixes and partial system deprecations.</p>
+              <div class="cl-stats"><span class="cl-stat new">9 new</span><span class="cl-stat chg">7 chg</span><span class="cl-stat fix">12 fix</span><span class="cl-stat bug">12 bugs</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 40 changes</span><span data-lc="es">Ver 40 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-replaced cl-tag-pill" onclick="this.classList.toggle('expanded')" title="replaced in DEV-4.0"><i class="fa-solid fa-rotate"></i><span class="cl-tag-label">&nbsp;replaced in DEV-4.0</span></span> Added manual per-avatar configuration via notecard (includes instructions and examples). <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> Permanently replaced in DEV-4.0 - existing configurations may require manual reapplication.</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>dynamic title tags</strong>: <code>{outfit}</code>, <code>{avatar}</code> (auto-updating placeholders).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Dynamic Time Parts</strong> option to Clicker menu (enabled by default), allowing particles to remain active while avatar assets are still loading.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new animation set for clothing interactions: updated crotch undress animation, 2 head undress animations, and face dress/undress animation.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Reintegrated <strong>clothing renaming system</strong> (global, non-per-avatar) using notecard-based configuration.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Reintegrated and expanded <strong>permission system</strong>, now applicable to Whitelist, Friends, and Groups.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Extended <strong>+Avatar system</strong> to full scope (Global, Group, Outfit), replacing <code>-Avatar-</code> and expanding functionality.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Re-enabled <strong>Autoalpha</strong> option in Clicker (previously forced ON, now toggleable OFF).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Restored <strong>Replace Clothes</strong> functionality.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Clothing-related menus reviewed and adjusted to match updated menu management system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Removed <strong>Coat</strong> and <strong>Socks</strong> logic from Torso and Feet systems completely.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Internal code optimizations applied for performance improvements.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD visual style updated for improved consistency and readability.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Hairstyle option is now hidden when <strong>Lock Avatar</strong> is enabled (to reduce confusion).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">1:1 Group/Outfit combinations now skip group selection and directly load the only available outfit instead of forcing Refresh.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Menu logic partially moved from <code>menu.lsl</code> to <code>processormenu.lsl</code> to improve memory handling and support new tag systems.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Safe Undress not applying correctly when enabled.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Accessories menu character limit miscalculation when using special symbols.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed guest-enabled configurations preventing menu from opening correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed complete HUD block caused by third-party interaction conflicts.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed PG-SAFE failing to disable public access properly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Rainbow color option not functioning correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <code>{avatar}</code> and <code>{outfit}</code> tags not updating until avatar change.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed empty title field not restoring default title properly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Title Easter Egg</strong> malfunction.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed empty group selection menu when only one group is available.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed memory accumulation issue in <code>menu.lsl</code> that could lead to crashes during long sessions.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed orphaned listeners in <code>menu.lsl</code> causing potential memory leaks and instability.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label bug">
+            <i class="fa-solid fa-bug"></i> <span data-lc="en">Known Bugs</span><span data-lc="es">Bugs Conocidos</span>
+          </div>
+          <ul class="cl-changes"><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Unable to save avatar information (clothing names, gender, individual settings).</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Dangerous/Safe Regions system not functioning correctly.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Random avatar toggle commands still partially functional via legacy command system.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Title Easter Egg may not display correctly in some cases.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Enabling all systems simultaneously (Clothes, Avatars, Accessories, Hairstyles, Commands) may block menu access for other users.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Random Avatar may occasionally select incorrect folders.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Outfit, Group, and Accessory names longer than 24 characters may not truncate correctly.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Outfit replacement message may fail to correctly detect owner name.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-fixed cl-tag-pill" onclick="this.classList.toggle('expanded')" title="fixed in DEV-4.0"><i class="fa-solid fa-check"></i><span class="cl-tag-label">&nbsp;fixed in DEV-4.0</span></span> Whitelist/blacklist system may still partially rely on legacy implementation.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Using commas in folder names (including tags) may cause unintended menu splitting behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD skin changing is currently disabled.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Some options are not available in Settings menu.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-dev" data-type="legacy-dev" data-vtype="hotfix">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-2.0b</div>
+            <div class="cl-date">2025-11-22</div>
+            <span class="cl-badge legacy-dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Hotfix branch focusing on stability fixes for access control and main menu rendering issues, specifically addressing Public Access state persistence and menu overflow behavior.</p>
+              <div class="cl-stats"><span class="cl-stat fix">2 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 2 changes</span><span data-lc="es">Ver 2 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-subversions">
+          <div class="cl-subversions-title"><i class="fa-solid fa-code-branch"></i> <span data-lc="en">Patch history</span><span data-lc="es">Historial de parches</span></div>
+        <div class="cl-sv hotfix">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Hotfix</span>
+            <span class="cl-sv-version">DEV-2.0a</span>
+            <span class="cl-sv-date">2025-11-22</span>
+            <div class="cl-sv-stats"><span class="cl-stat fix">1 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Fix for Public Access state not persisting correctly on HUD equip or login.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where <strong>Public Access</strong> was automatically deactivated when equipping the HUD or logging in, without updating the HUD indicator.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        <div class="cl-sv hotfix">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Hotfix</span>
+            <span class="cl-sv-version">DEV-2.0b</span>
+            <span class="cl-sv-date">2025-11-22</span>
+            <div class="cl-sv-stats"><span class="cl-stat fix">1 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Fix for main menu overflow issue affecting option visibility.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where <strong>main menu options disappeared when more than 10 options were present</strong>.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-dev" data-type="legacy-dev" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-2.0</div>
+            <div class="cl-date">2025-11-18</div>
+            <span class="cl-badge legacy-dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Major SC4 DEV build introducing a redesigned HUD and menu ecosystem, including a new outfit tagging system, expanded command flexibility, improved BOM handling and performance, and major UX refinements focused on automation, consistency, and reduced script dependency.</p>
+              <div class="cl-stats"><span class="cl-stat new">7 new</span><span class="cl-stat chg">10 chg</span><span class="cl-stat fix">2 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 19 changes</span><span data-lc="es">Ver 19 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a <strong>Filter system</strong> to the Hairstyles menu.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-replaced cl-tag-pill" onclick="this.classList.toggle('expanded')" title="replaced in DEV-4.0"><i class="fa-solid fa-rotate"></i><span class="cl-tag-label">&nbsp;replaced in DEV-4.0</span></span> Introduced a <strong>Tags System</strong> for outfits: tags can now be embedded in folder names using <code>~~</code> (no commas allowed between tags).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>BOM support expanded</strong> to both General and Group levels, with improved performance.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>STOP! command control</strong>, including gesture support for quick access.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added emojis in the Outfits menu for improved visual feedback (including initial selection flow).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added option to disable <strong>autopick</strong> when only one outfit is available for an avatar.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>HUD system reintegrated</strong>, now scriptless and aligned with improved Accessories system behavior.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Filter is now <strong>mandatory</strong> and permanently available as a dedicated menu button.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD system no longer requires manual activation and now uses <strong>automatic folder detection</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>STOP!</strong> now forcibly closes all active menus for users and replaces them with a notification message.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved multiple menu descriptions for clarity and consistency.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Enhanced error messages for better debugging and readability.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Command system made more flexible: accepts multiple input formats (<strong>none toggle</strong>), <code>on/off</code>, <code>1/0</code>, <code>true/false</code>, <code>yes/no</code>, including:</span></div>
+          <ul class="cl-sublist"><li>Unknown commands warnings</li><li>Remote access controls</li><li>Reopen accessories menu</li><li>Animation execution via others module</li></ul>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a bug where the <strong>Filter system</strong> incorrectly mixed permissions between owner and guests.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed an issue where the <strong>STOP! function</strong> did not correctly apply to Avatars, Outfits, or Hairstyles.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-dev" data-type="legacy-dev" data-vtype="middle">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-1.1</div>
+            <div class="cl-date">2025-11-05</div>
+            <span class="cl-badge legacy-dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Medium update introducing menu improvements, expanded particle and avatar refresh features, improved access control handling, and multiple fixes across whitelist/blacklist, navigation, and internal systems.</p>
+              <div class="cl-stats"><span class="cl-stat new">4 new</span><span class="cl-stat chg">1 chg</span><span class="cl-stat fix">4 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 9 changes</span><span data-lc="es">Ver 9 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <code>[↩ Return]</code> buttons to input text dialogs.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added an option to enable <strong>particles on Refresh</strong>. <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> enabled by default</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-wip cl-tag-pill" onclick="this.classList.toggle('expanded')" title="WIP"><i class="fa-solid fa-clock"></i><span class="cl-tag-label">&nbsp;WIP</span></span> Added <strong>Skeleton Fix</strong> to Replace Avatar. Included option to disable it. <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> enabled by default</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>alternative particle textures</strong>.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved Clicker menu descriptions. (New format under evaluation: full migration, hybrid approach, or discard).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where <strong>particle color changes</strong> did not apply correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed missing reference error: <code>colors.note</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a <strong>whitelist/blacklist detection issue</strong> causing unstable or incorrect behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed navigation <strong>Return buttons</strong> not functioning correctly in Clicker menus.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-dev" data-type="legacy-dev" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">DEV-1.0</div>
+            <div class="cl-date">2025-10-31</div>
+            <span class="cl-badge legacy-dev">DEV · SC4</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">First public DEV build of Subbi Clothes 4. Major expansion across commands, access control, body part support, and a broad round of fixes.</p>
+              <div class="cl-stats"><span class="cl-stat new">11 new</span><span class="cl-stat chg">15 chg</span><span class="cl-stat fix">10 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 36 changes</span><span data-lc="es">Ver 36 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories and Outfits will now convert symbols to emojis.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>All BPS</strong> now support <strong>underwear / midwear</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Selecting the same avatar</strong> that is already selected will now work as a <strong>refresh</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The HUD now <strong>accepts commands from objects</strong> owned by the HUD owner.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a <strong>Friends Only</strong> access option. This is cumulative with Group Access and Whitelist.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Option commands once again accept preset values (<code>true</code> / <code>false</code>).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added a <strong>Lock Ankle</strong> option to the menu (Others).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The minimum interaction distance now supports float values (up to 3 decimals, e.g. <code>1.54m</code>) instead of only whole meters.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added over 100 new <strong>named colors</strong> for Overhead text and Particles.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>FixSkeleton function</strong> on Avatar replacement and Refresh, which should fix most issues with broken skeletons after replacements.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <code>[↩ Return]</code> buttons to input dialog menus.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">All tick/cross icons have been replaced with the new versions.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>PG-SAFE</strong> in <strong>BackHome</strong> or Replace mode will now launch normal PG-SAFE if no configuration exists, instead of only showing an error.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">The system now supports <strong>Midwear</strong> as replacement for <strong>Uwear</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories now work with the new menu system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories now interpret symbols dynamically (no fixed order dependency).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Keep Underwear</strong> (in-HUD option) now applies to all existing underwear.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Subbi Clothes will now accept <code>system folders</code> case-insensitively.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added emojis to system options in the menu (Avatar, Settings, HUDs).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Custom Min.Range</strong> messages now accept <code>{R}</code>, which automatically equals the minimum distance value.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved information transfer request channel (reduced false positives).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Visual update of HUD from 3.2 → 3.2.1 (including new icons and small graphic improvements).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved HUD performance to reduce simulator impact.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">White/blacklist can now detect all users around and is no longer limited to 10 users.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">White/blacklist detection range increased from <strong>10m → 20m</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Rainbow</strong> wildcard for colors will no longer select dark colors.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed several typos.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed white/blacklist detection failing for users with names longer than 20 characters.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Midwear (Uwear)</strong> issues on Legs.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>BOM behavior</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a bug where Accessories folders with the same name at different levels caused duplicate options.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed occasional alpha issues in HUD.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed occasional transparent textures around HUD buttons.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <code>[Attach All]</code> and <code>[Detach All]</code> appearing in single-choice folders inside nested folders.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed error when multiple users accessing Accessories simultaneously.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed several minor issues related to Overhead and Title messages.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry stable" data-type="stable" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.3D</div>
+            <div class="cl-date">2025-10-31</div>
+            <span class="cl-badge stable">SC 3.3</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Subbi Clothes 3.3D final revision. Mature release of SC3 system introducing advanced accessories logic, hairstyle hierarchy, group-based body systems, and extensive stability fixes before migration into SC4 architecture.</p>
+              <div class="cl-stats"><span class="cl-stat new">22 new</span><span class="cl-stat chg">8 chg</span><span class="cl-stat fix">14 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 44 changes</span><span data-lc="es">Ver 44 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>LockAnkle command</strong> to prevent extreme ankle rotation (e.g. 300º+ angles when sitting on objects). Commands: <code>/55 lockankle=on</code> / <code>/55 lockankle=off</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">New <strong>Accessories icon system</strong>, allowing SL buttons to display up to <strong>1–3 additional characters</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Forced accessories marker <code>*</code> is no longer displayed, improving button space and allowing <strong>1 extra character</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">System folders (Accessories, Hairstyles, HUDs, etc.) can now start with <code>!</code> for sorting purposes in inventory.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Clicker can now <strong>hide the LL avatar</strong> without requiring an alpha layer.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added shortcut commands for attach/detach accessories: <code>/55++</code> and <code>/55--</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Hairstyle system now supports <strong>group and global levels</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">New Hairstyle condition: an <strong>empty Hairstyle folder disables hairstyle usage</strong> for that avatar (even if set globally/group).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">New Hairstyle condition: a folder with <strong>a single hair automatically equips it as default</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Attach All / Detach All</strong> options inside normal folders (<code>@</code>).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Clicker can now trigger <strong>particles on avatar replacement</strong> (experimental).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Short Name</strong> option in Messages menu (removes "Resident" from displayed names).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new group-level folder type: <strong>+Bits</strong> (bodypart-based undressed content system).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Push animation</strong> for pushing people away.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new optional bodyparts: <strong>Face, TChest, Hands, Waist, Legs</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added command <code>S rem everything</code>, a stronger version of rem everything (can override most attachments unless system-locked).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD now performs <strong>automatic avatar replacement on first setup</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added support for <strong>multi-layer subfoldering</strong> in Accessories system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>reference names for renaming clothes</strong>, including individual renaming support.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Renaming system now supports <strong>spaces in names</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added group-level systems: <strong>+Dressed</strong>, <strong>+Uwear</strong>, <strong>+Underwear</strong>, similar to <strong>+Bits</strong> behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added beta management commands: <code>/55 check beta</code>, <code>/55 get beta</code>.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories are now <strong>sorted alphabetically</strong> by name.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Hairstyle system behavior improved to reduce errors when using global/group configurations.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD now warns about Hairstyle usage even when not actively used.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">First avatar after setup may temporarily <strong>not display Hairstyle option</strong> (single-time behavior).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Random Outfit system now ignores system folders starting with <code>!</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved handling of forced accessories to prevent unintended attachment of <strong>attach/detach special folders</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Renaming system now allows <strong>cleaner and more readable naming with spaces</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved detection and behavior of hidden folders in Attach All logic (permission-aware).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Safe-Away</strong> bug where it was executing even when disabled.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where replacing avatar with the same outfit caused <strong>loss of clothing</strong> due to incorrect swap logic.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed HUD default texture restoration errors.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where <strong>uwear (feet)</strong> was not attaching during Replace / QuickDress / Refresh.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where public chat selection prevented replacement messages from appearing.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where replacing avatar with identical linked objects caused unintended detachment.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle detection errors after avatar replacement (wrong active hair selection).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Accessories path detection issues after returning from subfolders (caused broken navigation and UI glitches).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>+Bits</strong> not detaching correctly in certain replace scenarios.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where Attach All exposed hidden content incorrectly in some cases.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where Hairstyle option was not visible to others even when enabled.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where Hairstyle option incorrectly appeared for owner when no valid configuration existed.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where group-level body systems did not properly detach content when replacing avatars.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed multiple issues with hidden folder handling and access permissions across nested structures.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="middle">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.2D</div>
+            <div class="cl-date">2021-11-23</div>
+            <span class="cl-badge legacy-stable">SC 3.2</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">3.2 subversion line focused on stabilization and UX continuity, introducing major improvements to the Hairstyle system (pagination, state detection, and bald-flash prevention), recovery mechanisms for RLV-related issues, update system reliability (TTL and multi-server fallback), and critical compatibility fixes including viewer-side UI breakage caused by Firestorm updates.</p>
+              <div class="cl-stats"><span class="cl-stat new">5 new</span><span class="cl-stat chg">2 chg</span><span class="cl-stat fix">6 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 13 changes</span><span data-lc="es">Ver 13 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-subversions">
+          <div class="cl-subversions-title"><i class="fa-solid fa-code-branch"></i> <span data-lc="en">Patch history</span><span data-lc="es">Historial de parches</span></div>
+        <div class="cl-sv hotfix">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Hotfix</span>
+            <span class="cl-sv-version">3.2D</span>
+            <span class="cl-sv-date">-</span>
+            <div class="cl-sv-stats"><span class="cl-stat fix">1 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Compatibility hotfix addressing a Firestorm viewer update that broke HUD interface buttons.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Firestorm update <code>6.5.6.66221</code> disabling <strong>MORE</strong> and <strong>SETTINGS</strong> buttons in HUD.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        <div class="cl-sv hotfix">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Hotfix</span>
+            <span class="cl-sv-version">3.2C</span>
+            <span class="cl-sv-date">2021-12-16</span>
+            <div class="cl-sv-stats"><span class="cl-stat new">2 new</span><span class="cl-stat fix">2 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Hotfix addressing Hairstyle pagination issues and improving default hair handling and RLV-related auto-fix behavior.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Hairstyle now displays <strong>[Default Hair]</strong> instead of empty values when no hair is set.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added auto-fix behavior for users experiencing <strong>"RLV IS OFF" errors</strong> during Quick Dress / Quick Undress.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle menu pagination issue where arrows were incorrectly detected as hair items.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle not showing more than one page correctly in menu navigation.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        <div class="cl-sv minor">
+          <div class="cl-sv-head">
+            <span class="cl-sv-type">Minor</span>
+            <span class="cl-sv-version">3.2B</span>
+            <span class="cl-sv-date">2021-11-28</span>
+            <div class="cl-sv-stats"><span class="cl-stat new">3 new</span><span class="cl-stat chg">2 chg</span><span class="cl-stat fix">3 fix</span></div>
+            <button class="cl-sv-toggle" onclick="toggleSv(this)"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          <p class="cl-sv-summary">Hair system improvement update with stability fixes, better RLV handling, and improved update request management.</p>
+          <div class="cl-sv-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>TTL system for update requests</strong> to prevent message/object spam during repeated login/logout or attach/detach cycles.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new updater server in a separate region to reduce false-negative server errors.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added option to disable automatic redelivery of objects when new updates are released (HUD still shows update icon).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Hairstyle system now detaches old hair only after new hair is successfully attached (prevents <strong>bald flashes</strong>).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added clearer error descriptions for issues <strong>#26</strong> and <strong>#27</strong> related to the Hairstyle system.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle not correctly detecting attached hair in some cases.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle persisting incorrect hair state after Refresh or Re-Dress.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed error handling for <strong>RLV OFF</strong> scenarios during Quick Dress / Quick Undress.</span></div>
+        </li></ul>
+        </div></div>
+        </div>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.2</div>
+            <div class="cl-date">2021-11-23</div>
+            <span class="cl-badge legacy-stable">SC 3.2</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Introduces stability fixes across permissions, animations, avatar replacement, and UI behavior, along with new remote access controls, temporary security lists, and improved clothing management tools.</p>
+              <div class="cl-stats"><span class="cl-stat new">8 new</span><span class="cl-stat chg">4 chg</span><span class="cl-stat fix">6 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 18 changes</span><span data-lc="es">Ver 18 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added temporary <strong>whitelist and blacklist system</strong> (auto-clears on HUD detach or logout, also manually clearable via command).</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-replaced cl-tag-pill" onclick="this.classList.toggle('expanded')" title="replaced in DEV-2.0"><i class="fa-solid fa-rotate"></i><span class="cl-tag-label">&nbsp;replaced in DEV-2.0</span></span> Added <strong>SWITCH command</strong> as temporary replacement for the Enable/Disable system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>remote access system</strong> via command (menu opening from distance up to 20m, subject to clicker restrictions).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added commands for remote access toggle: <code>/55 remote=TRUE</code> / <code>/55 remote=FALSE</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added external remote menu command for others: <code>/45 sc:[name] menu</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added toggle for <strong>unknown command warning system</strong>: <code>/55 unknown command warning=TRUE/FALSE</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added ability to individually rename single clothing items again.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added missing description entry for <strong>OnSitAnim</strong> option in <strong>MORE menu</strong>.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Re-Dress</strong> system improved: no longer causes avatar disappearance when wearing current objects; still applies dressing logic correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Updated <strong>PG-SAFE</strong> and <strong>Mode Menu</strong> descriptions for clarity and typo corrections.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Updated content for <code>/55 show commands</code> output.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved system behavior for remote access to match clicker restrictions (distance standardized to 20m).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed sound/animation icon bug.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>W.Permissions</strong> menu not showing Hair option after reopening.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed random avatar and replace command issue where last body state was not detached correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed hidden coat system bug that persisted after previous coat improvements.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Re-Dress</strong> behavior causing avatar disappearance in certain states.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed multiple typos and description issues in PG-SAFE and Mode menus.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="minor">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.1B</div>
+            <div class="cl-date">2021-11-14</div>
+            <span class="cl-badge legacy-stable">SC 3.1</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Minor update focused on performance improvements, UI stability fixes, and better error handling across Settings, Accessories, and avatar replacement systems.</p>
+              <div class="cl-stats"><span class="cl-stat new">4 new</span><span class="cl-stat chg">6 chg</span><span class="cl-stat fix">3 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 13 changes</span><span data-lc="es">Ver 13 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added updater system <strong>update icon indicator</strong> for clearer update visibility.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added error message when HUD cannot find a valid update server.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added configurable <strong>2-second safety delay</strong> when replacing avatar using <code>-Avatar-</code> base to prevent extended naked states.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added command to configure avatar replacement delay timing.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved <strong>Public Chat</strong> accessory message to clearly indicate ownership and remove ambiguity.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Forced accessory messages no longer display <code>*</code> for improved visual cleanliness.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Settings startup process optimized to reduce loading time.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved handling of <strong>Public Chat / Mute</strong> mode state persistence after HUD reopen.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved menu description handling for clothing-related 'others' options.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Error #8</strong> system behavior changed: messages now only display up to 10 times before auto-disabling.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Settings taking too long to initialize.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug with empty options and incorrect menu descriptions in clothing-related menus.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed graphical issue with <strong>Public Chat / Mute</strong> mode not updating correctly after reopening HUD.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.1</div>
+            <div class="cl-date">2021-10-25</div>
+            <span class="cl-badge legacy-stable">SC 3.1</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Introduces major stability fixes across Hairstyles, PG-SAFE, Accessories and navigation systems, along with expanded teleport safety, animation controls, and improved accessory behavior logic.</p>
+              <div class="cl-stats"><span class="cl-stat new">9 new</span><span class="cl-stat chg">7 chg</span><span class="cl-stat fix">7 fix</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 23 changes</span><span data-lc="es">Ver 23 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added secondary updater server for redundancy in case the main updater server fails.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added option to get naked without requiring <strong>Bits</strong> attachment (toggleable in Clothes menu).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added option to control whether animations can be executed while seated on objects.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>PG-SAFE teleport</strong> feature to safe region (on request).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added forced accessory attachment system via naming prefixes: <code>*</code>, <code>#*</code>, <code>@*</code>, <code>@#*</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added ability to customize HUD sounds, including separate sounds for dressing and undressing.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added command to adjust accessory reopen delay: <code>/55 accessories time=[time]</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added command to disable automatic accessory reopening: <code>/55 accessories reopen=[ON/OFF]</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added command to allow animations while others interact with your clothes: <code>/55 others_execute_anims=[TRUE/FALSE]</code>.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Hairstyle</strong> is now considered part of the avatar during Change Avatar, disabling it when only clothing is replaced.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved hidden folder detection using <code>@#</code> and <code>$#</code> combinations.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Experimental replace system now correctly displays bodypart options when replacing empty states with another avatar.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Removed Contact link from menu descriptions to prevent 512-character overflow errors.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Optimized several internal scripts for performance improvements.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessory forced-attachment rules improved for consistency.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Transfer system improved to distribute data more efficiently.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>PG-SAFE</strong> menu not reopening correctly.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed return buttons in PG-SAFE and Access menus routing to main settings instead of correct submenu.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed crotch animation timing delay issues.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed whitelist/blacklist command failures.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed default command initialization not working.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Clicker exposing local position in specific interaction cases.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Hairstyle handling bugs during avatar replacement (in experimental scenarios).</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="middle">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.0E</div>
+            <div class="cl-date">2021</div>
+            <span class="cl-badge legacy-stable">SC 3.0</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Mid update (3.0a – 3.0e). Adds new remove/add commands, HUD skin replacement, RGB title color, overhead hex colors, auto-hide title, sock detection, and multiple fixes across whitelist commands, button visibility, and clicker behavior.</p>
+              <div class="cl-stats"><span class="cl-stat new">15 new</span><span class="cl-stat chg">9 chg</span><span class="cl-stat fix">6 fix</span><span class="cl-stat hud">1 hud</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 31 changes</span><span data-lc="es">Ver 31 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories now support the special folder <strong>Attach</strong> - its content is attached when the accessory is removed.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUDs now support subfolders <code>@normal</code> and <code>$autodetach</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Auto hide/show title depending on whether public access is on or off (<strong>Autohide</strong> option).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Title can now change color in real time (<strong>RGB</strong> option).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Overhead message color can now be set in hexadecimal format (e.g. <code>#FFFFFF</code>).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD can now attempt to fix underwear issues when the same underwear is placed in both Dressed and Underwear. <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> Takes 5s during which you will be naked - not recommended, use Uwear instead</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD can now detect Underwear/Uwear in Feet as socks. <span class="cl-tag tag-note"><i class="fa-solid fa-circle-info fa-xs"></i> Socks take priority over Underwear - both + Uwear are supported</span></span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new command system improvements (expanded <code>/55</code> command set):</span></div>
+          <ul class="cl-sublist"><li><code>/55 rem everything</code> - Removes all content inside Subbi_Clothes.</li><li><code>/55 rem acc all</code> - Removes all accessories at once.</li><li><code>/55 rem acc ?</code> - Removes specific accessories.</li><li><code>/55 rem hud ?</code> - Removes HUDs (works even when HUD is off).</li><li><code>/55 add acc ?</code> - Adds accessories.</li><li><code>/55 add hud ?</code> - Adds HUDs (works even when HUD is off).</li><li><code>/55 bom load time=[seconds]</code> - Adjusts BOM layer loading delay per avatar (default 0.2s).</li></ul>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Replaced 2 icons in dark mode.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved <strong>Color Menu</strong> description for overhead messages - now warns about invalid format or wildcard.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added an easier way to add people to whitelist or blacklist (same region, less than 10m, legacy name shorter than 24 characters).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved description of <code>/55 help</code>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Improved error descriptions for errors <strong>#2</strong>, <strong>#6</strong>, and <strong>#14</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Updated <strong>MAIN MENU</strong> description (owner view).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Settings script has been optimized.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Semi Automatic Folders</strong> now provides notecards to explain alternative folders instead of objects.</span></div>
+        </li><li class="deprecated">
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-replaced cl-tag-pill" onclick="this.classList.toggle('expanded')" title="replaced in DEV-2.0"><i class="fa-solid fa-rotate"></i><span class="cl-tag-label">&nbsp;replaced in DEV-2.0</span></span> <code>/55 enable</code> and <code>/55 disable</code> were temporarily non-functional - replaced by the unified command system in DEV-2.0.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed a bugged texture (stop people touching).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed bug where buttons sometimes remained invisible until right-clicking the HUD.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed visual bug when replacing avatar with page 1 open.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed whitelist and blacklist commands not working.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Set Default</strong> commands not working at all.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Clicker sharing its local position when clicked in a specific area.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label hud">
+            <i class="fa-solid fa-display"></i> <span data-lc="en">HUD Changes</span><span data-lc="es">Cambios en HUD</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD skins can now be replaced - also added a <strong>black-red</strong> version.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+        <div class="cl-entry legacy-stable" data-type="legacy-stable" data-vtype="major">
+          <div class="cl-meta">
+            <div class="cl-version">Subbi Clothes 3.0</div>
+            <div class="cl-date">2021</div>
+            <span class="cl-badge legacy-stable">SC 3.0</span>
+          </div>
+          <div class="cl-body">
+            <div class="cl-header">
+              <p class="cl-summary">Major 3.0 release featuring a full HUD v3 redesign, deep rework of core systems (Memory, Settings, Outfits, Accessories), expanded PG-SAFE and access control logic, improved outfit management automation, and extensive stability fixes across the entire architecture.</p>
+              <div class="cl-stats"><span class="cl-stat new">24 new</span><span class="cl-stat chg">25 chg</span><span class="cl-stat fix">15 fix</span><span class="cl-stat hud">8 hud</span></div>
+            </div>
+            <button class="cl-toggle" onclick="toggleEntry(this)">
+              <i class="fa-solid fa-chevron-down"></i> <span data-lc="en">Show 72 changes</span><span data-lc="es">Ver 72 cambios</span>
+            </button>
+            <div class="cl-details">
+        <div class="cl-group">
+          <div class="cl-group-label new">
+            <i class="fa-solid fa-plus"></i> <span data-lc="en">New</span><span data-lc="es">Nuevo</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>chat command system</strong> (gesture-compatible for faster execution).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Random Outfit system</strong> with sound, message feedback, and external availability.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Clothes Access control</strong>, allowing restriction of access to clothing systems.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added advanced <strong>underwear management modes</strong> (full / top only / bottom only).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new underwear persistence system using <strong>Uwear</strong> folders (legacy compatible with Underwear).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added animation system for self-interactions (can be disabled): torso, crotch, feet, arms add/remove states.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>hairstyle replacement function</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added temporary compatibility solution for V-Tech and similar systems (<strong>AlphaFix</strong> folder).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added BOM load order workaround system (manual assisted mode available).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added option for <strong>constant overhead messages</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added system allowing Accessories to <strong>auto-detach conflicting items</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added subfolder system for Accessories: <code>@</code> (standard hierarchy) and <code>$</code> (auto-detach on switch).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><span class="cl-tag tag-wip cl-tag-pill" onclick="this.classList.toggle('expanded')" title="WIP"><i class="fa-solid fa-clock"></i><span class="cl-tag-label">&nbsp;WIP</span></span> Added experimental <strong>Replace Clothes system</strong> (future feature, partially implemented).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added Easter Egg elements in whitelist/blacklist system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>Group Access</strong> system for shared group permissions.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added beta notification system directly inside HUD main menu.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added automatic alphabetical ordering for avatars and outfits.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added <strong>dangerous region system</strong> where PG-SAFE is always forced.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added warning system for Transfer operations.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added automatic correction for double spaces in whitelist/blacklist entries.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added full redesign of <strong>Coat system (Torso)</strong>, now called <strong>"Covered (In Coat)"</strong>, with smarter auto-attach behavior.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added direct Accessories access from <strong>MiniHUD</strong>.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added notification when new beta version is available.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added improved color system with up to <strong>16.5 million possible colors</strong> for messages.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label chg">
+            <i class="fa-solid fa-arrow-right-arrow-left"></i> <span data-lc="en">Changed</span><span data-lc="es">Cambios</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Chat command system now supports gestures for faster execution.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD scripts now run independently (HUD system decoupled from core clothing scripts).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Transfer system improved: now sends data in segmented messages instead of a single payload.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Updater system integrated into Settings.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Outfit configuration (names, gender, etc.) now auto-saves.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Settings system split into two scripts for scalability (introduces potential legacy instability).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Options renamed and reorganized for clarity.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Several options moved into submenus for improved navigation.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Swap</strong> button moved from MiniHUD to Settings &gt; More.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Add Nude</strong> and <strong>Local BP</strong> moved to Clothes menu.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>PG-SAFE</strong> rating options (G/M/A) moved into Rating submenu.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Default outfit behavior now applies fallback naming and Neutral gender when no saved outfit exists.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Underwear option is hidden when empty.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>Quick Dress</strong> and <strong>PG-SAFE</strong> no longer re-detach already worn clothes unnecessarily.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories menu now reopens automatically after interaction.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Avatar and outfit names are now sorted alphabetically.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessories system now includes built-in symbol documentation.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Memory system split into two dedicated modules (profiles vs security/regions).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Outfits system split into multiple scripts for future expansion.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>PG-SAFE Away</strong> now works across all regions (no rate limitation).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>PG-SAFE</strong> now supports automatic accessory detachment (configurable).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text"><strong>MiniHUD</strong> now has direct access to Accessories system.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">O.H.Options menu improved visually and structurally.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Main menu descriptions improved for third-party users.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Accessory system now reopens menus automatically after actions (may cause issues in high-lag regions).</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label fix">
+            <i class="fa-solid fa-wrench"></i> <span data-lc="en">Fixed</span><span data-lc="es">Correcciones</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed issue where folder names longer than 24 characters caused instability.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed socks-related misconfiguration bug.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Pull Away</strong> button conflict during active clothing interactions.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed Filter system not working for Avatars/Outfits.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed undressed state inconsistencies.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed accessory update desync introduced in previous version.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed accessory message inconsistencies.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed color propagation bug affecting nearby HUD users.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed <strong>Quick Undress</strong> ignoring Bits/Undressed folder rules in non-default setups.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed multiple HUD-related bugs.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed transfer system data corruption issues.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed potential mutual overwrite of shared memory data.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed several Memory system stability issues.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Fixed multiple typo errors and outdated descriptions.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Applied multiple minor stability fixes across systems.</span></div>
+        </li></ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label hud">
+            <i class="fa-solid fa-display"></i> <span data-lc="en">HUD Changes</span><span data-lc="es">Cambios en HUD</span>
+          </div>
+          <ul class="cl-changes"><li>
+          <div class="cl-item-row"><span class="cl-item-text">Introduced <strong>HUD v3.0</strong> (mesh redesign), fully rebuilt (twice iterated).</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD now includes expanded option set and redesigned iconography.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">New button layout and improved navigation flow.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Graphical redesign across the entire interface.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Significantly optimized performance and reduced footprint.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD size reduced while increasing functionality.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">Added new interaction modes.</span></div>
+        </li><li>
+          <div class="cl-item-row"><span class="cl-item-text">HUD now supports editability and future modular expansion.</span></div>
+        </li></ul>
+        </div></div>
+          </div>
+        </div>
+<!-- /changelog:static -->
     </div>
     <div class="cl-empty" id="clEmpty" style="display:none;">
       <i class="fa-solid fa-timeline"></i>
@@ -504,6 +1956,27 @@
     <a href="./data.json" class="raw-data-link"><i class="fa-solid fa-code"></i> <span data-lc="en">View raw changelog data (JSON)</span><span data-lc="es">Ver datos del changelog en bruto (JSON)</span></a>
   </main>
 
+  <!-- shell:footer -->
+<footer class="site-footer" id="shell-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
+      <p data-si-html="footer_contact">Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.</p>
+      <p class="footer-version" data-si-html="footer_version">Latest release: <strong>v3.3D</strong> &nbsp;·&nbsp; 4.0 DEV: Early access</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="/r/mp"                data-si="mp">Marketplace</a>
+      <a href="/guide/"              data-si="guide">Guide</a>
+      <a href="/faq/"                data-si="faq">FAQ</a>
+      <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
+      <a href="/changelog/"          data-si="changelog">Changelog</a>
+      <a href="/stable-vs-dev/"      data-si="compare">Stable vs DEV</a>
+      <a href="/r/discord"           data-si="discord">Discord</a>
+      <a href="/privacy/"            data-si="privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- /shell:footer -->
   <script src="/js/shell.js"></script>
   <script>
 

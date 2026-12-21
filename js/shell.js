@@ -117,9 +117,9 @@
 </footer>`;
   }
 
-  /* ── Inject ── */
-  document.body.insertAdjacentHTML('afterbegin', buildNav(LOGO_SUB.en));
-  document.body.insertAdjacentHTML('beforeend',  buildFooter());
+  /* ── Inject (skipped when _tools/bake.mjs already baked it into the HTML) ── */
+  if (!document.getElementById('shell-nav'))    document.body.insertAdjacentHTML('afterbegin', buildNav(LOGO_SUB.en));
+  if (!document.getElementById('shell-footer')) document.body.insertAdjacentHTML('beforeend',  buildFooter());
 
   /* ── Mobile menu ── */
   function getMobileEl() { return document.getElementById('nav-mobile'); }
