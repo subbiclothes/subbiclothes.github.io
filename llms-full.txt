@@ -23,10 +23,12 @@ Works with any mesh body and any avatar type - not locked to a specific body bra
 On bodies with active deformers (e.g. Kemono, non-humanoid avatars) some dress/undress
 animations can sit slightly off; everything else works the same.
 Requires an up-to-date viewer with RLV (RLVa) support and RLV enabled. Firestorm 7.2+ is
-strongly recommended. Any up-to-date RLV viewer works; Alchemy has a few known viewer-side
-issues but the HUD can still work there. Outdated viewers and builds from the first PBR release
-(around the 7.1 era) often have bugs that stop the HUD from working. NOT compatible: the
-official Second Life viewer and Black Dragon (neither supports RLV).
+strongly recommended. Any up-to-date RLV viewer works. Alchemy has a few known viewer-side
+issues, but the HUD can still work there.
+
+NOT compatible: the official Second Life viewer and Black Dragon (no RLV support). Outdated
+viewers and builds from the first PBR release (around the 7.1 era) often stop the HUD from
+working.
 
 Licensing: the HUD and the Clicker are Copy and Modify, not Transfer (sounds, animations and
 some content are customizable; the scripts themselves are not editable). Sales are final: no

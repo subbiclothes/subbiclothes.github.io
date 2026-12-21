@@ -185,15 +185,15 @@
             <tr><td><code>Dressed</code></td><td>Dressed</td><td>The normal clothes.</td></tr>
             <tr><td><code>Underwear</code></td><td>In underwear</td><td>Panties, briefs, a bra… - removed again when you dress.</td></tr>
             <tr><td><code>Midwear</code></td><td>Dressed <strong>and</strong> in underwear</td><td>Underwear that stays on under your clothes. (<code>Uwear</code> is the old name and still works.)</td></tr>
-            <tr><td><code>Bits</code></td><td>Naked</td><td>Explicit nudity: genitals, nipples. Shown as <span class="ui">Naked</span>; hidden from people without the Nudity permission.</td></tr>
-            <tr><td><code>Undressed</code></td><td>Naked</td><td>Safe nudity: bare feet, nails, a bare face. Shown as <span class="ui">Undress</span>; always available. Ignored if the same body part has <code>Bits</code>.</td></tr>
+            <tr><td><code>Bits</code></td><td>Naked</td><td>Explicit nudity: genitals, nipples. Shown as <span class="ui">Naked</span>, and hidden from people without the Nudity permission.</td></tr>
+            <tr><td><code>Undressed</code></td><td>Naked</td><td>Safe nudity: bare feet, nails, a bare face. Shown as <span class="ui">Undress</span>, and always available. Ignored if the same body part has <code>Bits</code>.</td></tr>
           </tbody>
         </table>
 
         <div class="example">
           <div class="example-title">Example: a sheer top with a bra visible underneath</div>
           <p><code>Torso/Dressed</code> → the top · <code>Torso/Midwear</code> → the bra · <code>Torso/Bits</code> → nipples.<br>
-          Dressed shows top + bra; <span class="ui">Underwear</span> shows only the bra; <span class="ui">Naked</span> shows the nipples.</p>
+          <span class="ui">Dress</span> shows top + bra. <span class="ui">Underwear</span> shows only the bra. <span class="ui">Naked</span> shows the nipples.</p>
         </div>
 
         <h3>Midwear, Keep Undies or duplicate links?</h3>
@@ -271,7 +271,7 @@
           <dt><code>*</code> Auto-load</dt><dd>The accessory is worn automatically when the outfit loads. <em>Example:</em> <code>*Collar</code></dd>
           <dt><code>+TorsoN</code> State-locked</dt><dd>Accessories that only work while a body part is in a given state. See <a href="/official-guide-rev/accessories/#state-locked">chapter 5</a>.</dd>
         </dl>
-        <div class="callout"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><code>#</code> hides a folder from Subbi Clothes only; collars and relays can still see it. A name starting with <code>.</code> (dot) hides it from RLV completely - so Subbi Clothes can't use it either.</p></div>
+        <div class="callout"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p><code>#</code> hides a folder from Subbi Clothes only. Collars and relays can still see it. A name starting with <code>.</code> (dot) hides it from RLV completely - so Subbi Clothes can't use it either.</p></div>
         <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>Hiding or un-hiding an outfit with <code>#</code> doesn't break its <a href="/official-guide-rev/oce/">OCE settings</a>: they're found with or without the <code>#</code>.</p></div>
       </section>
 

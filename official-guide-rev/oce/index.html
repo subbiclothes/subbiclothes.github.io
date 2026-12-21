@@ -115,7 +115,7 @@
         <div class="tldr-title">In short</div>
         <ul>
           <li>OCE is a free web editor. It writes the notecard <code>![SC] - OutfitsSettings (OCE)</code> inside your HUD.</li>
-          <li>Settings apply while that outfit is worn; outfits without settings use your normal ones.</li>
+          <li>Settings apply while that outfit is worn. Outfits without settings use your normal ones.</li>
           <li>A <code>Group/*</code> block sets defaults for a whole group.</li>
         </ul>
       </div>
@@ -155,7 +155,7 @@
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
-            <div class="step-body"><h4>Configure</h4><p>Pick an outfit and set what you want. The web version saves your work automatically.</p></div>
+            <div class="step-body"><h4>Configure</h4><p>Pick an outfit and set what you want. The web version remembers your work automatically, outfit configurations included, so you can come back to it any time. The in-world version doesn't keep anything between uses.</p></div>
           </div>
           <div class="step-item">
             <div class="step-num">4</div>
@@ -166,7 +166,7 @@
             <div class="step-body"><h4>Load the outfit</h4><p>The settings apply the next time the outfit loads - or right away with <span class="ui">Refresh</span>.</p></div>
           </div>
         </div>
-        <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>The box also includes an <strong>SC Outfit Config Editor</strong> object that opens OCE inside Second Life. The web browser is recommended, because it auto-saves.</p></div>
+        <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>The box also includes an <strong>SC Outfit Config Editor</strong> object that opens OCE inside Second Life. The web browser is recommended, because only the web version remembers your previous work.</p></div>
       </section>
 
       <section class="guide-card" id="group">
@@ -174,7 +174,7 @@
         <p>A block named <code>Legacy Perky/*</code> applies to every outfit of that group. An outfit's own block then overrides it, field by field.</p>
         <div class="example">
           <div class="example-title">Example</div>
-          <p><code>Kemono/*</code> sets the hover and the item names for all your Kemono outfits; <code>Kemono/Red Demon</code> only adds its red title and particles.</p>
+          <p><code>Kemono/*</code> sets the hover and the item names for all your Kemono outfits, and <code>Kemono/Red Demon</code> only adds its red title and particles.</p>
         </div>
         <p>Hiding an outfit with <code>#</code> doesn't break its settings - they're found with or without the <code>#</code>.</p>
       </section>

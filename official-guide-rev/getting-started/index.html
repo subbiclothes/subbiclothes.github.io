@@ -135,20 +135,22 @@
       <section class="guide-card" id="before">
         <h2><i class="fa-solid fa-list-check" aria-hidden="true"></i>0. Before you start</h2>
         <p>Subbi Clothes works through <strong>RLV</strong>, a viewer feature that lets scripts wear and remove items for you. Without it, nothing works.</p>
+        <p>The steps in this guide use <strong>Firestorm</strong>. Other RLV viewers have the same options, sometimes under slightly different names.</p>
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">✓</div>
-            <div class="step-body"><h4>Use an up-to-date RLV viewer</h4><p>Firestorm 7.2 or newer is recommended. The official Second Life viewer and Black Dragon don't support RLV. Very old viewers, and builds from the first PBR release (around the 7.1 era), often break the HUD.</p></div>
+            <div class="step-body"><h4>Use an up-to-date RLV viewer</h4><p><strong>Firestorm 7.2 or newer is recommended.</strong> Any other up-to-date viewer with RLV support works too.</p></div>
           </div>
           <div class="step-item">
             <div class="step-num">✓</div>
-            <div class="step-body"><h4>Turn RLVa on, then restart the viewer</h4><p>In Firestorm: <span class="ui">Preferences › Firestorm › Extras › Allow Remote Scripted Viewer Controls (RLVa)</span>. The change only applies after a restart.</p></div>
+            <div class="step-body"><h4>Turn RLVa on, then restart the viewer</h4><p>In Firestorm: <span class="ui">Preferences › Firestorm › Extras › Allow Remote Scripted Viewer Controls (RLVa)</span>. The option only takes effect after you close the viewer and log in again.</p></div>
           </div>
           <div class="step-item">
             <div class="step-num">✓</div>
             <div class="step-body"><h4>Back up your current look</h4><p>Save what you're wearing now as a viewer outfit. Subbi Clothes never deletes anything, but it's a handy way back while you learn.</p></div>
           </div>
         </div>
+        <div class="callout warn"><i class="fa-solid fa-ban" aria-hidden="true"></i><p><strong>These viewers won't work:</strong> the official Second Life viewer and Black Dragon (no RLV support). Very old viewers, and builds from the first PBR release (around the 7.1 era), often break the HUD too - update first.</p></div>
       </section>
 
       <section class="guide-card" id="unpack">
@@ -156,9 +158,9 @@
         <p>Open the <strong>Unpacker</strong> from your Marketplace delivery. You'll get:</p>
         <dl class="defs">
           <dt>Subbi Clothes 4 DEV-5.3</dt><dd>The HUD - the main system.</dd>
-          <dt>Subbi Clothes Clicker</dt><dd>Worn on your body. Lets others open your menu by touching you, and shows your title and particles. Always use the one from the same box as your HUD.</dd>
+          <dt>Subbi Clothes Clicker</dt><dd>Worn on your body. Lets others open your menu by touching you, and shows your title and particles. Always use the one that came in the same folder as your HUD.</dd>
           <dt>SC Semi Automatic Folders v4 (SAF)</dt><dd>Builds your folders in step 2.</dd>
-          <dt>SC Outfit Config Editor (OCE)</dt><dd>Optional - opens the per-outfit editor in-world. The <a href="/outfit-config-editor/">web version</a> is recommended (it auto-saves).</dd>
+          <dt>SC Outfit Config Editor (OCE)</dt><dd>Optional - opens the per-outfit editor inside Second Life. The <a href="/outfit-config-editor/">web version</a> is recommended: it remembers your previous work automatically, outfit configurations included. The in-world version doesn't keep anything between uses.</dd>
           <dt>SC BOM Creator v3 (BC3)</dt><dd>Optional - only if you use BOM layers (tattoos, skin overlays).</dd>
           <dt>IMPORTANT NOTES</dt><dd>A short summary of this page.</dd>
         </dl>
@@ -188,6 +190,11 @@
 
       <section class="guide-card" id="assemble">
         <h2><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>3. Assemble your first outfit</h2>
+        <p>Two words you'll see all through this guide:</p>
+        <dl class="defs">
+          <dt>Body-part folders</dt><dd><code>Head</code>, <code>Torso</code>, <code>Arms</code>, <code>Crotch</code>, <code>Feet</code> - plus <code>Face</code>, <code>Upper</code>, <code>Hands</code>, <code>Waist</code>, <code>Legs</code> and <code>Bodysuit</code> if you add them.</dd>
+          <dt>States</dt><dd>The folders inside each body part: <code>Dressed</code>, <code>Underwear</code> and <code>Bits</code> - plus <code>Midwear</code> and <code>Undressed</code> when you need them.</dd>
+        </dl>
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">1</div>
@@ -195,7 +202,7 @@
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
-            <div class="step-body"><h4>Give every body part its states</h4><p>Copy the folders <code>Dressed</code>, <code>Underwear</code> and <code>Bits</code>, and paste them inside each body-part folder: <code>Head</code>, <code>Torso</code>, <code>Arms</code>, <code>Crotch</code>, <code>Feet</code> (and the extra ones, if you created them). The folders themselves include these instructions.</p></div>
+            <div class="step-body"><h4>Give every body part its states</h4><p>Copy the three state folders - <code>Dressed</code>, <code>Underwear</code> and <code>Bits</code> - and paste them inside each body-part folder (and inside the extra ones, if you created them). The folders themselves include these instructions.</p></div>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
@@ -245,18 +252,36 @@
 
         <h3>Where does each item go?</h3>
         <table class="guide-table">
-          <thead><tr><th>Item</th><th>Folder</th></tr></thead>
+          <thead><tr><th>Item</th><th>Folder</th><th>Why</th></tr></thead>
           <tbody>
-            <tr><td>Body, head, skin, shape, eyes, ears, tail, body alpha, your usual hair</td><td><code>+Avatar</code></td></tr>
-            <tr><td>A t-shirt, a dress top</td><td><code>Torso/Dressed</code></td></tr>
-            <tr><td>Pants, a skirt</td><td><code>Crotch/Dressed</code></td></tr>
-            <tr><td>Shoes</td><td><code>Feet/Dressed</code></td></tr>
-            <tr><td>Panties, briefs (only when undressing)</td><td><code>Crotch/Underwear</code></td></tr>
-            <tr><td>Genitals, nipples</td><td><code>Crotch/Bits</code>, <code>Torso/Bits</code></td></tr>
+            <tr><td>Body, head, skin, shape, eyes, ears, tail, body alpha, your usual hair</td><td><code>+Avatar</code></td><td>Always worn with this outfit.</td></tr>
+            <tr><td>T-shirt, top</td><td><code>Torso/Dressed</code></td><td></td></tr>
+            <tr><td>Jacket or coat worn over the top</td><td><code>Upper/Dressed</code></td><td>Take the jacket off and keep the top.</td></tr>
+            <tr><td>A bra you only see when the top comes off</td><td><code>Torso/Underwear</code></td><td></td></tr>
+            <tr><td>A bra that should also show under a sheer top</td><td><code>Torso/Midwear</code></td><td>Worn both dressed and in underwear.</td></tr>
+            <tr><td>Nipples</td><td><code>Torso/Bits</code></td><td></td></tr>
+            <tr><td>Pants, skirt</td><td><code>Crotch/Dressed</code></td><td></td></tr>
+            <tr><td>Belt</td><td><code>Waist/Dressed</code></td><td></td></tr>
+            <tr><td>Panties, briefs</td><td><code>Crotch/Underwear</code></td><td>Or <code>Crotch/Midwear</code> to keep them under the skirt.</td></tr>
+            <tr><td>Genitals</td><td><code>Crotch/Bits</code></td><td></td></tr>
+            <tr><td>Socks, stockings</td><td><code>Legs/Dressed</code></td><td></td></tr>
+            <tr><td>Shoes, plus the feet they need (e.g. high-heel feet)</td><td><code>Feet/Dressed</code></td><td></td></tr>
+            <tr><td>Your bare or flat feet</td><td><code>Feet/Undressed</code></td><td>They come back when the shoes come off.</td></tr>
+            <tr><td>A one-piece dress, a catsuit</td><td><code>Bodysuit/Dressed</code></td><td>For pieces that cover several body parts.</td></tr>
+            <tr><td>Hat · glasses</td><td><code>Head/Dressed</code> · <code>Face/Dressed</code></td><td>Or in <code>Accessories</code>, to wear them whenever you like.</td></tr>
           </tbody>
         </table>
-        <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>Want underwear that stays <em>visible under</em> your clothes (a bra under a see-through top)? Use a <code>Midwear</code> folder instead of duplicating links - see <a href="/official-guide-rev/folders/#states">states</a>.</p></div>
-        <div class="callout warn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p>Always use <strong>links</strong>, never your original items. Links can live in several folders at once, and your originals stay untouched.</p></div>
+        <div class="example">
+          <div class="example-title">What happens when you press each state (Torso)</div>
+          <dl class="defs">
+            <dt><span class="ui">Dress</span></dt><dd><code>Dressed</code> and <code>Midwear</code> are worn. <code>Underwear</code> and <code>Bits</code> come off.</dd>
+            <dt><span class="ui">Underwear</span></dt><dd><code>Underwear</code> and <code>Midwear</code> are worn. <code>Dressed</code> comes off.</dd>
+            <dt><span class="ui">Naked</span></dt><dd>Everything in the body part comes off, then <code>Bits</code> is worn.</dd>
+          </dl>
+        </div>
+        <h3>Midwear in one minute</h3>
+        <p><code>Underwear</code> is only worn in the underwear state. <code>Midwear</code> is underwear that is also worn under your clothes - use it for anything that should stay visible while dressed, like a bra under a sheer top or panties under a short skirt. Don't put the same link in both <code>Dressed</code> and <code>Underwear</code>: it causes small glitches during changes, and that's exactly what Midwear avoids.</p>
+        <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p><strong>Use links whenever you can.</strong> Keep your original items well organized in your inventory and link them into these folders, instead of making copies (identical but separate items). A link can sit in several folders at once, and the original stays where it is.</p></div>
       </section>
 
       <section class="guide-card" id="wear">
@@ -268,7 +293,7 @@
           </div>
           <div class="step-item">
             <div class="step-num green">2</div>
-            <div class="step-body"><h4>Add the Clicker</h4><p>Right-click the <strong>Clicker</strong> from the same box › <span class="ui">Add</span>. It usually goes on the chest; neck or head work too. It's optional but highly recommended: without it, nobody can open your menu by touching you, and there's no title, particles or auto alpha.</p></div>
+            <div class="step-body"><h4>Add the Clicker</h4><p>Right-click the <strong>Clicker</strong> from the same folder › <span class="ui">Add</span>. It goes on the chest by default, but you can wear it anywhere: many people put it on the neck or above the head (some positions may need a small resize of the Clicker). It's optional but highly recommended: without it, nobody can open your menu by touching you, and there's no title, particles or auto alpha.</p></div>
           </div>
         </div>
       </section>
@@ -289,21 +314,18 @@
             <div class="step-body"><h4>Done!</h4><p>The HUD removes what you were wearing and puts on the outfit you picked. From now on, touching the HUD opens your main menu.</p></div>
           </div>
         </div>
-        <details class="more">
-          <summary>It says "No avatars detected", or my outfit isn't listed</summary>
-          <div>
-            <ul>
-              <li>Check the path: <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code>, with at least one outfit inside each group.</li>
-              <li>Detach and re-attach the HUD so it reads your folders again.</li>
-              <li>Just created the folders? Second Life sometimes needs a relog before it sees them.</li>
-            </ul>
-          </div>
-        </details>
+        <h3>If something's missing</h3>
+        <dl class="defs">
+          <dt>"No avatars detected. Make sure you have created a folder in #RLV/Subbi_Clothes/…"</dt><dd>There's no <code>~Subbi_Clothes</code> folder inside <code>#RLV</code>, or it has no group folder inside. (The message writes the path without the <code>~</code> - your <code>~Subbi_Clothes</code> folder is fine.)</dd>
+          <dt>"⚠️ ERROR #203: No outfit folders detected…"</dt><dd>The group you picked has no outfit folder inside. Every group needs at least one.</dd>
+          <dt>No message, but nothing is worn</dt><dd>The outfit folder is empty. Fill it with your avatar (step 4).</dd>
+        </dl>
+        <div class="callout tip"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>After fixing your folders, <strong>detach and re-attach the HUD</strong>: until it reads them again, it can keep showing the previous error. If you only just created the folders, Second Life may need a relog before it sees them.</p></div>
 
         <h3>You're all set when…</h3>
         <ul>
           <li>Picking the outfit dresses your avatar completely.</li>
-          <li>The main menu shows one button per body part (<span class="ui">Torso</span>, <span class="ui">Crotch</span>…).</li>
+          <li>The main menu shows one button for each body-part folder you created (<span class="ui">Torso</span>, <span class="ui">Crotch</span>…).</li>
           <li><span class="ui">Torso</span> › <span class="ui">Underwear</span> takes the top off and leaves your underwear.</li>
         </ul>
         <div class="callout"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>Nobody else can use your HUD yet - everything starts closed. When you're ready, see <a href="/official-guide-rev/sharing/">Sharing &amp; permissions</a>.</p></div>

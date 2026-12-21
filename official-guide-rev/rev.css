@@ -1,6 +1,7 @@
 /* ── Subbi Clothes Guide (multi-page) - extends css/guide.css ── */
 
-/* Readability */
+/* Readability: lighter greys than guide.css for body text (contrast ~9:1 on the card background) */
+:root { --text-muted: #b9b9cb; --text-dim: #8e8ea4; }
 .guide-content { font-size: 17px; }
 .guide-content p, .guide-content li, .guide-content dd { max-width: 74ch; }
 .guide-content h2 { font-family: 'Orbitron', monospace; font-size: 19px; color: var(--text); letter-spacing: .5px; margin: 0 0 14px; scroll-margin-top: 90px; }

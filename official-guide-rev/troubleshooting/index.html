@@ -130,11 +130,11 @@
 
         <details class="more">
           <summary>The HUD doesn't respond, or shows an RLV error</summary>
-          <div><p>Your viewer doesn't support RLV or has it off. Use an up-to-date RLV viewer, turn on RLVa (Firestorm: <span class="ui">Preferences › Firestorm › Extras › Allow Remote Scripted Viewer Controls (RLVa)</span>), restart the viewer and re-attach the HUD.</p></div>
+          <div><p>Your viewer doesn't support RLV or has it off. Use an up-to-date RLV viewer, turn on RLVa (Firestorm: <span class="ui">Preferences › Firestorm › Extras › Allow Remote Scripted Viewer Controls (RLVa)</span>), restart the viewer and re-attach the HUD.</p><p>The official Second Life viewer and Black Dragon don't support RLV, so the HUD can't work on them.</p></div>
         </details>
         <details class="more">
           <summary>"No avatars detected", or my outfit isn't listed</summary>
-          <div><p>The HUD can't find <code>#RLV/~Subbi_Clothes/&lt;Group&gt;/&lt;Outfit&gt;/</code>. Check the names and that every group has at least one outfit. Re-attach the HUD; if you just created the folders, relog. See <a href="/official-guide-rev/getting-started/">Getting started</a>.</p></div>
+          <div><ul><li><strong>"No avatars detected"</strong>: there's no <code>~Subbi_Clothes</code> folder in <code>#RLV</code>, or no group folder inside it.</li><li><strong>"ERROR #203"</strong>: the group has no outfit folder inside.</li><li><strong>No message, but nothing is worn</strong>: the outfit folder is empty.</li></ul><p>After fixing the folders, detach and re-attach the HUD - it can keep showing the old error until it reads them again. If you only just created the folders, relog. See <a href="/official-guide-rev/getting-started/#first-start">Getting started</a>.</p></div>
         </details>
         <details class="more">
           <summary>Clothes stay on after a change, or my shape looks deformed</summary>
@@ -142,7 +142,7 @@
         </details>
         <details class="more">
           <summary>Did Subbi Clothes break or delete my avatar?</summary>
-          <div><p>No - it can't modify or delete items; it only wears and removes them through RLV. If you used links, your originals are untouched in your inventory. Press <span class="ui">Refresh</span>, and check that the outfit's <code>+Avatar</code> folder contains every part of your body.</p></div>
+          <div><p>No. It can't modify or delete items, it only wears and removes them through RLV. If you used links, your originals are untouched in your inventory. Press <span class="ui">Refresh</span>, and check that the outfit's <code>+Avatar</code> folder contains every part of your body.</p></div>
         </details>
         <details class="more">
           <summary>Other people can't use my HUD</summary>
@@ -176,20 +176,21 @@
         </details>
         <details class="more">
           <summary>My whitelist and other lists are gone</summary>
-          <div><p>The HUD's scripts were reset. Import your backup; next time use <span class="ui">Protect Lists</span>. See <a href="/official-guide-rev/backup/">Backup &amp; updates</a>.</p></div>
+          <div><p>The HUD's scripts were reset. Import your backup. Next time, use <span class="ui">Protect Lists</span>. See <a href="/official-guide-rev/backup/">Backup &amp; updates</a>.</p></div>
         </details>
       </section>
 
       <section class="guide-card" id="errors">
         <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Error messages</h2>
         <dl class="defs">
+          <dt>"No avatars detected"</dt><dd>No <code>~Subbi_Clothes</code> folder in <code>#RLV</code>, or no group inside it.</dd>
           <dt>ERROR #201</dt><dd>RLV isn't enabled in your viewer.</dd>
           <dt>ERROR #202</dt><dd>Your Clicker doesn't match the HUD version. Wear the Clicker from the same box.</dd>
           <dt>ERROR #203</dt><dd>The group you chose has no outfit folders.</dd>
           <dt>ERROR #602</dt><dd>The outfit given to a command (<code>@@…</code>) doesn't exist or is empty.</dd>
           <dt>ERROR #502</dt><dd>A hairstyle couldn't fully attach - usually too many attachments worn.</dd>
-          <dt>ERROR #701</dt><dd>An outfit block in the OCE notecard is broken; defaults were used. Export it again from OCE.</dd>
-          <dt>ERROR #401-#404</dt><dd>Internal menu errors. Re-open the menu; if it repeats, contact support.</dd>
+          <dt>ERROR #701</dt><dd>An outfit block in the OCE notecard is broken, so the default settings were used. Export it again from OCE.</dd>
+          <dt>ERROR #401-#404</dt><dd>Internal menu errors. Re-open the menu. If it repeats, contact support.</dd>
         </dl>
       </section>
 
