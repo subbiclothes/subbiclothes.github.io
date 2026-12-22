@@ -100,6 +100,9 @@
   </nav>
 </details>
 <!-- /guide:mobilenav -->
+<!-- guide:notice -->
+<div class="version-note" role="note"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><p>Written for <strong>Subbi Clothes 4 DEV-5.3</strong>. Using <strong>DEV-4.0a</strong>? Most of this guide applies, but features marked <span class="v53">New in 5.3</span> arrive with the free update, and some menus are organized differently. The <a href="/r/guide">4.0 guide</a> is still available.</p></div>
+<!-- /guide:notice -->
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/official-guide-rev/">Guide</a> › Settings reference</nav>
       <header class="page-head">
         <h1>Settings <span>reference</span></h1>
@@ -110,6 +113,7 @@
         </div>
       </header>
 
+      <div class="callout"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><p>This is the DEV-5.3 menu layout. On DEV-4.0a some options live in other submenus (for example <span class="ui">Others</span>), and the ones marked <span class="v53">New in 5.3</span> aren't there yet.</p></div>
       <nav class="toc" aria-label="On this page">
         <span class="toc-label">Submenus</span>
         <a href="#access">Access</a><a href="#animations">Animations</a><a href="#rules">Avatar Rules</a><a href="#clicker">Clicker</a><a href="#clothes">Clothes</a><a href="#cmd">CMD</a><a href="#hud">HUD</a><a href="#memory">Memory</a><a href="#messages">Messages</a><a href="#oce">OCE (WEB)</a><a href="#pgsafe">PG-SAFE</a><a href="#range">Range</a><a href="#sounds">Sounds</a>
@@ -124,7 +128,7 @@
           <dt>Group Access</dt><dd>✖️ People with your active group tag can use it.</dd>
           <dt>Friends Access</dt><dd>✖️ Your friends can use it.</dd>
           <dt>Whitelist · Blacklist · Masters</dt><dd>Manage those lists.</dd>
-          <dt>Permissions</dt><dd>What each category can do, plus per-person permissions.</dd>
+          <dt>Permissions <span class="v53">New in 5.3</span></dt><dd>What each category can do, plus per-person permissions.</dd>
         </dl>
         <p>→ <a href="/official-guide-rev/sharing/">Sharing &amp; permissions</a></p>
       </section>
@@ -136,13 +140,13 @@
           <dt>Anims onsit</dt><dd>✖️ Also while sitting.</dd>
           <dt>Lock Ankles</dt><dd>✖️ Avoid heel glitches.</dd>
           <dt>SkelFix (C) · SkelFix (R)</dt><dd>✖️ Reset the skeleton after an avatar change · after Refresh.</dd>
-          <dt>Replace Anim · Cover Anims</dt><dd>Animation while changing avatar · covering poses while naked.</dd>
+          <dt>Replace Anim · Cover Anims <span class="v53">New in 5.3</span></dt><dd>Animation while changing avatar · covering poses while naked.</dd>
         </dl>
         <p>→ <a href="/official-guide-rev/personalize/#animations">Animations</a></p>
       </section>
 
       <section class="guide-card" id="rules">
-        <h2><i class="fa-solid fa-masks-theater" aria-hidden="true"></i>🎭 Avatar Rules</h2>
+        <h2><i class="fa-solid fa-masks-theater" aria-hidden="true"></i>🎭 Avatar Rules <span class="v53">New in 5.3</span></h2>
         <dl class="defs">
           <dt>Lock Avatar</dt><dd>✖️ Keep your body when changing outfit. Only the clothes change.</dd>
           <dt>Reload Avatar</dt><dd>✖️ Re-dress your last outfit when the HUD starts.</dd>
@@ -168,7 +172,7 @@
       </section>
 
       <section class="guide-card" id="cmd">
-        <h2><i class="fa-solid fa-terminal" aria-hidden="true"></i>⌨️ CMD</h2>
+        <h2><i class="fa-solid fa-terminal" aria-hidden="true"></i>⌨️ CMD <span class="v53">New in 5.3</span></h2>
         <dl class="defs">
           <dt>cmdWarning</dt><dd>✖️ Tell you when a command isn't recognised.</dd>
           <dt>Remote</dt><dd>✖️ Allow commands from others on <code>/45</code>.</dd>
@@ -188,7 +192,7 @@
       </section>
 
       <section class="guide-card" id="memory">
-        <h2><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>💾 Memory</h2>
+        <h2><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>💾 Memory <span class="v53">New in 5.3</span></h2>
         <dl class="defs">
           <dt>Export · Import</dt><dd>Back up or restore settings, permissions and lists.</dd>
           <dt>Memory Report</dt><dd>Free memory of each script - useful for support.</dd>
@@ -204,13 +208,13 @@
           <dt>Gender</dt><dd>Neutral (default), Male or Female.</dd>
           <dt>Notifications</dt><dd>✔️ Tell you when someone interacts with you.</dd>
           <dt>Short Names</dt><dd>✔️ Drop "Resident" from names.</dd>
-          <dt>Stop Msg · Stop CD</dt><dd>The stop message · the block time after Stop! (0 = off).</dd>
-          <dt>Stop w/o Notifs</dt><dd>✖️ Show Stop! even with Notifications off.</dd>
+          <dt>Stop Msg · Stop CD <span class="v53">New in 5.3</span></dt><dd>The stop message · the block time after Stop! (0 = off).</dd>
+          <dt>Stop w/o Notifs <span class="v53">New in 5.3</span></dt><dd>✖️ Show Stop! even with Notifications off.</dd>
         </dl>
       </section>
 
       <section class="guide-card" id="oce">
-        <h2><i class="fa-solid fa-toolbox" aria-hidden="true"></i>🧰 OCE (WEB)</h2>
+        <h2><i class="fa-solid fa-toolbox" aria-hidden="true"></i>🧰 OCE (WEB) <span class="v53">New in 5.3</span></h2>
         <p>Opens the Outfit Config Editor in your browser. → <a href="/official-guide-rev/oce/">Per-outfit settings</a></p>
       </section>
 
@@ -233,12 +237,12 @@
           <dt>Min.Range</dt><dd>✔️ People must be close to touch you.</dd>
           <dt>Set range</dt><dd>5 m by default (minimum 1).</dd>
           <dt>Response</dt><dd>Message for people out of range. <code>{R}</code> shows the range.</dd>
-          <dt>R.Notifs · Notifs CD</dt><dd>✔️ Tell you when someone out of range touches you · 2 s between alerts.</dd>
+          <dt>R.Notifs · Notifs CD <span class="v53">New in 5.3</span></dt><dd>✔️ Tell you when someone out of range touches you · 2 s between alerts.</dd>
         </dl>
       </section>
 
       <section class="guide-card" id="sounds">
-        <h2><i class="fa-solid fa-volume-high" aria-hidden="true"></i>🔊 Sounds</h2>
+        <h2><i class="fa-solid fa-volume-high" aria-hidden="true"></i>🔊 Sounds <span class="v53">New in 5.3</span></h2>
         <dl class="defs">
           <dt>Sounds</dt><dd>✔️ All HUD sounds.</dd>
           <dt>Dress SFX · Avatar SFX</dt><dd>✔️ Dress, undress and hair sounds · ✔️ outfit-change sound.</dd>

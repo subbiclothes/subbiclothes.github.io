@@ -100,6 +100,9 @@
   </nav>
 </details>
 <!-- /guide:mobilenav -->
+<!-- guide:notice -->
+<div class="version-note" role="note"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><p>Written for <strong>Subbi Clothes 4 DEV-5.3</strong>. Using <strong>DEV-4.0a</strong>? Most of this guide applies, but features marked <span class="v53">New in 5.3</span> arrive with the free update, and some menus are organized differently. The <a href="/r/guide">4.0 guide</a> is still available.</p></div>
+<!-- /guide:notice -->
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/official-guide-rev/">Guide</a> › Clicker, animations &amp; sounds</nav>
       <header class="page-head">
         <h1>Clicker, <span>animations</span> &amp; sounds</h1>
@@ -153,11 +156,11 @@
           <dt><span class="ui">Set Position</span></dt><dd>Move the text up or down.</dd>
           <dt><span class="ui">Set Duration</span></dt><dd>How many seconds interaction messages stay visible.</dd>
           <dt><span class="ui">Auto Hide</span></dt><dd>Hide the title while Public Access is off.</dd>
-          <dt><span class="ui">Hide on Sit (S)</span> · <span class="ui">(C)</span></dt><dd>Hide it while you sit · only while you sit together with someone else.</dd>
+          <dt><span class="ui">Hide on Sit (S)</span> · <span class="ui">(C)</span> <span class="v53">New in 5.3</span></dt><dd>Hide it while you sit · only while you sit together with someone else.</dd>
         </dl>
         <h3>Live values</h3>
         <p>These words are replaced automatically: <code>{outfit}</code> (your outfit), <code>{avatar}</code> (your group), <code>{me}</code> (your name), <code>{range}</code> (your minimum range).</p>
-        <h3>Animated titles</h3>
+        <h3>Animated titles <span class="v53">New in 5.3</span></h3>
         <div class="code-block">#SEQ#Hello!|I'm {me}|Today: {outfit}     ← shows each phrase in turn
 #SEQ:5#One|Two|Three                    ← 5 seconds per phrase
 #SCROLL#A long text that scrolls sideways like a ticker</div>
@@ -165,7 +168,7 @@
       </section>
 
       <section class="guide-card" id="particles">
-        <h2><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>Particles</h2>
+        <h2><i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>Particles <span class="v53">New in 5.3</span></h2>
         <p>Three layers - <strong>Principal</strong>, <strong>Sub 1</strong> and <strong>Sub 2</strong> - play on outfit changes. Pick a layer in <span class="ui">Clicker › Particles</span> and set:</p>
         <dl class="defs">
           <dt>Basic</dt><dd><span class="ui">Enable</span>, <span class="ui">Texture</span>, <span class="ui">Color</span>, <span class="ui">Duration</span>, <span class="ui">Pattern</span> (drop, explode, angle, cone).</dd>
@@ -194,14 +197,14 @@
           <dt><span class="ui">Anims onsit</span></dt><dd>Also play them while sitting. Off by default.</dd>
           <dt><span class="ui">Lock Ankles</span></dt><dd>Keeps your ankles still to avoid heel glitches.</dd>
           <dt><span class="ui">SkelFix (C)</span> · <span class="ui">SkelFix (R)</span></dt><dd>Reset a deformed skeleton after changing avatar · after Refresh. Off by default - turn them on if your shape looks wrong after a change.</dd>
-          <dt><span class="ui">Replace Anim</span></dt><dd>An animation played while your avatar changes: on/off, <span class="ui">Duration</span> (7 s by default), <span class="ui">Animation</span>, and <span class="ui">On Refresh</span>.</dd>
-          <dt><span class="ui">Cover Anims</span></dt><dd>A pose that covers your chest (Top) or crotch (Bottom) while that part is naked through <code>Bits</code>. Pick a size for each.</dd>
+          <dt><span class="ui">Replace Anim</span> <span class="v53">New in 5.3</span></dt><dd>An animation played while your avatar changes: on/off, <span class="ui">Duration</span> (7 s by default), <span class="ui">Animation</span>, and <span class="ui">On Refresh</span>.</dd>
+          <dt><span class="ui">Cover Anims</span> <span class="v53">New in 5.3</span></dt><dd>A pose that covers your chest (Top) or crotch (Bottom) while that part is naked through <code>Bits</code>. Pick a size for each.</dd>
         </dl>
         <p>From chat: <code>/55 anim.replace off</code>, <code>/55 anim.cover top on</code>, <code>/55 anim.reset</code> (back to defaults).</p>
       </section>
 
       <section class="guide-card" id="sounds">
-        <h2><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Sounds</h2>
+        <h2><i class="fa-solid fa-volume-high" aria-hidden="true"></i>Sounds <span class="v53">New in 5.3</span></h2>
         <p>In <span class="ui">Settings › Sounds</span>: <span class="ui">Sounds</span> switches them all, <span class="ui">Dress SFX</span> the dress, undress and hairstyle sounds, <span class="ui">Avatar SFX</span> the outfit-change sound, and <span class="ui">Volume</span> sets one level for all (0-100%).</p>
       </section>
 

@@ -231,6 +231,7 @@ ${next ? `  <a class="pager-next" href="${url(next)}"><span>Next</span>${esc(nex
       'guide:topnav': topnav,
       'guide:sidebar': `<nav class="sidebar-nav" aria-label="Guide chapters">\n${chapterLinks(c)}\n</nav>`,
       'guide:mobilenav': mobile,
+      'guide:notice': cfg.notice ? `<div class="version-note" role="note"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><p>${cfg.notice}</p></div>` : '',
       'guide:pager': pager,
       'guide:footer': footer,
     };
