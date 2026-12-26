@@ -220,14 +220,6 @@
                 <span data-lc="es">Cualquiera cuya categoría de acceso (Public, Whitelist, Friends o Group) tenga el permiso <code>Remote</code> activado, y que además tenga permiso para el comando que esté ejecutando dentro de esa misma categoría.<br><br>Los comandos deben llevar el prefijo <code>sc:</code> seguido del legacy name del dueño, p. ej. <code>/45 sc:Jane Softpaw menu</code>.</span>
               </td>
             </tr>
-            <tr>
-              <td><code>/75</code></td>
-              <td><span data-lc="en">Admins only</span><span data-lc="es">Solo admins</span></td>
-              <td>
-                <span data-lc="en">Administration channel, reserved for the creator and hardcoded admin UUIDs. Maintenance/support tooling - not relevant to end users, not documented here.</span>
-                <span data-lc="es">Canal de administración, reservado para el creador y UUIDs de admin fijados en el código. Herramientas de mantenimiento/soporte - no relevante para usuarios finales, no documentado aquí.</span>
-              </td>
-            </tr>
           </tbody>
         </table>
       </div>
@@ -267,8 +259,8 @@
       <div class="cmd-card">
         <h2><i class="fa-solid fa-table-list"></i> <span data-lc="en">Command Reference</span><span data-lc="es">Referencia de Comandos</span></h2>
         <p>
-          <span data-lc="en">From the most current DEV-4.1 command tables - still <strong>work in progress</strong>, not fully complete.</span>
-          <span data-lc="es">De las tablas de comandos más recientes de DEV-4.1 - <strong>aún en desarrollo</strong>, no está completa del todo.</span>
+          <span data-lc="en">From the most current DEV-4.1 command tables - still <strong>work in progress</strong>, not fully complete. Some entries belong to development builds and are not available in <strong>DEV-4.0a</strong>, the current recommended version: <code>avatar.lock</code>, <code>clothes.lock</code> (with their <code>.hardlock</code> and <code>.unlock</code> variants) and <code>scfind</code>.</span>
+          <span data-lc="es">De las tablas de comandos más recientes de DEV-4.1 - <strong>aún en desarrollo</strong>, no está completa del todo. Algunas entradas son de versiones en desarrollo y no están disponibles en <strong>DEV-4.0a</strong>, la versión recomendada actual: <code>avatar.lock</code>, <code>clothes.lock</code> (con sus variantes <code>.hardlock</code> y <code>.unlock</code>) y <code>scfind</code>.</span>
         </p>
 
         <div class="cmd-toolbar">
@@ -368,7 +360,7 @@
                   <tr><td><code>hud.size ±N</code></td><td><span data-lc="en">Scale the HUD by a relative amount</span><span data-lc="es">Escala el HUD una cantidad relativa</span></td></tr>
                   <tr><td><code>hud.size.show</code></td><td><span data-lc="en">Show the HUD's current size</span><span data-lc="es">Muestra el tamaño actual del HUD</span></td></tr>
                   <tr><td><code>hud.size.reset</code></td><td><span data-lc="en">Reset the HUD to its default size</span><span data-lc="es">Restablece el HUD a su tamaño por defecto</span></td></tr>
-                  <tr><td><code>hud.texture.&lt;part&gt;=&lt;skin&gt;</code></td><td><span data-lc="en">Change a HUD part's texture</span><span data-lc="es">Cambia la textura de una parte del HUD</span></td></tr>
+                  <tr><td><code>hud.texture.&lt;part&gt;=&lt;skin&gt;</code></td><td><span data-lc="en">Change a HUD part's texture (temporarily disabled in DEV-4.0a)</span><span data-lc="es">Cambia la textura de una parte del HUD (desactivado temporalmente en DEV-4.0a)</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -578,10 +570,10 @@
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
                 <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>getinv [-i] &lt;path&gt;</code></td><td><span data-lc="en">List RLV folders inside <code>Subbi_Clothes/</code></span><span data-lc="es">Lista carpetas RLV dentro de <code>Subbi_Clothes/</code></span></td></tr>
+                  <tr><td><code>getinv [-i] &lt;path&gt;</code></td><td><span data-lc="en">List RLV folders inside <code>~Subbi_Clothes/</code></span><span data-lc="es">Lista carpetas RLV dentro de <code>~Subbi_Clothes/</code></span></td></tr>
                   <tr><td><code>rem.all [-s]</code> / <code>rem.&lt;path&gt;</code></td><td><span data-lc="en">Detach everything, or a specific path. <code>rem.*</code> also works as <code>remove.*</code> / <code>detach.*</code></span><span data-lc="es">Quita todo, o una ruta específica. <code>rem.*</code> también funciona como <code>remove.*</code> / <code>detach.*</code></span></td></tr>
                   <tr><td><code>sc.stop</code><span class="cmd-aka">alias: <code>sc stop</code></span></td><td><span data-lc="en">Stop active interactions - same effect as physically touching the push-away button</span><span data-lc="es">Detiene interacciones activas - mismo efecto que tocar físicamente el botón de apartar</span></td></tr>
-                  <tr><td><code>sc.unlock &lt;path&gt;</code></td><td><span data-lc="en">Force-unlock a specific folder path under <code>Subbi_Clothes/</code> (raw RLV unlock, for stuck folders)</span><span data-lc="es">Fuerza el desbloqueo de una ruta concreta dentro de <code>Subbi_Clothes/</code> (desbloqueo RLV directo, para carpetas atascadas)</span></td></tr>
+                  <tr><td><code>sc.unlock &lt;path&gt;</code></td><td><span data-lc="en">Force-unlock a specific folder path under <code>~Subbi_Clothes/</code> (raw RLV unlock, for stuck folders)</span><span data-lc="es">Fuerza el desbloqueo de una ruta concreta dentro de <code>~Subbi_Clothes/</code> (desbloqueo RLV directo, para carpetas atascadas)</span></td></tr>
                   <tr><td><code>invite &lt;name&gt;</code></td><td><span data-lc="en">Send a nearby avatar a clickable link that opens your menu for them (subject to your normal access permissions)</span><span data-lc="es">Envía a un avatar cercano un link pulsable que les abre tu menú (sujeto a tus permisos de acceso normales)</span></td></tr>
                   <tr><td><code>menu</code></td><td><span data-lc="en">Open the outfit menu for yourself - same as touching the HUD/Clicker</span><span data-lc="es">Abre el menú de outfits para ti mismo - igual que tocar el HUD/Clicker</span></td></tr>
                   <tr><td><code>help</code></td><td><span data-lc="en">Link to this guide, in chat</span><span data-lc="es">Enlace a esta guía, en el chat</span></td></tr>
