@@ -245,7 +245,12 @@ body::before {
   .logo-wordmark { font-size: 15px; letter-spacing: 1.5px; }
   .logo-sub { font-size: 10px; letter-spacing: 1px; }
 }
-@media (max-width: 370px) { .logo-sub { display: none; } }
+@media (max-width: 370px) {
+  .logo-sub { display: none; }
+  .site-logo { gap: 6px; }
+  .logo-wordmark { letter-spacing: 0.5px; }
+  .lang-switcher button { padding: 5px 7px; }
+}
 
 /* Marketplace inside mobile menu: same look as other links */
 .nav-mobile a.nav-cta {
