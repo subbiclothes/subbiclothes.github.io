@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Subbi Clothes - Legacy vs DEV (3.3D vs 4.0a)</title>
+  <title>Subbi Clothes - Legacy vs DEV (3.3D vs 5.3)</title>
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
-  <meta name="description" content="Feature-by-feature comparison between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-4.0a, the developer-recommended version.">
+  <meta name="description" content="What changes between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-5.3 (coming soon): new, reworked, improved, fixed, temporarily disabled and removed features, plus known issues.">
   <link rel="canonical" href="https://subbiclothes.com/stable-vs-dev/">
   <!-- OpenGraph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subbiclothes.com/stable-vs-dev/">
   <meta property="og:site_name" content="Subbi Clothes">
-  <meta property="og:title" content="Subbi Clothes - Legacy vs DEV (3.3D vs 4.0a)">
-  <meta property="og:description" content="Feature-by-feature comparison between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-4.0a, the developer-recommended version.">
+  <meta property="og:title" content="Subbi Clothes - Legacy vs DEV (3.3D vs 5.3)">
+  <meta property="og:description" content="What changes between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-5.3 (coming soon): new, reworked, improved, fixed, temporarily disabled and removed features, plus known issues.">
   <meta property="og:image" content="https://subbiclothes.com/img/store-thumnail.png">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Subbi Clothes - Legacy vs DEV (3.3D vs 4.0a)">
-  <meta name="twitter:description" content="Feature-by-feature comparison between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-4.0a, the developer-recommended version.">
+  <meta name="twitter:title" content="Subbi Clothes - Legacy vs DEV (3.3D vs 5.3)">
+  <meta name="twitter:description" content="What changes between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-5.3 (coming soon): new, reworked, improved, fixed, temporarily disabled and removed features, plus known issues.">
   <!-- JSON-LD structured data -->
   <script type="application/ld+json">
   {
@@ -42,8 +42,8 @@
       },
       {
         "@type": "WebPage",
-        "name": "Subbi Clothes - Legacy vs DEV (3.3D vs 4.0a)",
-        "description": "Feature-by-feature comparison between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-4.0a, the developer-recommended version.",
+        "name": "Subbi Clothes - Legacy vs DEV (3.3D vs 5.3)",
+        "description": "What changes between Subbi Clothes 3.3D (legacy) and Subbi Clothes 4 DEV-5.3 (coming soon): new, reworked, improved, fixed, temporarily disabled and removed features, plus known issues.",
         "url": "https://subbiclothes.com/stable-vs-dev/",
         "isPartOf": {
           "@type": "WebSite",
@@ -64,74 +64,100 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="/css/shell.css">
   <style>
-    /* ── Page-specific: comparison tables, cards, badges ──
-       Reuses shell.css tokens (--pink, --bg-card, --border-dim, etc.) so this
-       page matches Home/FAQ/Changelog exactly. Only badge accent colors are
-       new - shell.css has no notion of NEW/IMPROVED/FIXED/REMOVED. */
-    :root {
-      --c-blue:     rgba(59,130,246,0.12);
-      --c-blue-b:   rgba(59,130,246,0.35);
-      --c-green:    rgba(29,230,138,0.1);
-      --c-green-b:  rgba(29,230,138,0.3);
-      --c-yellow:   rgba(245,166,35,0.1);
-      --c-yellow-b: rgba(245,166,35,0.35);
-      --c-red:      rgba(239,68,68,0.1);
-      --c-red-b:    rgba(239,68,68,0.35);
-    }
-
+    /* ── Page-specific: version cards, tags, filters and comparison tables ──
+       Everything else reuses the shell.css tokens. */
+    html { scroll-padding-top: 150px; }
     main { flex: 1; }
     .cmp-wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
-
     .page-eyebrow { font-size: var(--fs-label); letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-
     .section-header { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
     .section-header i { color: var(--pink); font-size: 20px; }
-    .section-header h1 { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text); }
-    .section-intro { color: var(--text-muted); font-size: var(--fs-body); margin-bottom: 24px; max-width: 760px; }
+    .section-header h1 { font-family: 'Orbitron', monospace; font-size: 22px; font-weight: 700; letter-spacing: 1px; line-height: 1.3; color: var(--text); }
+    .section-intro { color: var(--text); font-size: var(--fs-lead); margin-bottom: 24px; max-width: 760px; }
 
-    .cmp-card { background: var(--bg-card); border: 1px solid var(--border-dim); border-left: 3px solid var(--pink); border-radius: var(--radius-lg); padding: 32px; margin-bottom: 28px; max-width: 100%; overflow-x: auto; }
-    .cmp-card h2 { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; color: var(--text); text-transform: uppercase; margin: 0 0 16px; }
-    .cmp-card > p { color: var(--text-muted); font-size: var(--fs-body); margin-bottom: 14px; }
+    .versions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ver-card { background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--radius-lg); padding: 22px 24px; }
+    .ver-card-new { border-color: var(--pink); box-shadow: 0 0 28px var(--pink-glow); }
+    .ver-card h2 { font-family: 'Orbitron', monospace; font-size: 19px; line-height: 1.3; }
+    .ver-card-new h2 { color: var(--pink); }
+    .ver-state { font-weight: 700; margin: 2px 0 8px; }
+    .ver-card p:last-child { color: #c9bdd8; font-size: var(--fs-body); }
+    .verdict { display: flex; gap: 12px; margin: 16px 0 40px; padding: 16px 20px; border-radius: var(--radius); background: var(--bg-panel); border: 1px solid var(--border); }
+    .verdict > i { color: var(--pink); margin-top: 6px; }
 
-    .callout { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: var(--radius); margin: 0 0 18px; border: 1px solid var(--border-dim); background: var(--bg-panel); }
-    .callout i { color: var(--pink); margin-top: 2px; flex-shrink: 0; }
-    .callout p { margin: 0; font-size: var(--fs-body); color: var(--text-muted); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .8px; line-height: 1.35; padding: 2px 8px; border-radius: 4px; border: 1px solid currentColor; }
+    .chip { --tag: var(--pink); }
+    .nb { white-space: nowrap; }
+    .tag-new, .chip-new         { --tag: #1de68a; }
+    .tag-reworked, .chip-reworked { --tag: #c9a6ff; }
+    .tag-improved, .chip-improved { --tag: #f9c04d; }
+    .tag-fixed, .chip-fixed     { --tag: #7ab8ff; }
+    .tag-disabled, .chip-disabled { --tag: #cfc8dc; }
+    .tag-removed, .chip-removed { --tag: #ff8585; }
+    .tag-issue, .chip-issue     { --tag: #ff9b57; }
+    .tag { color: var(--tag); background: color-mix(in srgb, var(--tag) 12%, transparent); border-color: color-mix(in srgb, var(--tag) 45%, transparent); }
+    .tag-disabled { border-style: dashed; border-color: var(--tag); }
+    .tag-issue { background: var(--tag); color: #1c0b00; border-color: var(--tag); }
 
-    .legend-list { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 8px; }
-    .legend-list li { color: var(--text-muted); margin: 0; font-size: var(--fs-body); }
-    .legend-list .badge { margin: 0 8px 0 0; }
+    .legend-title { font-size: 20px; margin-bottom: 12px; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-bottom: 32px; }
+    .legend div { display: grid; grid-template-columns: 118px 1fr; gap: 12px; align-items: start; }
+    .legend dt { padding-top: 1px; }
+    .legend dd { color: #c9bdd8; font-size: 16px; line-height: 1.45; }
 
-    .cmp-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: var(--fs-meta); }
-    .cmp-table th { text-align: left; padding: 11px 16px; background: var(--bg-panel); color: var(--text-dim); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid var(--border-dim); }
-    .cmp-table td { padding: 12px 16px; border-bottom: 1px solid var(--border-dim); color: var(--text-muted); vertical-align: top; }
-    .cmp-table td strong { color: var(--text); }
-    .cmp-table tr:last-child td { border-bottom: none; }
-    .cmp-table tr:hover td { background: var(--bg-hover); }
-    .cmp-table .tag-col { width: 1%; white-space: nowrap; text-align: center; }
-    .cmp-table code { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--pink); background: var(--pink-soft); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 20px; }
+    .jump a { font-size: 16px; font-weight: 600; padding: 4px 0; }
 
-    .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; border-radius: 4px; vertical-align: middle; }
-    .badge-green  { background: var(--c-green);  color: #1de68a; border: 1px solid var(--c-green-b); }
-    .badge-blue   { background: var(--c-blue);   color: #3b82f6; border: 1px solid var(--c-blue-b); }
-    .badge-yellow { background: var(--c-yellow); color: #f5a623; border: 1px solid var(--c-yellow-b); }
-    .badge-red    { background: var(--c-red);    color: #ef4444; border: 1px solid var(--c-red-b); }
+    .filters { position: sticky; top: 68px; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+    .filters[hidden] { display: none; }
+    .chip { flex: none; font: 600 15px/1.2 'Rajdhani', sans-serif; color: var(--text); background: var(--bg-card); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 8px 13px; cursor: pointer; transition: border-color .15s, background .15s; }
+    .chip b { color: var(--tag); margin-left: 3px; }
+    .chip:hover { border-color: var(--tag); }
+    .chip:focus-visible, .jump a:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .chip[aria-pressed="true"] { border-color: var(--tag); background: color-mix(in srgb, var(--tag) 20%, var(--bg-card)); }
 
-    @media (max-width: 600px) { .cmp-wrap { padding: 40px 16px 60px; } }
-    /* Phones: each table row becomes a stacked block with labelled values */
-    @media (max-width: 700px) {
-      .cmp-card { padding: 22px 18px; }
-      .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table td { display: block; width: auto; }
-      .cmp-table thead, .cmp-table .tag-col:empty { display: none; }
-      .cmp-table tr { padding: 18px 0; border-bottom: 1px solid var(--border-dim); }
-      .cmp-table tr:last-child { border-bottom: none; }
-      .cmp-table td { padding: 4px 0; border-bottom: none; font-size: var(--fs-body); }
-      .cmp-table .tag-col { width: auto; text-align: left; }
-      .cmp-table tr:hover td { background: none; }
-      .cmp-table td:nth-child(n+3)::before { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
-      .cmp-table td:nth-child(3)::before { content: 'Legacy (3.3D)'; }
-      .cmp-table td:nth-child(4)::before { content: 'DEV (4.0a)'; color: var(--pink); }
-      .cmp-table td:nth-child(5)::before { content: 'Details'; }
-      html[lang="es"] .cmp-table td:nth-child(5)::before { content: 'Detalles'; }
+    .cmp-sec { margin-top: 40px; }
+    .cmp-sec h2 { display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 1.25; margin-bottom: 12px; }
+    .cmp-sec h2 i { color: var(--pink); font-size: 18px; width: 24px; text-align: center; }
+    .sec-intro { color: #c9bdd8; margin-bottom: 12px; }
+    .cmp-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--bg-card); border: 1px solid var(--border-dim); border-radius: var(--radius-lg); overflow: hidden; font-size: 16px; line-height: 1.45; }
+    .cmp-table th, .cmp-table td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--border-dim); overflow-wrap: break-word; }
+    .cmp-table tbody tr:last-child > * { border-bottom: none; }
+    .cmp-table thead th { background: var(--bg-panel); font-size: 14px; letter-spacing: .5px; color: var(--text-muted); padding-block: 10px; }
+    .cmp-table thead th:nth-child(1) { width: 25%; }
+    .cmp-table thead th:nth-child(2) { width: 25%; }
+    .cmp-table thead th:nth-child(3) { color: var(--pink); }
+    .cmp-table thead th:nth-child(4) { width: 104px; }
+    .cmp-table tbody th { font-weight: 400; }
+    .cmp-table tbody th strong { display: block; margin-top: 5px; font-size: 17px; line-height: 1.3; color: var(--text); }
+    .c-old { color: var(--text-muted); }
+    .c-new { color: var(--text); background: rgba(255,45,120,.035); }
+    .na { white-space: nowrap; }
+    .na i { margin-right: 7px; font-size: 13px; }
+    .ver { display: inline-block; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+    .ver-53 { color: #fff; background: var(--pink-dark); border-radius: 4px; padding: 1px 7px; }
+    .cmp-table code, .more code { font-family: 'Share Tech Mono', monospace; font-size: 14px; color: #ff6fa3; background: var(--pink-soft); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    .cmp-table [hidden], .cmp-sec[hidden] { display: none; }
+    .more { margin-top: 40px; color: #c9bdd8; }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 140px; }
+      .cmp-wrap { padding: 40px 16px 60px; }
+      .versions, .legend { grid-template-columns: 1fr; }
+      .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 10px 16px; scrollbar-width: none; }
+      .filters::-webkit-scrollbar { display: none; }
+      .chip { padding: 10px 14px; }
+      /* Each row becomes a block: name, then both versions one above the other */
+      .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table tbody th, .cmp-table td { display: block; width: auto; }
+      .cmp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .cmp-table tr { position: relative; padding: 16px; border-bottom: 1px solid rgba(255,255,255,.13); }
+      .cmp-table tbody tr:last-child { border-bottom: none; }
+      .cmp-table tbody th, .cmp-table td { padding: 0; border: none; background: none; }
+      .cmp-table td { margin-top: 10px; font-size: var(--fs-body); }
+      .cmp-table td.c-since { position: absolute; top: 14px; right: 16px; margin: 0; }
+      .c-old::before, .c-new::before { display: block; font-size: 14px; font-weight: 700; }
+      .c-old::before { content: 'Legacy 3.3D'; }
+      .c-new::before { content: 'DEV-5.3'; color: var(--pink); }
     }
   </style>
 </head>
@@ -174,111 +200,642 @@
 <!-- /shell:nav -->
 
   <main>
-    <div class="cmp-wrap">
+  <div class="cmp-wrap">
 
-      <p class="page-eyebrow"><span data-lc="en">Help center</span><span data-lc="es">Centro de ayuda</span></p>
-      <div class="section-header">
-        <i class="fa-solid fa-code-compare"></i>
-        <h1><span data-lc="en">Legacy vs DEV - Which One Should You Use?</span><span data-lc="es">Legacy vs DEV - ¿Cuál Deberías Usar?</span></h1>
-      </div>
-
-      <p class="section-intro">
-        <span data-lc="en">Subbi Clothes has two product lines: <strong>Subbi Clothes 3 (3.3D)</strong>, now <strong>legacy</strong> - practically unchanged since June 2024 and no longer receiving support - and <strong>Subbi Clothes 4 (DEV)</strong>, the <strong>developer-recommended</strong> line, currently at <strong>DEV-4.0a</strong>, with <strong>DEV-5.x</strong> in development and coming soon. These tables only list what differs between 3.3D and DEV-4.0a. Both share the same core folder structure: the <code>Accessories</code>, <code>HUDs</code> and <code>Hairstyle</code> folders, the Global / Group / Outfit scope levels, and the <code>#</code> <code>@</code> <code>$</code> <code>*</code> folder-name symbols.</span>
-        <span data-lc="es">Subbi Clothes tiene dos líneas de producto: <strong>Subbi Clothes 3 (3.3D)</strong>, ahora <strong>legacy</strong> - prácticamente sin cambios desde junio de 2024 y sin soporte - y <strong>Subbi Clothes 4 (DEV)</strong>, la línea <strong>recomendada por el desarrollador</strong>, actualmente en <strong>DEV-4.0a</strong>, con <strong>DEV-5.x</strong> en desarrollo y disponible próximamente. Estas tablas solo listan lo que cambia entre 3.3D y DEV-4.0a. Ambas comparten la misma estructura de carpetas base: las carpetas <code>Accessories</code>, <code>HUDs</code> y <code>Hairstyle</code>, los niveles de alcance Global / Group / Outfit, y los símbolos <code>#</code> <code>@</code> <code>$</code> <code>*</code> en los nombres de carpeta.</span>
-      </p>
-
-      <div class="cmp-card">
-        <div class="callout">
-          <i class="fa-solid fa-circle-info"></i>
-          <div>
-            <p><span data-lc="en">Legend:</span><span data-lc="es">Leyenda:</span></p>
-            <ul class="legend-list">
-              <li><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span> <span data-lc="en">didn't exist in 3.3D</span><span data-lc="es">no existía en la 3.3D</span></li>
-              <li><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span> <span data-lc="en">existed, works better now</span><span data-lc="es">ya existía, ahora funciona mejor</span></li>
-              <li><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span> <span data-lc="en">a known 3.3D bug, resolved in DEV</span><span data-lc="es">un bug conocido de la 3.3D, resuelto en DEV</span></li>
-              <li><span class="badge badge-red"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span> <span data-lc="en">existed in 3.3D, gone (or disabled) in DEV</span><span data-lc="es">existía en la 3.3D, ha desaparecido (o está desactivado) en DEV</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <h2><span data-lc="en">Feature Differences</span><span data-lc="es">Diferencias de Funciones</span></h2>
-        <table class="cmp-table">
-          <thead><tr><th class="tag-col"></th><th><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th><span data-lc="en">Legacy (3.3D)</span><span data-lc="es">Legacy (3.3D)</span></th><th><span data-lc="en">DEV (4.0a, recommended)</span><span data-lc="es">DEV (4.0a, recomendada)</span></th><th><span data-lc="en">Details</span><span data-lc="es">Detalles</span></th></tr></thead>
-          <tbody>
-            <tr><td class="tag-col"></td><td><strong><span data-lc="en">Development status</span><span data-lc="es">Estado de desarrollo</span></strong></td><td><span data-lc="en">Mature, no active development</span><span data-lc="es">Maduro, sin desarrollo activo</span></td><td><span data-lc="en">Actively developed - developer-recommended branch, may still have rough edges</span><span data-lc="es">En desarrollo activo - rama recomendada por el desarrollador, puede tener algunas asperezas</span></td><td><span data-lc="en">3.3D receives no further updates going forward.</span><span data-lc="es">La 3.3D no recibirá más actualizaciones de aquí en adelante.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Folder setup tool</span><span data-lc="es">Herramienta de creación de carpetas</span></strong></td><td>SAF v3</td><td>SAF v4</td><td><span data-lc="en">Newer version of the same setup helper, DEV/SC4-specific.</span><span data-lc="es">Versión más reciente del mismo ayudante de configuración, específica de DEV/SC4.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Outfit configuration</span><span data-lc="es">Configuración de outfits</span></strong></td><td><span data-lc="en">Manual, via in-HUD menu - cumbersome</span><span data-lc="es">Manual, mediante el menú del HUD - engorroso</span></td><td><span data-lc="en">Manual, via <a href="/outfit-config-editor/">Outfit Config Editor (OCE)</a> - much easier, replaces the old notecard-based flow</span><span data-lc="es">Manual, mediante el <a href="/outfit-config-editor/">Outfit Config Editor (OCE)</a> - mucho más fácil, sustituye el antiguo flujo basado en notecard</span></td><td><span data-lc="en">OCE landed in DEV-4.0, replacing the DEV-3.1 notecard flow.</span><span data-lc="es">OCE llegó en DEV-4.0, sustituyendo el flujo de notecard de DEV-3.1.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Outfit biographies</span><span data-lc="es">Biografías de outfit</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Individual biography per outfit, set via OCE</span><span data-lc="es">Biografía individual por outfit, configurable vía OCE</span></td><td><span data-lc="en">Shown with the <code>bio</code> chat command.</span><span data-lc="es">Se muestra con el comando de chat <code>bio</code>.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Outfit tags &amp; filter</span><span data-lc="es">Tags de outfit y filtro</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Full tag + filter system, set via OCE (originally via <code>~~</code> folder naming)</span><span data-lc="es">Sistema completo de tags + filtro, configurable vía OCE (originalmente mediante nombres de carpeta con <code>~~</code>)</span></td><td><span data-lc="en">Tag system introduced DEV-2.0, moved to OCE in DEV-4.0.</span><span data-lc="es">Sistema de tags introducido en DEV-2.0, trasladado a OCE en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Replace Clothes (Mix avatars)*</span><span data-lc="es">Replace Clothes (Mix de avatares)*</span></strong></td><td>Experimental</td><td><span data-lc="en">Fully redesigned, no longer experimental</span><span data-lc="es">Completamente rediseñado, ya no es experimental</span></td><td><span data-lc="en">First added (experimental) in SC 3.0 (2021); finalized in DEV-4.0.</span><span data-lc="es">Añadido por primera vez (como experimental) en SC 3.0 (2021); finalizado en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Rename Clothes</span><span data-lc="es">Renombrar ropa</span></strong></td><td><span data-lc="en">Comma-separated text box</span><span data-lc="es">Cuadro de texto separado por comas</span></td><td><span data-lc="en">Notecard + OCE flow, plus a dedicated button to rename individual pieces</span><span data-lc="es">Flujo de notecard + OCE, más un botón dedicado para renombrar piezas individuales</span></td><td><span data-lc="en">Text-box method removed DEV-1.0 → notecards DEV-2/3.1 → OCE DEV-4.0.</span><span data-lc="es">Método de cuadro de texto eliminado en DEV-1.0 → notecards en DEV-2/3.1 → OCE en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">HUD resizing</span><span data-lc="es">Redimensionado del HUD</span></strong></td><td><span data-lc="en">Fixed size</span><span data-lc="es">Tamaño fijo</span></td><td><span data-lc="en">Resizable via menu (<code>Settings → HUD → Resize HUD</code>) or command</span><span data-lc="es">Redimensionable desde el menú (<code>Settings → HUD → Resize HUD</code>) o por comando</span></td><td><span data-lc="en"><code>/55 hud size=[-50..+50]</code>, added DEV-4.0.</span><span data-lc="es"><code>/55 hud size=[-50..+50]</code>, añadido en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong>SkeletonFix</strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Toggleable fix for broken skeletons on Replace/Refresh</span><span data-lc="es">Corrección activable para esqueletos rotos al hacer Replace/Refresh</span></td><td><span data-lc="en">WIP since DEV-1.1, formalized with its own toggle in DEV-4.0.</span><span data-lc="es">En desarrollo desde DEV-1.1, formalizado con su propio interruptor en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Extended admin controls</span><span data-lc="es">Controles de administrador ampliados</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Requestable admin access, including running commands on another user's HUD (use with caution)</span><span data-lc="es">Acceso de administrador solicitable, incluyendo ejecutar comandos en el HUD de otro usuario (usar con precaución)</span></td><td><span data-lc="en">See Admin vs. Master Access in the main guide.</span><span data-lc="es">Ver Admin vs. Master Access en la guía principal.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Command syntax</span><span data-lc="es">Sintaxis de comandos</span></strong></td><td><span data-lc="en">Classic flat <code>/55 command</code></span><span data-lc="es">Clásica y plana, <code>/55 comando</code></span></td><td><span data-lc="en">Reworked, more consistent namespaced syntax - see <a href="/commands-guide/">Chat Commands</a></span><span data-lc="es">Rediseñada, sintaxis con namespaces más consistente - ver <a href="/commands-guide/">Comandos de Chat</a></span></td><td><span data-lc="en">Reworked DEV-4.0.</span><span data-lc="es">Rediseñada en DEV-4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Commands toggle</span><span data-lc="es">Interruptor de comandos</span></strong></td><td><span data-lc="en">Experimental - on/off indicator not clearly defined</span><span data-lc="es">Experimental - el indicador de on/off no estaba bien definido</span></td><td><span data-lc="en">Reworked in DEV-4.0 into a direct, clear enable/disable toggle</span><span data-lc="es">Rediseñado en DEV-4.0 como un interruptor directo y claro de activar/desactivar</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">External automation</span><span data-lc="es">Automatización externa</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">HUD accepts commands sent by objects owned by the HUD owner - lets you script your own automation</span><span data-lc="es">El HUD acepta comandos enviados por objetos propiedad del dueño del HUD - te permite programar tu propia automatización</span></td><td><span data-lc="en">Added DEV-1.0.</span><span data-lc="es">Añadido en DEV-1.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Body parts</span><span data-lc="es">Partes del cuerpo</span></strong></td><td><span data-lc="en">Fewer dedicated slots</span><span data-lc="es">Menos slots dedicados</span></td><td><span data-lc="en">5 additional dedicated slots: Face, Upper, Hands, Waist, Legs</span><span data-lc="es">5 slots dedicados adicionales: Face, Upper, Hands, Waist, Legs</span></td><td><span data-lc="en">"Upper" was previously named "TChest".</span><span data-lc="es">"Upper" se llamaba antes "TChest".</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Midwear support</span><span data-lc="es">Soporte de Midwear</span></strong></td><td><span data-lc="en">Uwear supported on select body parts only, and known to misbehave on some of them</span><span data-lc="es">Uwear solo soportado en ciertas partes del cuerpo, y con comportamiento inestable conocido en algunas de ellas</span></td><td><span data-lc="en">Midwear (renamed from Uwear) supported on <em>all</em> body parts</span><span data-lc="es">Midwear (renombrado desde Uwear) soportado en <em>todas</em> las partes del cuerpo</span></td><td><span data-lc="en">Renamed + fixed DEV-1.0.</span><span data-lc="es">Renombrado y corregido en DEV-1.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">BOM scope</span><span data-lc="es">Scope de BOM</span></strong></td><td><span data-lc="en">Personal (Outfit) level only</span><span data-lc="es">Solo a nivel Personal (Outfit)</span></td><td><span data-lc="en">Full scope - Global, Group, and Personal</span><span data-lc="es">Scope completo - Global, Group y Personal</span></td><td><span data-lc="en">Expanded DEV-2.0, with improved performance.</span><span data-lc="es">Ampliado en DEV-2.0, con mejor rendimiento.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Friends access category</span><span data-lc="es">Categoría de acceso Friends</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Added as its own access category, cumulative with Public/Group/Whitelist</span><span data-lc="es">Añadida como categoría de acceso propia, acumulable con Public/Group/Whitelist</span></td><td><span data-lc="en">Added DEV-1.0, expanded DEV-3.1.</span><span data-lc="es">Añadida en DEV-1.0, ampliada en DEV-3.1.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong>Whitelist/Blacklist "Detect"</strong></td><td><span data-lc="en">10m range, capped at 10 users (inherited from the SC3 line)</span><span data-lc="es">Rango de 10m, tope de 10 usuarios (heredado de la línea SC3)</span></td><td><span data-lc="en">20m range, no user cap</span><span data-lc="es">Rango de 20m, sin tope de usuarios</span></td><td><span data-lc="en">Improved DEV-1.0.</span><span data-lc="es">Mejorado en DEV-1.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Whitelist/Blacklist identification</span><span data-lc="es">Identificación en Whitelist/Blacklist</span></strong></td><td><span data-lc="en">Based on display/legacy name - detection could be inconsistent</span><span data-lc="es">Basada en el nombre (display/legacy) - la detección podía ser inconsistente</span></td><td><span data-lc="en">Based on UUID and profile - more reliable, unaffected by name changes</span><span data-lc="es">Basada en UUID y perfil - más fiable, no le afectan los cambios de nombre</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong><span data-lc="en">Dynamic message variables</span><span data-lc="es">Variables dinámicas en mensajes</span></strong></td><td><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></td><td><span data-lc="en">Auto-updating placeholders in titles/messages: <code>{outfit}</code>, <code>{avatar}</code>, <code>{access}</code>, <code>{range}</code>, etc.</span><span data-lc="es">Marcadores auto-actualizables en títulos/mensajes: <code>{outfit}</code>, <code>{avatar}</code>, <code>{access}</code>, <code>{range}</code>, etc.</span></td><td><span data-lc="en"><code>{outfit}</code>/<code>{avatar}</code> title tags added DEV-3.1; more confirmed by the developer.</span><span data-lc="es">Tags de título <code>{outfit}</code>/<code>{avatar}</code> añadidos en DEV-3.1; el desarrollador ha confirmado más.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong>Particles</strong></td><td><span data-lc="en">Basic particle system</span><span data-lc="es">Sistema de partículas básico</span></td><td><span data-lc="en">More options (alternative textures, per-outfit color via OCE); can stay active while your avatar is still loading</span><span data-lc="es">Más opciones (texturas alternativas, color por outfit vía OCE); pueden seguir activas mientras tu avatar aún está cargando</span></td><td><span data-lc="en">"Dynamic Time Parts" added DEV-1.1.</span><span data-lc="es">"Dynamic Time Parts" añadido en DEV-1.1.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-green"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></td><td><strong>Animations</strong></td><td><span data-lc="en">Original animation set</span><span data-lc="es">Set de animaciones original</span></td><td><span data-lc="en">1 reworked animation (crotch undress) + 3 new ones (2 head undress, 1 face dress/undress)</span><span data-lc="es">1 animación rediseñada (crotch undress) + 3 nuevas (2 de head undress, 1 de face dress/undress)</span></td><td><span data-lc="en">Added DEV-3.1.</span><span data-lc="es">Añadidas en DEV-3.1.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-red"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span></td><td><strong><span data-lc="en">Coat / Socks logic</span><span data-lc="es">Lógica de Coat / Socks</span></strong></td><td><span data-lc="en">Present (Torso/Feet)</span><span data-lc="es">Presente (Torso/Feet)</span></td><td><span data-lc="en">Removed entirely</span><span data-lc="es">Eliminada por completo</span></td><td><span data-lc="en">Removed DEV-3.1.</span><span data-lc="es">Eliminada en DEV-3.1.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-red"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span></td><td><strong><span data-lc="en">HUD skin &amp; light/dark mode</span><span data-lc="es">Skin del HUD y modo claro/oscuro</span></strong></td><td><span data-lc="en">Available</span><span data-lc="es">Disponible</span></td><td><span data-lc="en">Temporarily disabled</span><span data-lc="es">Desactivado temporalmente</span></td><td><span data-lc="en">Disabled in 4.0 DEV due to code restructuring - not a permanent removal.</span><span data-lc="es">Desactivado en 4.0 DEV por la reestructuración del código - no es una eliminación permanente.</span></td></tr>
-          </tbody>
-        </table>
-
-        <div class="callout" style="margin: 0;">
-          <i class="fa-solid fa-circle-info"></i>
-          <p>
-            <span data-lc="en"><strong>*</strong> "Replace Clothes" swaps the clothing of a single body part between two saved outfits, creating a temporary combined look - a "mix" between two avatars.</span>
-            <span data-lc="es"><strong>*</strong> "Replace Clothes" intercambia la ropa de una sola parte del cuerpo entre dos outfits guardados, creando un look combinado temporal - una "mezcla" entre dos avatares.</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="cmp-card">
-        <h2><span data-lc="en">Performance, Stability &amp; Reworked Behavior</span><span data-lc="es">Rendimiento, Estabilidad y Comportamiento Rediseñado</span></h2>
-        <p>
-          <span data-lc="en">DEV isn't just new features - a good chunk of its changelog is internal rework that never shows up as a checkbox, plus dozens of smaller bugfixes. Since 3.3D has seen no meaningful changes since June 2024 and receives no further support, none of this reaches it.</span>
-          <span data-lc="es">DEV no es solo funciones nuevas - buena parte de su changelog es trabajo interno que nunca aparece como una casilla marcable, más docenas de correcciones menores. Como la 3.3D no ha tenido cambios significativos desde junio de 2024 y ya no recibe soporte, nada de esto le llega.</span>
-        </p>
-        <table class="cmp-table">
-          <thead><tr><th class="tag-col"></th><th><span data-lc="en">Area</span><span data-lc="es">Área</span></th><th><span data-lc="en">Legacy (3.3D)</span><span data-lc="es">Legacy (3.3D)</span></th><th><span data-lc="en">DEV (4.0a, recommended)</span><span data-lc="es">DEV (4.0a, recomendada)</span></th><th><span data-lc="en">Details</span><span data-lc="es">Detalles</span></th></tr></thead>
-          <tbody>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">HUD performance</span><span data-lc="es">Rendimiento del HUD</span></strong></td><td><span data-lc="en">Baseline, no meaningful updates since mid-2024</span><span data-lc="es">Base, sin actualizaciones significativas desde mediados de 2024</span></td><td><span data-lc="en">Roughly <strong>3× faster</strong>, with reduced simulator impact - optimized RLV script behavior and Settings/Outfits systems</span><span data-lc="es">Aproximadamente <strong>3 veces más rápido</strong>, con menor impacto en el simulador - comportamiento de script RLV y sistemas de Settings/Outfits optimizados</span></td><td><span data-lc="en">Per developer - not an independently verified benchmark.</span><span data-lc="es">Según el desarrollador - no es un benchmark verificado de forma independiente.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Menu interface &amp; icons</span><span data-lc="es">Interfaz de menú e iconos</span></strong></td><td><span data-lc="en">Text-based, older icon set</span><span data-lc="es">Basada en texto, set de iconos antiguo</span></td><td><span data-lc="en">Clearer, more intuitive layout with emojis and updated tick/cross icons, plus additional visual indicators</span><span data-lc="es">Diseño más claro e intuitivo con emojis e iconos de tick/cross actualizados, más indicadores visuales adicionales</span></td><td><span data-lc="en">Icons refreshed DEV-1.0, emojis DEV-2.0/4.0.</span><span data-lc="es">Iconos renovados en DEV-1.0, emojis en DEV-2.0/4.0.</span></td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Avatar/bone fixes</span><span data-lc="es">Correcciones de avatar/huesos</span></strong></td><td><span data-lc="en">Lock Ankle only, as a standalone command</span><span data-lc="es">Solo Lock Ankle, como comando independiente</span></td><td><span data-lc="en">Broader <strong>BonesLock</strong> system - Lock Ankle is now part of it, alongside SkeletonFix</span><span data-lc="es">Sistema <strong>BonesLock</strong> más amplio - Lock Ankle ahora forma parte de él, junto a SkeletonFix</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">HUD crash recovery</span><span data-lc="es">Recuperación tras crash del HUD</span></strong></td><td><span data-lc="en">Known issue: <code>Menu.lsl</code> could crash/restart, leaving the HUD menu unresponsive after a simulator failure</span><span data-lc="es">Problema conocido: <code>Menu.lsl</code> podía crashear/reiniciarse, dejando el menú del HUD sin responder tras un fallo del simulador</span></td><td><span data-lc="en">Repeated fix attempts (DEV-4.0 is "attempt #5") for this exact issue</span><span data-lc="es">Varios intentos de arreglo (DEV-4.0 es el "intento #5") para este mismo problema</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Long-session memory leaks</span><span data-lc="es">Fugas de memoria en sesiones largas</span></strong></td><td><span data-lc="en">Known issue: outfit memory could accumulate over time, rarely causing a stack-heap collision (script reset)</span><span data-lc="es">Problema conocido: la memoria de outfits podía acumularse con el tiempo, causando raramente una colisión stack-heap (reinicio de script)</span></td><td><span data-lc="en">Fixed memory accumulation and orphaned-listener leaks in <code>menu.lsl</code>; legacy scripts removed</span><span data-lc="es">Corregida la acumulación de memoria y las fugas por listeners huérfanos en <code>menu.lsl</code>; scripts antiguos eliminados</span></td><td>DEV-3.1.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Multi-user menu block / crosstalk</span><span data-lc="es">Bloqueo/cruce de menú multiusuario</span></strong></td><td><span data-lc="en">Known issue: menus could cross between people interacting with the same HUD/menu at once</span><span data-lc="es">Problema conocido: los menús podían cruzarse entre personas interactuando con el mismo HUD/menú a la vez</span></td><td><span data-lc="en">Fixed the bug where enabling all interaction systems at once (Clothes, Avatars, Accessories, Hairstyles, Commands) blocked other users from opening the menu; reworked listener handling</span><span data-lc="es">Corregido el bug donde activar todos los sistemas de interacción a la vez (Clothes, Avatars, Accessories, Hairstyles, Commands) bloqueaba a otros usuarios para abrir el menú; manejo de listeners rediseñado</span></td><td>DEV-4.0.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Full HUD lockup</span><span data-lc="es">Bloqueo total del HUD</span></strong></td><td><span data-lc="en">Known issue: third-party object interactions could completely block the HUD</span><span data-lc="es">Problema conocido: interacciones con objetos de terceros podían bloquear el HUD por completo</span></td><td><span data-lc="en">Fixed the conflicts causing the block</span><span data-lc="es">Corregidos los conflictos que causaban el bloqueo</span></td><td>DEV-3.1.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">PG-SAFE reliability</span><span data-lc="es">Fiabilidad de PG-SAFE</span></strong></td><td><span data-lc="en">Known issue: PG-SAFE could fail to properly disable public access</span><span data-lc="es">Problema conocido: PG-SAFE podía fallar al desactivar correctamente el acceso público</span></td><td><span data-lc="en">Fixed</span><span data-lc="es">Corregido</span></td><td>DEV-3.1.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Accidental avatar mixing</span><span data-lc="es">Mezcla accidental de avatares</span></strong></td><td><span data-lc="en">Known issue: replacing avatars didn't always detach everything it should, occasionally leaving leftover items attached</span><span data-lc="es">Problema conocido: reemplazar avatares no siempre desadjuntaba todo lo que debía, dejando ocasionalmente objetos sueltos</span></td><td><span data-lc="en">Resolved as part of the redesigned Replace/Refresh system</span><span data-lc="es">Resuelto como parte del sistema Replace/Refresh rediseñado</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Duplicate accessories</span><span data-lc="es">Accesorios duplicados</span></strong></td><td><span data-lc="en">Known issue: the same accessory could appear more than once depending on scope level (Global/Group/Personal)</span><span data-lc="es">Problema conocido: el mismo accesorio podía aparecer más de una vez según el nivel de scope (Global/Group/Personal)</span></td><td><span data-lc="en">Accessory folders with the same name at different levels no longer create duplicate menu options</span><span data-lc="es">Las carpetas de accesorios con el mismo nombre en distintos niveles ya no crean opciones de menú duplicadas</span></td><td>DEV-1.0.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Typos &amp; inconsistent menu wording</span><span data-lc="es">Erratas e inconsistencias en el texto de menús</span></strong></td><td><span data-lc="en">Known issue across several menus</span><span data-lc="es">Problema conocido en varios menús</span></td><td><span data-lc="en">Menu descriptions revised across multiple DEV releases</span><span data-lc="es">Descripciones de menú revisadas a lo largo de varias versiones DEV</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-blue"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></td><td><strong><span data-lc="en">Minor button issues</span><span data-lc="es">Problemas menores de botones</span></strong></td><td><span data-lc="en">A handful of known issues in various menus</span><span data-lc="es">Un puñado de problemas conocidos en varios menús</span></td><td><span data-lc="en">Addressed across DEV releases</span><span data-lc="es">Resueltos a lo largo de las versiones DEV</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Settings menu structure</span><span data-lc="es">Estructura del menú Settings</span></strong></td><td><span data-lc="en">Flat, older layout</span><span data-lc="es">Plana, diseño antiguo</span></td><td><span data-lc="en">Reorganized into dedicated categories - new "HUD" menu, "Memory" moved under "Others" - for scalability</span><span data-lc="es">Reorganizada en categorías dedicadas - nuevo menú "HUD", "Memory" movido dentro de "Others" - pensado para escalar</span></td><td>-</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Backhome behavior</span><span data-lc="es">Comportamiento de Backhome</span></strong></td><td><span data-lc="en">Manual target only</span><span data-lc="es">Solo destino manual</span></td><td><span data-lc="en">Reworked to default to your actual SL Home location automatically (custom regions still configurable)</span><span data-lc="es">Rediseñado para usar por defecto tu ubicación de Home real de SL automáticamente (las regiones personalizadas siguen siendo configurables)</span></td><td>DEV-4.0.</td></tr>
-            <tr><td class="tag-col"><span class="badge badge-yellow"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></td><td><strong><span data-lc="en">Random Avatar access</span><span data-lc="es">Acceso a Random Avatar</span></strong></td><td><span data-lc="en">Available, separate entry point</span><span data-lc="es">Disponible, punto de acceso separado</span></td><td><span data-lc="en">Repositioned and integrated directly into the Avatars menu for better visibility</span><span data-lc="es">Reposicionado e integrado directamente en el menú Avatars para mayor visibilidad</span></td><td>DEV-4.0.</td></tr>
-          </tbody>
-        </table>
-
-        <div class="callout" style="margin: 0;">
-          <i class="fa-solid fa-circle-info"></i>
-          <p>
-            <span data-lc="en">This is a curated selection, not the full list - DEV's changelog includes dozens more smaller fixes and tweaks. If you're starting fresh, DEV is the recommended pick - check the <a href="/changelog/">Changelog</a> for the complete, unabridged history per version.</span>
-            <span data-lc="es">Esta es una selección curada, no la lista completa - el changelog de DEV incluye docenas de correcciones y ajustes menores más. Si empiezas desde cero, DEV es la opción recomendada - consulta el <a href="/changelog/">Changelog</a> para el historial completo, sin resumir, de cada versión.</span>
-          </p>
-        </div>
-      </div>
-
+    <p class="page-eyebrow"><span data-lc="en">Help center</span><span data-lc="es">Centro de ayuda</span></p>
+    <div class="section-header">
+      <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+      <h1>Legacy 3.3D vs <span class="nb">DEV-5.3</span></h1>
     </div>
-  </main>
+    <p class="section-intro"><span data-lc="en">Everything that changes between the last Subbi Clothes 3 and the next Subbi Clothes 4. If something is not listed here, it works the same in both.</span><span data-lc="es">Todo lo que cambia entre el último Subbi Clothes 3 y el próximo Subbi Clothes 4. Si algo no aparece aquí, funciona igual en los dos.</span></p>
+
+    <div class="versions">
+      <div class="ver-card">
+        <h2>Legacy 3.3D</h2>
+        <p class="ver-state"><span data-lc="en">No longer supported</span><span data-lc="es">Ya no recibe soporte</span></p>
+        <p><span data-lc="en">The last version of Subbi Clothes 3, from June 2024. It gets no more updates.</span><span data-lc="es">La última versión de Subbi Clothes 3, de junio de 2024. No recibirá más actualizaciones.</span></p>
+      </div>
+      <div class="ver-card ver-card-new">
+        <h2>DEV-5.3</h2>
+        <p class="ver-state"><span data-lc="en">Coming soon</span><span data-lc="es">Próximamente</span></p>
+        <p><span data-lc="en">The next version of Subbi Clothes 4, as a free update. It includes everything from the 5.1 and 5.2 development builds.</span><span data-lc="es">La próxima versión de Subbi Clothes 4, como actualización gratuita. Incluye todo lo de las versiones de desarrollo 5.1 y 5.2.</span></p>
+      </div>
+    </div>
+    <p class="verdict"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><span data-lc="en"><strong>Which one should you use? DEV.</strong> The recommended version today is <strong class="nb">DEV-4.0a</strong>. It already has every change below, except those marked <span class="ver ver-53">DEV-5.3</span>, which arrive with the free update.</span><span data-lc="es"><strong>¿Cuál deberías usar? DEV.</strong> La versión recomendada hoy es <strong class="nb">DEV-4.0a</strong>. Ya incluye todos los cambios de abajo, excepto los marcados con <span class="ver ver-53">DEV-5.3</span>, que llegan con la actualización gratuita.</span></span></p>
+
+    <h2 class="legend-title"><span data-lc="en">What each tag means</span><span data-lc="es">Qué significa cada etiqueta</span></h2>
+    <dl class="legend">
+      <div><dt><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span></dt><dd><span data-lc="en">Did not exist in 3.3D.</span><span data-lc="es">No existía en la 3.3D.</span></dd></div>
+      <div><dt><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span></dt><dd><span data-lc="en">Existed, and now works in a different way.</span><span data-lc="es">Ya existía y ahora funciona de otra forma.</span></dd></div>
+      <div><dt><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span></dt><dd><span data-lc="en">Works the same way, only better.</span><span data-lc="es">Funciona igual, pero mejor.</span></dd></div>
+      <div><dt><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span></dt><dd><span data-lc="en">A 3.3D problem that is solved.</span><span data-lc="es">Un problema de la 3.3D ya resuelto.</span></dd></div>
+      <div><dt><span class="tag tag-disabled"><span data-lc="en">TEMPORARILY DISABLED</span><span data-lc="es">DESACTIVADO TEMPORALMENTE</span></span></dt><dd><span data-lc="en">Existed in 3.3D and is off for now.</span><span data-lc="es">Existía en la 3.3D y está desactivado por ahora.</span></dd></div>
+      <div><dt><span class="tag tag-removed"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span></dt><dd><span data-lc="en">No longer exists. We tell you what to use instead.</span><span data-lc="es">Ya no existe. Te indicamos qué usar en su lugar.</span></dd></div>
+      <div><dt><span class="tag tag-issue"><span data-lc="en">NEW ISSUE</span><span data-lc="es">PROBLEMA NUEVO</span></span></dt><dd><span data-lc="en">Appeared after 3.3D, mostly because of Second Life or the viewer. We tell you what to do.</span><span data-lc="es">Apareció después de la 3.3D, casi siempre por Second Life o el visor. Te indicamos qué hacer.</span></dd></div>
+    </dl>
+
+    <nav class="jump" aria-label="Sections">
+      <a href="#outfits"><span data-lc="en">Outfits and avatars</span><span data-lc="es">Outfits y avatares</span></a>
+      <a href="#clothing"><span data-lc="en">Clothing and body parts</span><span data-lc="es">Ropa y partes del cuerpo</span></a>
+      <a href="#items"><span data-lc="en">Accessories, HUDs and hair</span><span data-lc="es">Accesorios, HUDs y pelo</span></a>
+      <a href="#sharing"><span data-lc="en">Sharing and permissions</span><span data-lc="es">Compartir y permisos</span></a>
+      <a href="#pgsafe">PG-Safe+</a>
+      <a href="#clicker"><span data-lc="en">Title and particles (Clicker)</span><span data-lc="es">Título y partículas (Clicker)</span></a>
+      <a href="#animations"><span data-lc="en">Animations and sounds</span><span data-lc="es">Animaciones y sonidos</span></a>
+      <a href="#hud"><span data-lc="en">HUD and menus</span><span data-lc="es">HUD y menús</span></a>
+      <a href="#commands"><span data-lc="en">Chat commands</span><span data-lc="es">Comandos de chat</span></a>
+      <a href="#setup"><span data-lc="en">Setup, backup and updates</span><span data-lc="es">Instalación, copias y actualizaciones</span></a>
+      <a href="#stability"><span data-lc="en">Speed and stability</span><span data-lc="es">Velocidad y estabilidad</span></a>
+      <a href="#before"><span data-lc="en">Before you switch</span><span data-lc="es">Antes de cambiar</span></a>
+    </nav>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter by tag" hidden>
+      <button type="button" class="chip chip-all" data-filter="all" aria-pressed="true"><span data-lc="en">All</span><span data-lc="es">Todo</span> <b>77</b></button>
+      <button type="button" class="chip chip-v53" data-filter="v53" aria-pressed="false"><span data-lc="en">Arrives with 5.3</span><span data-lc="es">Llega con la 5.3</span> <b>29</b></button>
+      <button type="button" class="chip chip-new" data-filter="new" aria-pressed="false"><span data-lc="en">New</span><span data-lc="es">Nuevo</span> <b>28</b></button>
+      <button type="button" class="chip chip-reworked" data-filter="reworked" aria-pressed="false"><span data-lc="en">Reworked</span><span data-lc="es">Rediseñado</span> <b>15</b></button>
+      <button type="button" class="chip chip-improved" data-filter="improved" aria-pressed="false"><span data-lc="en">Improved</span><span data-lc="es">Mejorado</span> <b>17</b></button>
+      <button type="button" class="chip chip-fixed" data-filter="fixed" aria-pressed="false"><span data-lc="en">Fixed</span><span data-lc="es">Corregido</span> <b>8</b></button>
+      <button type="button" class="chip chip-disabled" data-filter="disabled" aria-pressed="false"><span data-lc="en">Temporarily disabled</span><span data-lc="es">Desactivado temporalmente</span> <b>3</b></button>
+      <button type="button" class="chip chip-removed" data-filter="removed" aria-pressed="false"><span data-lc="en">Removed</span><span data-lc="es">Eliminado</span> <b>2</b></button>
+      <button type="button" class="chip chip-issue" data-filter="issue" aria-pressed="false"><span data-lc="en">New issue</span><span data-lc="es">Problema nuevo</span> <b>4</b></button>
+    </div>
+
+    <section class="cmp-sec" id="outfits">
+      <h2><i class="fa-solid fa-shirt" aria-hidden="true"></i><span data-lc="en">Outfits and avatars</span><span data-lc="es">Outfits y avatares</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Group settings</span><span data-lc="es">Configuración por grupo</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">One <code class="nb">Group/*</code> block in OCE sets defaults for every outfit of that group. Each outfit can still override them.</span><span data-lc="es">Un bloque <code class="nb">Group/*</code> en OCE fija valores por defecto para todos los outfits de ese grupo. Cada outfit puede cambiarlos.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Favourite outfits</span><span data-lc="es">Outfits favoritos</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Mark outfits in OCE and open them with ⭐ Favs, from any group.</span><span data-lc="es">Marca outfits en OCE y ábrelos con ⭐ Favs, desde cualquier grupo.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Go back to the previous outfit</span><span data-lc="es">Volver al outfit anterior</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en"><code class="nb">/55 outfit.back</code> puts on what you wore before.</span><span data-lc="es"><code class="nb">/55 outfit.back</code> te pone lo que llevabas antes.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Hover height per outfit</span><span data-lc="es">Altura (hover) por outfit</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">OCE sets your height when the outfit loads. Useful for tiny or tall avatars.</span><span data-lc="es">OCE ajusta tu altura al cargar el outfit. Útil para avatares muy bajos o muy altos.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Commands on outfit load</span><span data-lc="es">Comandos al cargar un outfit</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">An outfit can send chat commands when it loads, for example to your AO or a light.</span><span data-lc="es">Un outfit puede enviar comandos de chat al cargarse, por ejemplo a tu AO o a una luz.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Tags</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Label outfits (anime, formal, neko...) and filter the list by tag. Set in OCE.</span><span data-lc="es">Etiqueta outfits (anime, formal, neko...) y filtra la lista por tag. Se configura en OCE.</span></td>
+            <td class="c-since"><span class="ver">DEV-2.0</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Biographies</span><span data-lc="es">Biografías</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">A short text per outfit, shown with the ℹ️ Bio button.</span><span data-lc="es">Un texto corto por outfit, que se muestra con el botón ℹ️ Bio.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Skeleton fix</span><span data-lc="es">Corrección del esqueleto</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">SkelFix resets a deformed skeleton after an avatar change (C) or a Refresh (R).</span><span data-lc="es">SkelFix restablece un esqueleto deformado tras cambiar de avatar (C) o hacer Refresh (R).</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Per-outfit settings</span><span data-lc="es">Configuración por outfit</span></strong></th>
+            <td class="c-old"><span data-lc="en">Saved inside the HUD, menu by menu: gender, clothes names and a few options</span><span data-lc="es">Guardada dentro del HUD, menú a menú: género, nombres de ropa y unas pocas opciones</span></td>
+            <td class="c-new"><span data-lc="en">Written in the free <a href="/outfit-config-editor/">Outfit Config Editor (OCE)</a>: messages, animations, title, particles, permissions and more.</span><span data-lc="es">Se crea en el <a href="/outfit-config-editor/">Outfit Config Editor (OCE)</a>, gratuito: mensajes, animaciones, título, partículas, permisos y más.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Avatar body folder</span><span data-lc="es">Carpeta del cuerpo del avatar</span></strong></th>
+            <td class="c-old"><span data-lc="en"><code class="nb">+Avatar</code> in each outfit, <code class="nb">-Avatar-</code> for a whole group</span><span data-lc="es"><code class="nb">+Avatar</code> en cada outfit, <code class="nb">-Avatar-</code> para todo un grupo</span></td>
+            <td class="c-new"><span data-lc="en"><code class="nb">+Avatar</code> at all three levels: Global, Group and Outfit. <code class="nb">-Avatar-</code> no longer works, so rename it.</span><span data-lc="es"><code class="nb">+Avatar</code> en los tres niveles: Global, Group y Outfit. <code class="nb">-Avatar-</code> ya no funciona, así que renómbrala.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Random outfit</span><span data-lc="es">Outfit aleatorio</span></strong></th>
+            <td class="c-old"><span data-lc="en">A button on HUD page two</span><span data-lc="es">Un botón en la página dos del HUD</span></td>
+            <td class="c-new"><span data-lc="en">Also inside the Avatars menu: pick from everything or only from the current group.</span><span data-lc="es">También dentro del menú Avatars: elige entre todo o solo en el grupo actual.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">BOM levels</span><span data-lc="es">Niveles de BOM</span></strong></th>
+            <td class="c-old"><span data-lc="en">Outfit only</span><span data-lc="es">Solo Outfit</span></td>
+            <td class="c-new"><span data-lc="en">Global, Group and Outfit. See the BOM note in <a href="#before">Before you switch</a>.</span><span data-lc="es">Global, Group y Outfit. Lee la nota sobre BOM en <a href="#before">Antes de cambiar</a>.</span></td>
+            <td class="c-since"><span class="ver">DEV-2.0</span></td>
+          </tr>
+          <tr data-tag="improved" data-v53>
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong>AlphaFix</strong></th>
+            <td class="c-old"><span data-lc="en">Loads the folder about 25 seconds after the change</span><span data-lc="es">Carga la carpeta unos 25 segundos después del cambio</span></td>
+            <td class="c-new"><span data-lc="en">Also works with objects attached to body parts.</span><span data-lc="es">También funciona con objetos puestos en partes del cuerpo.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Leftovers after a change</span><span data-lc="es">Restos tras un cambio</span></strong></th>
+            <td class="c-old"><span data-lc="en">Items from the previous avatar could stay attached</span><span data-lc="es">Podían quedarse puestos objetos del avatar anterior</span></td>
+            <td class="c-new"><span data-lc="en">Solved with the redesigned Replace and Refresh.</span><span data-lc="es">Resuelto con el nuevo sistema de Replace y Refresh.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="clothing">
+      <h2><i class="fa-solid fa-vest" aria-hidden="true"></i><span data-lc="en">Clothing and body parts</span><span data-lc="es">Ropa y partes del cuerpo</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Mix clothes from two outfits</span><span data-lc="es">Mezclar ropa de dos outfits</span></strong></th>
+            <td class="c-old">Replace Clothes, experimental</td>
+            <td class="c-new"><span data-lc="en"><strong>MixOutfits</strong>: take the clothes of one body part from another outfit. Redesigned and no longer experimental.</span><span data-lc="es"><strong>MixOutfits</strong>: toma la ropa de una parte del cuerpo de otro outfit. Rediseñado y ya no es experimental.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Clothes names in messages</span><span data-lc="es">Nombres de la ropa en los mensajes</span></strong></th>
+            <td class="c-old"><span data-lc="en">Typed in a text box, separated by commas</span><span data-lc="es">Escritos en un cuadro de texto, separados por comas</span></td>
+            <td class="c-new"><span data-lc="en">Default names in a notecard, and own names for each outfit in OCE.</span><span data-lc="es">Nombres por defecto en un notecard y nombres propios para cada outfit en OCE.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Jacket layer</span><span data-lc="es">Capa de chaquetas</span></strong></th>
+            <td class="c-old"><span data-lc="en">Folder <code class="nb">TChest</code></span><span data-lc="es">Carpeta <code class="nb">TChest</code></span></td>
+            <td class="c-new"><span data-lc="en">The folder is now called <code class="nb">Upper</code>. The other 10 body parts keep their names.</span><span data-lc="es">La carpeta ahora se llama <code class="nb">Upper</code>. Las otras 10 partes del cuerpo conservan su nombre.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Underwear that stays on</span><span data-lc="es">Ropa interior que se queda puesta</span></strong></th>
+            <td class="c-old"><span data-lc="en"><code class="nb">Uwear</code>, unreliable on some body parts</span><span data-lc="es"><code class="nb">Uwear</code>, poco fiable en algunas partes del cuerpo</span></td>
+            <td class="c-new"><span data-lc="en">Now called <code class="nb">Midwear</code>, and it works on all 11 body parts.</span><span data-lc="es">Ahora se llama <code class="nb">Midwear</code> y funciona en las 11 partes del cuerpo.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="items">
+      <h2><i class="fa-solid fa-gem" aria-hidden="true"></i><span data-lc="en">Accessories, HUDs and hair</span><span data-lc="es">Accesorios, HUDs y pelo</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Accessories tied to a body part</span><span data-lc="es">Accesorios ligados a una parte del cuerpo</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">A folder such as <code class="nb">+TorsoN</code> only lets you use its accessories while that body part is in the chosen state.</span><span data-lc="es">Una carpeta como <code class="nb">+TorsoN</code> solo permite usar sus accesorios mientras esa parte del cuerpo está en el estado elegido.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">HUDs folder</span><span data-lc="es">Carpeta HUDs</span></strong></th>
+            <td class="c-old"><span data-lc="en">Turned on by hand in Settings, for the owner only</span><span data-lc="es">Se activaba a mano en Settings, solo para el dueño</span></td>
+            <td class="c-new"><span data-lc="en">Detected by itself. From DEV-5.3 you can share it with the Huds permission.</span><span data-lc="es">Se detecta sola. Desde DEV-5.3 puedes compartirla con el permiso Huds.</span></td>
+            <td class="c-since"><span class="ver">DEV-2.0</span></td>
+          </tr>
+          <tr data-tag="improved" data-v53>
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Default hairstyle</span><span data-lc="es">Peinado por defecto</span></strong></th>
+            <td class="c-old"><span data-lc="en">Only when the folder held a single hair</span><span data-lc="es">Solo si la carpeta tenía un único pelo</span></td>
+            <td class="c-new"><span data-lc="en">Mark any hair with <code class="nb">*</code> and it loads with the outfit. The level closest to the outfit wins.</span><span data-lc="es">Marca cualquier pelo con <code class="nb">*</code> y se carga con el outfit. Gana el nivel más cercano al outfit.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Search in menus</span><span data-lc="es">Búsqueda en los menús</span></strong></th>
+            <td class="c-old"><span data-lc="en">Filter, an option you had to turn on</span><span data-lc="es">Filter, una opción que había que activar</span></td>
+            <td class="c-new"><span data-lc="en">🔍 Search is always there.</span><span data-lc="es">🔍 Search está siempre disponible.</span></td>
+            <td class="c-since"><span class="ver">DEV-2.0</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Duplicate accessories</span><span data-lc="es">Accesorios duplicados</span></strong></th>
+            <td class="c-old"><span data-lc="en">The same name at two levels showed up twice</span><span data-lc="es">El mismo nombre en dos niveles salía dos veces</span></td>
+            <td class="c-new"><span data-lc="en">Each accessory is listed once.</span><span data-lc="es">Cada accesorio aparece una sola vez.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="sharing">
+      <h2><i class="fa-solid fa-user-lock" aria-hidden="true"></i><span data-lc="en">Sharing and permissions</span><span data-lc="es">Compartir y permisos</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Permissions for one person</span><span data-lc="es">Permisos para una persona</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Give someone on your Whitelist their own set, added to the normal permissions or replacing them.</span><span data-lc="es">Da a alguien de tu Whitelist sus propios permisos, sumados a los normales o en su lugar.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Only Outfits</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Others can change your outfit inside the current group, but not your group.</span><span data-lc="es">Los demás pueden cambiar tu outfit dentro del grupo actual, pero no cambiarte de grupo.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Invite someone</span><span data-lc="es">Invitar a alguien</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en"><code class="nb">/55 invite Name</code> sends a link that opens your menu.</span><span data-lc="es"><code>/55 invite Nombre</code> envía un enlace que abre tu menú.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Friends Access</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Opens the HUD to your Second Life friends only.</span><span data-lc="es">Abre el HUD solo a tus amigos de Second Life.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Support admin</span><span data-lc="es">Administrador de soporte</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Official support can ask for temporary control to help you. You accept it, and you can end it at any time.</span><span data-lc="es">El soporte oficial puede pedir control temporal para ayudarte. Tú lo aceptas y puedes terminarlo cuando quieras.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Permissions</span><span data-lc="es">Permisos</span></strong></th>
+            <td class="c-old"><span data-lc="en">One set for everyone, plus extras for the Whitelist</span><span data-lc="es">Un conjunto para todos, más extras para la Whitelist</span></td>
+            <td class="c-new"><span data-lc="en">A separate set for Public, Friends, Group and Whitelist. They add up.</span><span data-lc="es">Un conjunto para cada categoría: Public, Friends, Group y Whitelist. Se suman entre sí.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="reworked" data-v53>
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong>Masters</strong></th>
+            <td class="c-old"><span data-lc="en">People with rights could send commands</span><span data-lc="es">Personas con derechos podían enviar comandos</span></td>
+            <td class="c-new"><span data-lc="en">A Masters list in the Access menu. Masters get full control: every menu, permission and command.</span><span data-lc="es">Una lista Masters en el menú Access. Tienen control total: todos los menús, permisos y comandos.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Stop! button</span><span data-lc="es">Botón Stop!</span></strong></th>
+            <td class="c-old"><span data-lc="en">Cancelled the next action of the person touching you</span><span data-lc="es">Cancelaba la siguiente acción de quien te tocaba</span></td>
+            <td class="c-new"><span data-lc="en">Closes every menu other people have open and shows your message. DEV-5.3 adds an optional wait before they can touch you again.</span><span data-lc="es">Cierra todos los menús que otros tengan abiertos y muestra tu mensaje. DEV-5.3 añade una espera opcional antes de que puedan volver a tocarte.</span></td>
+            <td class="c-since"><span class="ver">DEV-2.0</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Add (Detect) for lists</span><span data-lc="es">Add (Detect) en las listas</span></strong></th>
+            <td class="c-old"><span data-lc="en">10 m, up to 10 people</span><span data-lc="es">10 m, hasta 10 personas</span></td>
+            <td class="c-new"><span data-lc="en">20 m, with no limit of people.</span><span data-lc="es">20 m, sin límite de personas.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Identity in lists</span><span data-lc="es">Identidad en las listas</span></strong></th>
+            <td class="c-old"><span data-lc="en">By name, so detection could fail</span><span data-lc="es">Por nombre, así que la detección podía fallar</span></td>
+            <td class="c-new"><span data-lc="en">By account ID, so a name change does not matter.</span><span data-lc="es">Por ID de cuenta, así que un cambio de nombre no afecta.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="pgsafe">
+      <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>PG-Safe+</h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">PG-Safe mode per outfit</span><span data-lc="es">Modo PG-Safe por outfit</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Each outfit can choose its own reaction in OCE.</span><span data-lc="es">Cada outfit puede elegir su propia reacción en OCE.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved" data-v53>
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong>Rem Accessories</strong></th>
+            <td class="c-old"><span data-lc="en">Removed every accessory</span><span data-lc="es">Quitaba todos los accesorios</span></td>
+            <td class="c-new"><span data-lc="en">Keeps the accessories marked with <code class="nb">*</code>, because they are part of the outfit.</span><span data-lc="es">Conserva los accesorios marcados con <code class="nb">*</code>, porque forman parte del outfit.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong>Back Home</strong></th>
+            <td class="c-old"><span data-lc="en">Only to the region you had saved</span><span data-lc="es">Solo a la región que hubieras guardado</span></td>
+            <td class="c-new"><span data-lc="en">Without a saved place, it takes you to your Second Life home.</span><span data-lc="es">Si no hay un lugar guardado, te lleva a tu casa de Second Life.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Closing public access</span><span data-lc="es">Cierre del acceso público</span></strong></th>
+            <td class="c-old"><span data-lc="en">PG-Safe+ could leave public access open</span><span data-lc="es">PG-Safe+ podía dejar abierto el acceso público</span></td>
+            <td class="c-new"><span data-lc="en">Public access closes as it should.</span><span data-lc="es">El acceso público se cierra como debe.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="clicker">
+      <h2><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span data-lc="en">Title and particles (Clicker)</span><span data-lc="es">Título y partículas (Clicker)</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Animated titles</span><span data-lc="es">Títulos animados</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Phrases in turn with <code class="nb">#SEQ#</code>, or scrolling text with <code class="nb">#SCROLL#</code>.</span><span data-lc="es">Frases que se turnan con <code class="nb">#SEQ#</code> o texto en movimiento con <code class="nb">#SCROLL#</code>.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Hide the title when sitting</span><span data-lc="es">Ocultar el título al sentarte</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Always when you sit, or only when you sit with someone else.</span><span data-lc="es">Siempre que te sientes, o solo cuando te sientas con otra persona.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Temporary messages</span><span data-lc="es">Mensajes temporales</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en"><code>/55 title.say Hello!</code> shows a text for a moment, then your title returns.</span><span data-lc="es"><code>/55 title.say ¡Hola!</code> muestra un texto un momento y luego vuelve tu título.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Live words in the title</span><span data-lc="es">Palabras automáticas en el título</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en"><code class="nb">{outfit}</code>, <code class="nb">{avatar}</code>, <code class="nb">{me}</code> and <code class="nb">{range}</code> update by themselves.</span><span data-lc="es"><code class="nb">{outfit}</code>, <code class="nb">{avatar}</code>, <code class="nb">{me}</code> y <code class="nb">{range}</code> se actualizan solas.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="reworked" data-v53>
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Particles</span><span data-lc="es">Partículas</span></strong></th>
+            <td class="c-old"><span data-lc="en">One basic effect, experimental</span><span data-lc="es">Un efecto básico, experimental</span></td>
+            <td class="c-new"><span data-lc="en">Three layers that play together, each with its own texture, color, pattern and advanced options. Every outfit can have its own in OCE.</span><span data-lc="es">Tres capas a la vez, cada una con su textura, color, patrón y opciones avanzadas. Cada outfit puede tener las suyas en OCE.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">When particles play</span><span data-lc="es">Cuándo salen las partículas</span></strong></th>
+            <td class="c-old"><span data-lc="en">On avatar change</span><span data-lc="es">Al cambiar de avatar</span></td>
+            <td class="c-new"><span data-lc="en">Also on Refresh, and they can last until your avatar finishes loading.</span><span data-lc="es">También con Refresh, y pueden durar hasta que tu avatar termine de cargar.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Named colors</span><span data-lc="es">Colores por nombre</span></strong></th>
+            <td class="c-old"><span data-lc="en">About 45</span><span data-lc="es">Unos 45</span></td>
+            <td class="c-new"><span data-lc="en">Over 100 more, for the title and particles.</span><span data-lc="es">Más de 100 adicionales, para el título y las partículas.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="animations">
+      <h2><i class="fa-solid fa-person-running" aria-hidden="true"></i><span data-lc="en">Animations and sounds</span><span data-lc="es">Animaciones y sonidos</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Replace Anim</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">An animation plays while your avatar changes. You choose which one and for how long.</span><span data-lc="es">Se reproduce una animación mientras cambia tu avatar. Tú eliges cuál y cuánto dura.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Cover Anims</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">A pose that covers your chest or crotch while that part is naked.</span><span data-lc="es">Una pose que te cubre el pecho o la entrepierna mientras esa parte está desnuda.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Animations per outfit</span><span data-lc="es">Animaciones por outfit</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">OCE sets the dress and undress animation of each body part, and its timing.</span><span data-lc="es">OCE define la animación de vestir y desvestir de cada parte del cuerpo, y su duración.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Dress and undress animations</span><span data-lc="es">Animaciones de vestir y desvestir</span></strong></th>
+            <td class="c-old"><span data-lc="en">Original set</span><span data-lc="es">Conjunto original</span></td>
+            <td class="c-new"><span data-lc="en">One remade for the crotch and three new ones for head and face.</span><span data-lc="es">Una rehecha para la entrepierna y tres nuevas para cabeza y cara.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="improved" data-v53>
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Sounds</span><span data-lc="es">Sonidos</span></strong></th>
+            <td class="c-old"><span data-lc="en">One switch for everything</span><span data-lc="es">Un interruptor para todo</span></td>
+            <td class="c-new"><span data-lc="en">Separate switches for clothes and outfit sounds, plus a volume control.</span><span data-lc="es">Interruptores separados para los sonidos de ropa y de outfit, más control de volumen.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong>Lock Ankles</strong></th>
+            <td class="c-old"><span data-lc="en">Chat command only</span><span data-lc="es">Solo por comando de chat</span></td>
+            <td class="c-new"><span data-lc="en">An option in the Animations menu.</span><span data-lc="es">Una opción en el menú Animations.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="hud">
+      <h2><i class="fa-solid fa-display" aria-hidden="true"></i><span data-lc="en">HUD and menus</span><span data-lc="es">HUD y menús</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">HUD size</span><span data-lc="es">Tamaño del HUD</span></strong></th>
+            <td class="c-old"><span data-lc="en">Fixed</span><span data-lc="es">Fijo</span></td>
+            <td class="c-new"><span data-lc="en">From 50% to 150%, in Settings › HUD › Resize HUD.</span><span data-lc="es">Del 50% al 150%, en Settings › HUD › Resize HUD.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="reworked" data-v53>
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Settings menu</span><span data-lc="es">Menú Settings</span></strong></th>
+            <td class="c-old"><span data-lc="en">Eight older submenus</span><span data-lc="es">Ocho submenús antiguos</span></td>
+            <td class="c-new"><span data-lc="en">13 entries by topic, with a description in every submenu. New ones: Animations, Avatar Rules, CMD, HUD, OCE (WEB) and Sounds.</span><span data-lc="es">13 entradas por tema, con una descripción en cada submenú. Nuevas: Animations, Avatar Rules, CMD, HUD, OCE (WEB) y Sounds.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Access button on page one</span><span data-lc="es">Botón de acceso en la página uno</span></strong></th>
+            <td class="c-old">Group Access</td>
+            <td class="c-new"><span data-lc="en">Friends Access. Group Access is now in Settings › Access.</span><span data-lc="es">Friends Access. Group Access ahora está en Settings › Access.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Menu look</span><span data-lc="es">Aspecto de los menús</span></strong></th>
+            <td class="c-old"><span data-lc="en">Plain text and older icons</span><span data-lc="es">Texto simple e iconos antiguos</span></td>
+            <td class="c-new"><span data-lc="en">Clear ✔️ ✖️ marks, emojis and status info in the main menu.</span><span data-lc="es">Marcas ✔️ ✖️ claras, emojis e información de estado en el menú principal.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="fixed" data-v53>
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Several people at once</span><span data-lc="es">Varias personas a la vez</span></strong></th>
+            <td class="c-old"><span data-lc="en">Menus could get mixed up between people</span><span data-lc="es">Los menús podían cruzarse entre personas</span></td>
+            <td class="c-new"><span data-lc="en">Each person gets their own menu.</span><span data-lc="es">Cada persona tiene su propio menú.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="commands">
+      <h2><i class="fa-solid fa-terminal" aria-hidden="true"></i><span data-lc="en">Chat commands</span><span data-lc="es">Comandos de chat</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Several commands in one line</span><span data-lc="es">Varios comandos en una línea</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Separate them with two semicolons and a space: <code>/55 qdress;; title.say Ready!</code></span><span data-lc="es">Sepáralos con dos puntos y coma y un espacio: <code>/55 qdress;; title.say ¡Lista!</code></span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Commands from guests</span><span data-lc="es">Comandos de invitados</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">People with permission can use basic commands on channel <code class="nb">/45</code>. Off by default.</span><span data-lc="es">Las personas con permiso pueden usar comandos básicos en el canal <code class="nb">/45</code>. Desactivado por defecto.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="new">
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Commands from your objects</span><span data-lc="es">Comandos desde tus objetos</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Your own scripted objects can control the HUD.</span><span data-lc="es">Tus propios objetos con script pueden controlar el HUD.</span></td>
+            <td class="c-since"><span class="ver">DEV-1.0</span></td>
+          </tr>
+          <tr data-tag="reworked">
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Command names</span><span data-lc="es">Nombres de los comandos</span></strong></th>
+            <td class="c-old"><span data-lc="en">Loose words, such as <code>/55 switch public</code></span><span data-lc="es">Palabras sueltas, como <code>/55 switch public</code></span></td>
+            <td class="c-new"><span data-lc="en">One pattern for all, such as <code>/55 access.public=on</code>. Old gestures need an update. See the <a href="/commands-guide/">Commands Guide</a>.</span><span data-lc="es">Un mismo patrón para todos, como <code>/55 access.public=on</code>. Los gestos antiguos hay que actualizarlos. Consulta la <a href="/commands-guide/">Guía de Comandos</a>.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="setup">
+      <h2><i class="fa-solid fa-box-archive" aria-hidden="true"></i><span data-lc="en">Setup, backup and updates</span><span data-lc="es">Instalación, copias y actualizaciones</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong>Protect Lists</strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Keeps your Whitelist, Blacklist, Masters and regions through the next script reset.</span><span data-lc="es">Conserva tu Whitelist, Blacklist, Masters y regiones en el siguiente reinicio de scripts.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="new" data-v53>
+            <th scope="row"><span class="tag tag-new"><span data-lc="en">NEW</span><span data-lc="es">NUEVO</span></span><strong><span data-lc="en">Folder list for OCE</span><span data-lc="es">Lista de carpetas para OCE</span></strong></th>
+            <td class="c-old"><span class="na"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-lc="en">Not available</span><span data-lc="es">No disponible</span></span></td>
+            <td class="c-new"><span data-lc="en">Export Folders prints your groups and outfits, ready to paste into OCE.</span><span data-lc="es">Export Folders escribe tus grupos y outfits, listos para pegar en OCE.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="reworked" data-v53>
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Backup and moving to a new HUD</span><span data-lc="es">Copia de seguridad y cambio de HUD</span></strong></th>
+            <td class="c-old"><span data-lc="en">Transfer, with both HUDs worn at the same time</span><span data-lc="es">Transfer, con los dos HUDs puestos a la vez</span></td>
+            <td class="c-new"><span data-lc="en">Export and Import as text: settings, permissions and lists. You can edit it in the <a href="/settings-editor/">Settings Editor</a>.</span><span data-lc="es">Export e Import en texto: opciones, permisos y listas. Puedes editarlo en el <a href="/settings-editor/">Settings Editor</a>.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="reworked" data-v53>
+            <th scope="row"><span class="tag tag-reworked"><span data-lc="en">REWORKED</span><span data-lc="es">REDISEÑADO</span></span><strong><span data-lc="en">Update system</span><span data-lc="es">Sistema de actualizaciones</span></strong></th>
+            <td class="c-old"><span data-lc="en">First version</span><span data-lc="es">Primera versión</span></td>
+            <td class="c-new"><span data-lc="en">Rebuilt. It still checks by itself, and updates are still free.</span><span data-lc="es">Rehecho. Sigue comprobando solo si hay versión nueva, y las actualizaciones siguen siendo gratis.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Folder creator (SAF)</span><span data-lc="es">Creador de carpetas (SAF)</span></strong></th>
+            <td class="c-old">SAF v3</td>
+            <td class="c-new"><span data-lc="en">SAF v4, with extra options to create more folders later.</span><span data-lc="es">SAF v4, con opciones extra para crear más carpetas después.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="stability">
+      <h2><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-lc="en">Speed and stability</span><span data-lc="es">Velocidad y estabilidad</span></h2>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Speed</span><span data-lc="es">Velocidad</span></strong></th>
+            <td class="c-old"><span data-lc="en">Baseline</span><span data-lc="es">Referencia</span></td>
+            <td class="c-new"><span data-lc="en">About <strong>3 times faster</strong> and lighter for the region, according to the developer.</span><span data-lc="es">Unas <strong>3 veces más rápido</strong> y más ligero para la región, según el desarrollador.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="improved">
+            <th scope="row"><span class="tag tag-improved"><span data-lc="en">IMPROVED</span><span data-lc="es">MEJORADO</span></span><strong><span data-lc="en">Recovery after a region failure</span><span data-lc="es">Recuperación tras un fallo de la región</span></strong></th>
+            <td class="c-old"><span data-lc="en">The menu could stop answering</span><span data-lc="es">El menú podía dejar de responder</span></td>
+            <td class="c-new"><span data-lc="en">Better recovery, improved over several versions.</span><span data-lc="es">Mejor recuperación, mejorada en varias versiones.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Long sessions</span><span data-lc="es">Sesiones largas</span></strong></th>
+            <td class="c-old"><span data-lc="en">Memory could fill up and reset a script</span><span data-lc="es">La memoria podía llenarse y reiniciar un script</span></td>
+            <td class="c-new"><span data-lc="en">Memory leaks fixed, with more fixes in DEV-5.3.</span><span data-lc="es">Fugas de memoria corregidas, con más arreglos en DEV-5.3.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="fixed">
+            <th scope="row"><span class="tag tag-fixed"><span data-lc="en">FIXED</span><span data-lc="es">CORREGIDO</span></span><strong><span data-lc="en">Conflicts with other objects</span><span data-lc="es">Conflictos con otros objetos</span></strong></th>
+            <td class="c-old"><span data-lc="en">Someone else's object could block the HUD</span><span data-lc="es">Un objeto de otra persona podía bloquear el HUD</span></td>
+            <td class="c-new"><span data-lc="en">The conflicts that blocked it are fixed.</span><span data-lc="es">Los conflictos que lo bloqueaban están corregidos.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cmp-sec" id="before">
+      <h2><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span data-lc="en">Before you switch</span><span data-lc="es">Antes de cambiar</span></h2>
+      <p class="sec-intro"><span data-lc="en">What is off for now, what is gone, and the known problems, with what to do in each case.</span><span data-lc="es">Lo que está desactivado, lo que ya no existe y los problemas conocidos, con qué hacer en cada caso.</span></p>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span data-lc="en">Feature</span><span data-lc="es">Función</span></th><th scope="col">Legacy 3.3D</th><th scope="col">DEV-5.3</th><th scope="col"><span data-lc="en">Since</span><span data-lc="es">Desde</span></th></tr></thead>
+        <tbody>
+          <tr data-tag="disabled">
+            <th scope="row"><span class="tag tag-disabled"><span data-lc="en">TEMPORARILY DISABLED</span><span data-lc="es">DESACTIVADO TEMPORALMENTE</span></span><strong><span data-lc="en">Light / dark mode</span><span data-lc="es">Modo claro / oscuro</span></strong></th>
+            <td class="c-old"><span data-lc="en">A button on HUD page one</span><span data-lc="es">Un botón en la página uno del HUD</span></td>
+            <td class="c-new"><span data-lc="en">Off for now because of the code rebuild. The HUD uses its dark look.</span><span data-lc="es">Desactivado por ahora por la reconstrucción del código. El HUD usa su aspecto oscuro.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="disabled">
+            <th scope="row"><span class="tag tag-disabled"><span data-lc="en">TEMPORARILY DISABLED</span><span data-lc="es">DESACTIVADO TEMPORALMENTE</span></span><strong><span data-lc="en">Custom HUD textures</span><span data-lc="es">Texturas propias para el HUD</span></strong></th>
+            <td class="c-old"><code class="nb">/55 set_tex_...</code></td>
+            <td class="c-new"><span data-lc="en">Not supported for now.</span><span data-lc="es">Sin soporte por ahora.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="disabled">
+            <th scope="row"><span class="tag tag-disabled"><span data-lc="en">TEMPORARILY DISABLED</span><span data-lc="es">DESACTIVADO TEMPORALMENTE</span></span><strong><span data-lc="en">Rename Clothes button</span><span data-lc="es">Botón Rename Clothes</span></strong></th>
+            <td class="c-old"><span data-lc="en">On HUD page two</span><span data-lc="es">En la página dos del HUD</span></td>
+            <td class="c-new"><span data-lc="en">The button does nothing for now. Set the names in OCE.</span><span data-lc="es">El botón no hace nada por ahora. Pon los nombres en OCE.</span></td>
+            <td class="c-since"><span class="ver">DEV-4.0</span></td>
+          </tr>
+          <tr data-tag="removed">
+            <th scope="row"><span class="tag tag-removed"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span><strong><span data-lc="en">Coat and Socks</span><span data-lc="es">Coat y Socks</span></strong></th>
+            <td class="c-old"><span data-lc="en">Extra states for Torso and Feet</span><span data-lc="es">Estados extra para Torso y Feet</span></td>
+            <td class="c-new"><span data-lc="en">Use the <code class="nb">Upper</code> body part for coats and <code class="nb">Legs</code> for socks.</span><span data-lc="es">Usa la parte del cuerpo <code class="nb">Upper</code> para abrigos y <code class="nb">Legs</code> para calcetines.</span></td>
+            <td class="c-since"><span class="ver">DEV-3.1</span></td>
+          </tr>
+          <tr data-tag="removed" data-v53>
+            <th scope="row"><span class="tag tag-removed"><span data-lc="en">REMOVED</span><span data-lc="es">ELIMINADO</span></span><strong><span data-lc="en">Set Default commands</span><span data-lc="es">Comandos Set Default</span></strong></th>
+            <td class="c-old"><span data-lc="en"><code>/55 set default ...</code> for clothes names</span><span data-lc="es"><code>/55 set default ...</code> para los nombres de la ropa</span></td>
+            <td class="c-new"><span data-lc="en">Edit the <code>![SC] - DefaultValues</code> notecard inside the HUD.</span><span data-lc="es">Edita el notecard <code>![SC] - DefaultValues</code> dentro del HUD.</span></td>
+            <td class="c-since"><span class="ver ver-53">DEV-5.3</span></td>
+          </tr>
+          <tr data-tag="issue">
+            <th scope="row"><span class="tag tag-issue"><span data-lc="en">NEW ISSUE</span><span data-lc="es">PROBLEMA NUEVO</span></span><strong><span data-lc="en">BOM layer order</span><span data-lc="es">Orden de las capas BOM</span></strong></th>
+            <td class="c-old"><span data-lc="en">The numbered folders worked at the time. Now it is affected too</span><span data-lc="es">Las carpetas numeradas funcionaban entonces. Ahora también le afecta</span></td>
+            <td class="c-new"><span data-lc="en">Second Life changed how it bakes layers, so numbered folders can load in the wrong order. There is a working solution: <a href="/r/discord">contact us</a> and we help you set it up.</span><span data-lc="es">Second Life cambió su forma de procesar las capas y las carpetas numeradas pueden cargar en mal orden. Hay una solución que funciona: <a href="/r/discord">contáctanos</a> y te ayudamos a configurarla.</span></td>
+            <td class="c-since"><span class="ver"><span data-lc="en">All DEV</span><span data-lc="es">Todas las DEV</span></span></td>
+          </tr>
+          <tr data-tag="issue">
+            <th scope="row"><span class="tag tag-issue"><span data-lc="en">NEW ISSUE</span><span data-lc="es">PROBLEMA NUEVO</span></span><strong><span data-lc="en">Settings do not carry over from 3.3D</span><span data-lc="es">Los ajustes de 3.3D no se conservan</span></strong></th>
+            <td class="c-old"><span data-lc="en">Transfer copied them between 3.x HUDs</span><span data-lc="es">Transfer los copiaba entre HUDs 3.x</span></td>
+            <td class="c-new"><span data-lc="en">Set your options and lists again once. Your folders stay where they are, after the renames listed above.</span><span data-lc="es">Configura tus opciones y listas de nuevo una vez. Tus carpetas se quedan donde están, tras los cambios de nombre indicados arriba.</span></td>
+            <td class="c-since"><span class="ver"><span data-lc="en">All DEV</span><span data-lc="es">Todas las DEV</span></span></td>
+          </tr>
+          <tr data-tag="issue">
+            <th scope="row"><span class="tag tag-issue"><span data-lc="en">NEW ISSUE</span><span data-lc="es">PROBLEMA NUEVO</span></span><strong><span data-lc="en">Older viewers</span><span data-lc="es">Visores antiguos</span></strong></th>
+            <td class="c-old"><span data-lc="en">Not documented</span><span data-lc="es">Sin documentar</span></td>
+            <td class="c-new"><span data-lc="en">Viewers from the first PBR versions (around 7.1) often break the HUD. Use Firestorm 7.2 or newer.</span><span data-lc="es">Los visores de las primeras versiones con PBR (en torno a la 7.1) suelen romper el HUD. Usa Firestorm 7.2 o posterior.</span></td>
+            <td class="c-since"><span class="ver"><span data-lc="en">All DEV</span><span data-lc="es">Todas las DEV</span></span></td>
+          </tr>
+          <tr data-tag="issue">
+            <th scope="row"><span class="tag tag-issue"><span data-lc="en">NEW ISSUE</span><span data-lc="es">PROBLEMA NUEVO</span></span><strong><span data-lc="en">SAF folder names</span><span data-lc="es">Nombres de carpetas de SAF</span></strong></th>
+            <td class="c-old"><span data-lc="en">Not documented</span><span data-lc="es">Sin documentar</span></td>
+            <td class="c-new"><span data-lc="en">Accepting folders too fast can add extra characters to their names. Wait one or two seconds between each one.</span><span data-lc="es">Si aceptas las carpetas demasiado rápido, sus nombres pueden salir con caracteres de más. Espera uno o dos segundos entre cada una.</span></td>
+            <td class="c-since"><span class="ver"><span data-lc="en">All DEV</span><span data-lc="es">Todas las DEV</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="more"><span data-lc="en">Looking for every small fix, version by version? See the <a href="/changelog/">Changelog</a>. DEV-5.3 may still get small changes before its release.</span><span data-lc="es">¿Buscas cada pequeño arreglo, versión a versión? Consulta el <a href="/changelog/">Changelog</a>. La DEV-5.3 aún puede tener pequeños cambios antes de publicarse.</span></p>
+
+  </div>
+</main>
 
   <!-- shell:footer -->
 <footer class="site-footer" id="shell-footer">
@@ -302,6 +859,48 @@
 </footer>
 <!-- /shell:footer -->
   <script src="/js/shell.js"></script>
+  <script>
+    (function () {
+      const bar = document.getElementById('filters');
+      const chips = [...bar.querySelectorAll('.chip')];
+      const sections = [...document.querySelectorAll('.cmp-sec')];
+      const match = (row, f) => f === 'all' || (f === 'v53' ? row.hasAttribute('data-v53') : row.dataset.tag === f);
+
+      function apply(f) {
+        chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === f));
+        sections.forEach(s => {
+          let any = false;
+          s.querySelectorAll('tbody tr').forEach(r => { r.hidden = !match(r, f); any = any || !r.hidden; });
+          s.hidden = !any;
+          document.querySelector('.jump a[href="#' + s.id + '"]').hidden = !any;
+        });
+        // Keep the filter in the URL (?tag=...) so a shared link opens on it
+        const url = new URL(location.href);
+        if (f === 'all') url.searchParams.delete('tag');
+        else url.searchParams.set('tag', f);
+        history.replaceState(null, '', url);
+      }
+
+      bar.addEventListener('click', e => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        const stuck = bar.getBoundingClientRect().top <= 69;
+        apply(chip.dataset.filter);
+        // Results start right under the bar, wherever the reader was in the list
+        if (stuck) sections.find(s => !s.hidden).scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+
+      // "Before you switch" links must work even when a filter hides that section
+      document.addEventListener('click', e => {
+        const a = e.target.closest('.cmp-wrap a[href^="#"]');
+        if (a && document.querySelector(a.getAttribute('href'))?.hidden) apply('all');
+      });
+
+      bar.hidden = false;
+      const wanted = new URLSearchParams(location.search).get('tag');
+      if (chips.some(c => c.dataset.filter === wanted)) apply(wanted);
+    })();
+  </script>
 
 </body>
 </html>
