@@ -376,16 +376,62 @@
   font-size: var(--fs-meta); color: var(--text);
 }
 
-/* ── RESPONSIVE ── */
-/* Reviews (home) */
-.review-card { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.review-stars { color: var(--pink); font-size: 13px; letter-spacing: 2px; }
-.review-card blockquote { margin: 0; font-size: var(--fs-body); color: var(--text-muted); line-height: 1.6; font-style: italic; flex: 1; }
-.review-card figcaption { font-size: var(--fs-label); letter-spacing: 1px; color: var(--text); font-weight: 700; }
-.reviews-more { margin-top: 24px; font-size: var(--fs-body); color: var(--text-muted); }
-.reviews-more a { color: var(--pink); }
-.reviews-date { margin-left: 8px; font-size: var(--fs-label); }
+/* ── REVIEWS (carousel) ──
+   Plain horizontal scroll-snap list: works without JS (swipe, scrollbar, arrow
+   keys). js/reviews.js adds the buttons and progress bar and sets .is-ready. */
+.reviews-track {
+  --per-view: 3;
+  --gap: 20px;
+  list-style: none;
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding: 4px 0; /* room for the card hover lift */
+  border-radius: var(--radius-lg);
+}
+.reviews-track.is-ready { scrollbar-width: none; }
+.reviews-track.is-ready::-webkit-scrollbar { display: none; }
+.reviews-track:focus-visible,
+.reviews-controls button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.review-slide { scroll-snap-align: start; display: flex; min-width: 0; }
+.review-card { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.review-stars { color: var(--pink); font-size: 13px; letter-spacing: 3px; margin-bottom: 12px; }
+.review-stars::before {
+  content: '\f005\f005\f005\f005\f005'; /* fa-star x5 */
+  font-family: 'Font Awesome 6 Free'; font-weight: 900;
+}
+.review-card blockquote { font-size: var(--fs-body); color: var(--text); line-height: 1.6; font-style: italic; margin-bottom: 18px; }
+.review-card figcaption {
+  margin-top: auto; padding-top: 14px;
+  border-top: 1px solid var(--border-dim);
+  font-size: var(--fs-meta); font-weight: 700; letter-spacing: 0.5px; color: var(--text);
+}
+.reviews-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-top: 24px; }
+.reviews-more { font-size: var(--fs-body); }
+.reviews-controls { display: flex; align-items: center; gap: 10px; }
+.reviews-controls[hidden] { display: none; }
+.reviews-progress { width: 140px; height: 3px; margin-right: 8px; border-radius: 99px; background: var(--border-dim); overflow: hidden; }
+.reviews-progress span { display: block; height: 100%; border-radius: 99px; background: var(--pink); }
+.reviews-controls button {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pink-soft); border: 1px solid var(--border);
+  color: var(--pink); font-size: 14px; cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+.reviews-controls button:hover:not(:disabled) { background: var(--pink-glow); }
+.reviews-controls button:disabled { opacity: .35; cursor: default; }
 
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) { .reviews-track { --per-view: 2; } }
+@media (max-width: 640px) {
+  .reviews-track { --per-view: 1; --gap: 14px; grid-auto-columns: 88%; }
+  .reviews-controls { width: 100%; }
+  .reviews-progress { flex: 1; width: auto; }
+}
 @media (max-width: 900px) {
   .pillars-grid { grid-template-columns: 1fr 1fr; }
   .pillar { border-right: none; border-bottom: 1px solid var(--border-dim); }
