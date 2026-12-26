@@ -191,7 +191,7 @@
 
     // Close mobile menu if viewport grows past breakpoint
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 640) window.__shell.closeMobile();
+      if (window.innerWidth > 1040) window.__shell.closeMobile();
     });
 
     // Close on first-link click (it's generated with data-si, no onclick added above)
