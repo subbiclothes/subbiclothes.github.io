@@ -280,6 +280,129 @@ Outfit/Avatar.
 | Utility | `alpha` | Toggle alpha view |
 | Admin | `admin.eject` | Revoke an active admin's control |
 
+## Legacy 3.3D vs DEV-5.3: every difference
+
+Source page: https://subbiclothes.com/stable-vs-dev/. DEV-5.3 is NOT released yet (coming soon, free
+update). The recommended version today is DEV-4.0a: it already has everything below except what is
+marked DEV-5.3. The brackets give the type of change and the versions that changed it, oldest first.
+Anything not listed works the same in both.
+
+### Outfits and avatars
+
+- **Group settings** [NEW; DEV-5.3]. 3.3D: not available. DEV: One `Group/*` block in OCE sets defaults for every outfit of that group. Each outfit can still override them.
+- **Favourite outfits** [NEW; DEV-5.3]. 3.3D: not available. DEV: Mark outfits in OCE and open them with ⭐ Favs, from any group.
+- **Go back to the previous outfit** [NEW; DEV-5.3]. 3.3D: not available. DEV: `/55 outfit.back` puts on what you wore before.
+- **Hover height per outfit** [NEW; DEV-5.3]. 3.3D: not available. DEV: OCE sets your height when the outfit loads. Useful for tiny or tall avatars.
+- **Commands on outfit load** [NEW; DEV-5.3]. 3.3D: not available. DEV: An outfit can send chat commands when it loads, for example to your AO or a light.
+- **Tags** [NEW; DEV-2.0, DEV-4.0]. 3.3D: not available. DEV: Label outfits (anime, formal, neko...) and filter the list by tag. Set in OCE.
+- **Biographies** [NEW; DEV-4.0]. 3.3D: not available. DEV: A short text per outfit, shown with the ℹ️ Bio button.
+- **Skeleton fix** [NEW; DEV-1.0, DEV-4.0]. 3.3D: not available. DEV: SkelFix resets a deformed skeleton after an avatar change (C) or a Refresh (R).
+- **Per-outfit settings** [REWORKED; DEV-3.1, DEV-4.0, DEV-5.3]. 3.3D: Saved inside the HUD, menu by menu: gender, clothes names and a few options. DEV: Written in the free Outfit Config Editor (OCE) (https://subbiclothes.com/outfit-config-editor/): messages, animations, title, particles, permissions and more. DEV-5.3 adds group settings, favourites, hover and commands.
+- **Avatar body folder** [REWORKED; DEV-3.1]. 3.3D: `+Avatar` in each outfit, `-Avatar-` for a whole group. DEV: `+Avatar` at all three levels: Global, Group and Outfit. `-Avatar-` no longer works, so rename it.
+- **Random outfit** [IMPROVED; DEV-4.0]. 3.3D: A button on HUD page two. DEV: Also inside the Avatars menu: pick from everything or only from the current group.
+- **BOM levels** [IMPROVED; DEV-2.0]. 3.3D: Outfit only. DEV: Global, Group and Outfit. See the BOM note in Second Life issues.
+- **AlphaFix** [IMPROVED; DEV-5.3]. 3.3D: Loads the folder about 25 seconds after the change. DEV: Also works with objects attached to body parts.
+- **Leftovers after a change** [FIXED; DEV-4.0]. 3.3D: Items from the previous avatar could stay attached. DEV: Solved with the redesigned Replace and Refresh.
+
+### Clothing and body parts
+
+- **Mix clothes from two outfits** [REWORKED; DEV-3.1, DEV-4.0]. 3.3D: Replace Clothes, experimental. DEV: MixOutfits: take the clothes of one body part from another outfit. Redesigned and no longer experimental.
+- **Clothes names in messages** [REWORKED; DEV-3.1, DEV-4.0]. 3.3D: Typed in a text box, separated by commas. DEV: Default names in a notecard, and own names for each outfit in OCE.
+- **Jacket layer** [REWORKED; DEV-1.0]. 3.3D: Folder `TChest`. DEV: The folder is now called `Upper`. The other 10 body parts keep their names.
+- **Underwear that stays on** [FIXED; DEV-1.0]. 3.3D: `Uwear`, unreliable on some body parts. DEV: Now called `Midwear`, and it works on all 11 body parts.
+
+### Accessories, HUDs and hair
+
+- **Accessories tied to a body part** [NEW; DEV-5.3]. 3.3D: not available. DEV: A folder such as `+TorsoN` only lets you use its accessories while that body part is in the chosen state.
+- **HUDs folder** [REWORKED; DEV-2.0, DEV-5.3]. 3.3D: Turned on by hand in Settings, for the owner only. DEV: Detected by itself. From DEV-5.3 you can share it with the Huds permission.
+- **Default hairstyle** [IMPROVED; DEV-5.3]. 3.3D: Only when the folder held a single hair. DEV: Mark any hair with `*` and it loads with the outfit. The level closest to the outfit wins.
+- **Search in menus** [IMPROVED; DEV-2.0]. 3.3D: Filter, an option you had to turn on. DEV: 🔍 Search is always there.
+- **Duplicate accessories** [FIXED; DEV-1.0]. 3.3D: The same name at two levels showed up twice. DEV: Each accessory is listed once.
+
+### Sharing and permissions
+
+- **Permissions for one person** [NEW; DEV-5.3]. 3.3D: not available. DEV: Give someone on your Whitelist their own set, added to the normal permissions or replacing them.
+- **Only Outfits** [NEW; DEV-5.3]. 3.3D: not available. DEV: Others can change your outfit inside the current group, but not your group.
+- **Invite someone** [NEW; DEV-5.3]. 3.3D: not available. DEV: `/55 invite Name` sends a link that opens your menu.
+- **Friends Access** [NEW; DEV-1.0, DEV-3.1]. 3.3D: not available. DEV: Opens the HUD to your Second Life friends only, with their own permissions.
+- **Support admin** [NEW; DEV-4.0]. 3.3D: not available. DEV: Official support can ask for temporary control to help you. You accept it, and you can end it at any time.
+- **Permissions** [REWORKED; DEV-3.1, DEV-5.3]. 3.3D: One set for everyone, plus extras for the Whitelist. DEV: A separate set for Public, Friends, Group and Whitelist. They add up. DEV-5.3 adds the Random, Huds and Biography permissions.
+- **Masters** [REWORKED; DEV-5.3]. 3.3D: People with rights could send commands. DEV: A Masters list in the Access menu. Masters get full control: every menu, permission and command.
+- **Stop! button** [REWORKED; DEV-2.0, DEV-4.0, DEV-5.3]. 3.3D: Cancelled the next action of the person touching you. DEV: Closes every menu other people have open and shows your message. DEV-5.3 adds an optional wait before they can touch you again.
+- **Add (Detect) for lists** [IMPROVED; DEV-1.0]. 3.3D: 10 m, up to 10 people. DEV: 20 m, with no limit of people.
+- **Identity in lists** [FIXED; DEV-4.0]. 3.3D: By name, so detection could fail. DEV: By account ID, so a name change does not matter.
+
+### PG-Safe+
+
+- **PG-Safe mode per outfit** [NEW; DEV-5.3]. 3.3D: not available. DEV: Each outfit can choose its own reaction in OCE.
+- **Rem Accessories** [IMPROVED; DEV-5.3]. 3.3D: Removed every accessory. DEV: Keeps the accessories marked with `*`, because they are part of the outfit.
+- **Back Home** [IMPROVED; DEV-4.0]. 3.3D: Only to the region you had saved. DEV: Without a saved place, it takes you to your Second Life home.
+- **Closing public access** [FIXED; DEV-3.1]. 3.3D: PG-Safe+ could leave public access open. DEV: Public access closes as it should.
+
+### Title and particles (Clicker)
+
+- **Animated titles** [NEW; DEV-5.3]. 3.3D: not available. DEV: Phrases in turn with `#SEQ#`, or scrolling text with `#SCROLL#`.
+- **Hide the title when sitting** [NEW; DEV-5.3]. 3.3D: not available. DEV: Always when you sit, or only when you sit with someone else.
+- **Temporary messages** [NEW; DEV-5.3]. 3.3D: not available. DEV: `/55 title.say Hello!` shows a text for a moment, then your title returns.
+- **Live words in the title** [NEW; DEV-3.1]. 3.3D: not available. DEV: `{outfit}`, `{avatar}`, `{me}` and `{range}` update by themselves.
+- **Particles** [REWORKED; DEV-1.1, DEV-5.3]. 3.3D: One basic effect, experimental. DEV: More textures to choose from. DEV-5.3 brings three layers that play together, each with its own texture, color, pattern and advanced options. Every outfit can have its own in OCE.
+- **When particles play** [IMPROVED; DEV-1.1, DEV-3.1]. 3.3D: On avatar change. DEV: Also on Refresh, and they can last until your avatar finishes loading.
+- **Named colors** [IMPROVED; DEV-1.0]. 3.3D: About 45. DEV: Over 100 more, for the title and particles.
+
+### Animations and sounds
+
+- **Replace Anim** [NEW; DEV-5.3]. 3.3D: not available. DEV: An animation plays while your avatar changes. 11 to choose from, and you set how long it lasts.
+- **Cover Anims** [NEW; DEV-5.3]. 3.3D: not available. DEV: A pose that covers your chest or crotch while that part is naked. 8 poses: 5 chest sizes and 3 crotch sizes.
+- **Animations per outfit** [NEW; DEV-4.0]. 3.3D: not available. DEV: OCE sets the dress and undress animation of each body part, and its timing.
+- **Dress and undress animations** [REWORKED; DEV-3.1, DEV-5.3]. 3.3D: Original set. DEV: 82 new animations: 41 to put clothes on and 41 to take them off. They cover the 11 body parts, with different garments for each one.
+- **Sounds** [IMPROVED; DEV-5.3]. 3.3D: One switch for everything. DEV: Separate switches for clothes and outfit sounds, plus a volume control.
+- **Lock Ankles** [IMPROVED; DEV-1.0]. 3.3D: Chat command only. DEV: An option in the Animations menu.
+
+### HUD and menus
+
+- **HUD size** [NEW; DEV-4.0]. 3.3D: Fixed. DEV: From 50% to 150%, in Settings › HUD › Resize HUD.
+- **Settings menu** [REWORKED; DEV-4.0, DEV-5.3]. 3.3D: Eight older submenus. DEV: 13 entries by topic, with a description in every submenu. New ones: Animations, Avatar Rules, CMD, HUD, OCE (WEB) and Sounds.
+- **Access button on page one** [REWORKED; DEV-4.0]. 3.3D: Group Access. DEV: Friends Access. Group Access is now in Settings › Access.
+- **Menu look** [IMPROVED; DEV-1.0, DEV-2.0, DEV-4.0]. 3.3D: Plain text and older icons. DEV: Clear ✔️ ✖️ marks, emojis and status info in the main menu.
+- **Several people at once** [FIXED; DEV-1.0, DEV-4.0, DEV-5.3]. 3.3D: Menus could get mixed up between people. DEV: Each person gets their own menu.
+
+### Chat commands
+
+- **Several commands in one line** [NEW; DEV-5.3]. 3.3D: not available. DEV: Separate them with two semicolons and a space: `/55 qdress;; title.say Ready!`.
+- **Commands from guests** [NEW; DEV-2.0, DEV-4.0]. 3.3D: not available. DEV: People with permission can use basic commands on channel `/45`. Off by default.
+- **Commands from your objects** [NEW; DEV-1.0]. 3.3D: not available. DEV: Your own scripted objects can control the HUD.
+- **Command names** [REWORKED; DEV-2.0, DEV-4.0, DEV-5.3]. 3.3D: Loose words, such as `/55 switch public`. DEV: One pattern for all, such as `/55 access.public=on`. DEV-5.3 rebuilds the system and adds many commands. Old gestures need an update. See the Commands Guide (https://subbiclothes.com/commands-guide/).
+
+### Setup, backup and updates
+
+- **Protect Lists** [NEW; DEV-5.3]. 3.3D: not available. DEV: Keeps your Whitelist, Blacklist, Masters and regions through the next script reset.
+- **Folder list for OCE** [NEW; DEV-5.3]. 3.3D: not available. DEV: Export Folders prints your groups and outfits, ready to paste into OCE.
+- **Backup and moving to a new HUD** [REWORKED; DEV-5.3]. 3.3D: Transfer, with both HUDs worn at the same time. DEV: Export and Import as text: settings, permissions and lists. You can edit it in the Settings Editor (https://subbiclothes.com/settings-editor/).
+- **Update system** [REWORKED; DEV-5.3]. 3.3D: First version. DEV: Rebuilt. It still checks by itself, and updates are still free.
+- **Folder creator (SAF)** [IMPROVED; DEV-4.0]. 3.3D: SAF v3. DEV: SAF v4, with extra options to create more folders later.
+
+### Speed and stability
+
+- **Speed** [IMPROVED; DEV-1.0, DEV-3.1, DEV-4.0]. 3.3D: Baseline. DEV: About 3 times faster and lighter for the region, according to the developer.
+- **Recovery after a region failure** [IMPROVED; DEV-4.0]. 3.3D: The menu could stop answering. DEV: Better recovery, improved over several versions.
+- **Long sessions** [FIXED; DEV-3.1, DEV-5.3]. 3.3D: Memory could fill up and reset a script. DEV: Memory leaks fixed, with more fixes in DEV-5.3.
+- **Conflicts with other objects** [FIXED; DEV-3.1]. 3.3D: Someone else's object could block the HUD. DEV: The conflicts that blocked it are fixed.
+
+### Before you switch
+
+- **Light / dark mode** [TEMPORARILY DISABLED; DEV-4.0]. 3.3D: A button on HUD page one. DEV: Off for now because of the code rebuild. The HUD uses its dark look.
+- **Custom HUD textures** [TEMPORARILY DISABLED; DEV-4.0]. 3.3D: `/55 set_tex_...`. DEV: Not supported for now.
+- **Rename Clothes button** [TEMPORARILY DISABLED; DEV-4.0]. 3.3D: On HUD page two. DEV: The button does nothing for now. Set the names in OCE.
+- **Coat and Socks** [REMOVED; DEV-3.1]. 3.3D: Extra states for Torso and Feet. DEV: Use the `Upper` body part for coats and `Legs` for socks.
+- **Set Default commands** [REMOVED; DEV-5.3]. 3.3D: `/55 set default ...` for clothes names. DEV: Edit the `![SC] - DefaultValues` notecard inside the HUD.
+- **Settings do not carry over from 3.3D** [NEW ISSUE; all DEV versions]. 3.3D: Transfer copied them between 3.x HUDs. DEV: DEV cannot read the 3.3D data, so set your options and lists again once. Your folders stay where they are, but rename `-Avatar-`, `TChest` and `Uwear`.
+
+### Second Life issues (not caused by the HUD, 3.3D is affected the same or worse)
+
+- **BOM layer order**: Second Life changed how it bakes layers, so numbered BOM folders can load in the wrong order. There is a working solution: contact us (https://subbiclothes.com/r/discord) and we help you set it up.
+- **Older viewers**: Viewers from the first PBR versions (around 7.1) often break the HUD. Use Firestorm 7.2 or newer.
+- **Folder names when using SAF**: If you accept folders too fast, their names can get extra characters. Wait one or two seconds between each one.
+
 ## Quick answers to common questions
 
 - **3.3D or DEV?** DEV. 3.3D is a final release (the last of Subbi Clothes 3). DEV builds are early
