@@ -43,6 +43,8 @@
   line-height: 1.7;
 }
 .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+.hero-price { font-size: var(--fs-lead); color: var(--text-muted); margin-bottom: 14px; }
+.hero-price strong { color: var(--text); font-size: 22px; font-weight: 700; }
 .hero-rlv-note {
   font-size: var(--fs-meta); color: var(--text-muted);
   display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -127,7 +129,7 @@
   transform: translateY(-2px);
 }
 .screenshot-item img {
-  width: 100%;
+  width: 100%; height: auto;
   display: block;
 }
 .screenshot-item figcaption {

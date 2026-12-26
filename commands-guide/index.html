@@ -7,6 +7,56 @@
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
   <meta name="description" content="Chat command reference for Subbi Clothes, the RLV Wardrobe HUD for Second Life.">
   <link rel="canonical" href="https://subbiclothes.com/commands-guide/">
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://subbiclothes.com/commands-guide/">
+  <meta property="og:site_name" content="Subbi Clothes">
+  <meta property="og:title" content="Subbi Clothes - Chat Commands">
+  <meta property="og:description" content="Chat command reference for Subbi Clothes, the RLV Wardrobe HUD for Second Life.">
+  <meta property="og:image" content="https://subbiclothes.com/img/store-thumnail.png">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Subbi Clothes - Chat Commands">
+  <meta name="twitter:description" content="Chat command reference for Subbi Clothes, the RLV Wardrobe HUD for Second Life.">
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://subbiclothes.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Commands Guide",
+            "item": "https://subbiclothes.com/commands-guide/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Subbi Clothes - Chat Commands",
+        "description": "Chat command reference for Subbi Clothes, the RLV Wardrobe HUD for Second Life.",
+        "url": "https://subbiclothes.com/commands-guide/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Subbi Clothes",
+          "url": "https://subbiclothes.com/"
+        },
+        "about": {
+          "@id": "https://subbiclothes.com/#software"
+        }
+      }
+    ]
+  }
+  </script>
   <meta name="shell-logo-sub-en" content="Chat Commands">
   <meta name="shell-logo-sub-es" content="Comandos de Chat">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +66,7 @@
   <style>
     /* ── Page-specific: command cards/tables. Reuses shell.css tokens
        (--pink, --bg-card, --border-dim, etc.) so this page matches
-       Home/FAQ/Stable vs DEV exactly - same pattern as stable-vs-dev. ── */
+       Home/FAQ/Legacy vs DEV exactly - same pattern as stable-vs-dev. ── */
     :root {
       /* Width experiment: widen nav/footer/content on this page only.
          Roll out site-wide later by moving this value into shell.css. */
@@ -133,6 +183,18 @@
       .cmd-wrap { padding: 40px 16px 60px; }
       .cmd-info-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 600px) { :root { --content-width: 100%; } }
+    /* Phones: each table row becomes a stacked block instead of squeezed columns */
+    @media (max-width: 700px) {
+      main code { white-space: normal; overflow-wrap: anywhere; }
+      .cmd-card { padding: 22px 18px; }
+      .cmd-table, .cmd-table tbody, .cmd-table tr, .cmd-table td { display: block; width: auto; }
+      .cmd-table colgroup, .cmd-table thead { display: none; }
+      .cmd-table tr { padding: 14px 16px; border-bottom: 1px solid var(--border-dim); }
+      .cmd-table tr:last-child { border-bottom: none; }
+      .cmd-table td { padding: 2px 0; border-bottom: none; }
+      .cmd-table tr:hover td { background: none; }
+    }
   </style>
 </head>
 <body>
@@ -140,7 +202,7 @@
 <nav class="site-nav" id="shell-nav">
   <div class="nav-inner">
     <a href="/" class="site-logo">
-      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-icon"><img src="/img/logo-nav.webp" width="34" height="34" alt="" aria-hidden="true"></div>
       <div class="logo-wordmark">
         <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
         <span class="logo-sub">Chat Commands</span>
@@ -259,8 +321,8 @@
       <div class="cmd-card">
         <h2><i class="fa-solid fa-table-list"></i> <span data-lc="en">Command Reference</span><span data-lc="es">Referencia de Comandos</span></h2>
         <p>
-          <span data-lc="en">From the most current DEV-4.1 command tables - still <strong>work in progress</strong>, not fully complete. Some entries belong to development builds and are not available in <strong>DEV-4.0a</strong>, the current recommended version: <code>avatar.lock</code>, <code>clothes.lock</code> (with their <code>.hardlock</code> and <code>.unlock</code> variants) and <code>scfind</code>.</span>
-          <span data-lc="es">De las tablas de comandos más recientes de DEV-4.1 - <strong>aún en desarrollo</strong>, no está completa del todo. Algunas entradas son de versiones en desarrollo y no están disponibles en <strong>DEV-4.0a</strong>, la versión recomendada actual: <code>avatar.lock</code>, <code>clothes.lock</code> (con sus variantes <code>.hardlock</code> y <code>.unlock</code>) y <code>scfind</code>.</span>
+          <span data-lc="en">Commands for Subbi Clothes 4 (DEV). This list is still a <strong>work in progress</strong>, so a few commands may be missing.</span>
+          <span data-lc="es">Comandos de Subbi Clothes 4 (DEV). La lista está <strong>en desarrollo</strong>, así que puede faltar alguno.</span>
         </p>
 
         <div class="cmd-toolbar">
@@ -281,7 +343,7 @@
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
               <span class="cmd-group-name">Outfit</span>
-              <span class="cmd-group-count">10</span>
+              <span class="cmd-group-count">8</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
@@ -296,14 +358,8 @@
                   <tr><td><code>outfit.qdress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qdress</code></span></td><td><span data-lc="en">Quick dress</span><span data-lc="es">Vestido rápido</span></td></tr>
                   <tr><td><code>outfit.qundress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qundress</code></span></td><td><span data-lc="en">Quick undress</span><span data-lc="es">Desvestido rápido</span></td></tr>
                   <tr><td><code>outfit.safe</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>pg+</code></span></td><td><span data-lc="en">Trigger safe mode</span><span data-lc="es">Activa el modo seguro</span></td></tr>
-                  <tr><td><code>avatar.lock</code> / <code>.hardlock</code></td><td><span data-lc="en">Lock the whole avatar - hides "Avatars" from every menu and blocks avatar/outfit-change commands</span><span data-lc="es">Bloquea el avatar completo - oculta "Avatars" de todos los menús y bloquea los comandos de cambio de avatar/outfit</span></td></tr>
-                  <tr><td><code>avatar.unlock</code></td><td><span data-lc="en">Remove the avatar lock</span><span data-lc="es">Quita el bloqueo de avatar</span></td></tr>
                 </tbody>
               </table>
-              <p class="cmd-group-note">
-                <span data-lc="en"><code>avatar.lock</code>/<code>.hardlock</code> is a separate, whole-avatar lock - independent from the per-bodypart locks in the Clothing section. While active, "Avatars" disappears from every menu and every avatar/outfit-change command is blocked with a warning. It persists through script resets and has no menu button by design - command-only, so it can't be toggled by accident.</span>
-                <span data-lc="es"><code>avatar.lock</code>/<code>.hardlock</code> es un bloqueo distinto, de avatar completo - independiente de los bloqueos por parte del cuerpo de la sección Clothing. Mientras está activo, "Avatars" desaparece de todos los menús y todo comando de cambio de avatar/outfit queda bloqueado con un aviso. Persiste tras reinicios de script y no tiene botón de menú propio, a propósito - es solo por comando, para que no se pueda activar/desactivar por accidente.</span>
-              </p>
             </div>
           </details>
 
@@ -388,7 +444,7 @@
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
               <span class="cmd-group-name"><span data-lc="en">Clothing</span><span data-lc="es">Ropa</span></span>
-              <span class="cmd-group-count">5</span>
+              <span class="cmd-group-count">2</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
@@ -397,15 +453,8 @@
                 <tbody>
                   <tr><td><code>&lt;part&gt;++</code> / <code>&lt;part&gt;--</code></td><td><span data-lc="en">Cycle state (dressed → underwear → undressed)</span><span data-lc="es">Cicla el estado (vestido → ropa interior → desnudo)</span></td></tr>
                   <tr><td><code>&lt;part&gt;.set &lt;state&gt;</code></td><td><span data-lc="en">Set state directly (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span><span data-lc="es">Establece el estado directamente (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span></td></tr>
-                  <tr><td><code>clothes.lock [part]</code></td><td><span data-lc="en">Greys the part out for anyone who isn't the owner/master - cosmetic only, the owner can still change it normally</span><span data-lc="es">Pone la parte en gris para cualquiera que no sea el dueño/master - solo visual, el dueño puede seguir cambiándola con normalidad</span></td></tr>
-                  <tr><td><code>clothes.hardlock [part]</code></td><td><span data-lc="en">Same as <code>.lock</code>, but also blocks the owner via a real RLV restriction until unlocked again</span><span data-lc="es">Igual que <code>.lock</code>, pero también bloquea al dueño mediante una restricción RLV real hasta que se desbloquea de nuevo</span></td></tr>
-                  <tr><td><code>clothes.unlock [part]</code></td><td><span data-lc="en">Remove a lock or hardlock from a part (or all parts, if none given)</span><span data-lc="es">Quita un lock o hardlock de una parte (o de todas, si no se indica ninguna)</span></td></tr>
                 </tbody>
               </table>
-              <p class="cmd-group-note">
-                <span data-lc="en">Locks are per-outfit: they reset automatically whenever you change avatar/outfit, so one never stays accidentally "stuck" on a new look.</span>
-                <span data-lc="es">Los bloqueos son por-outfit: se reinician automáticamente al cambiar de avatar/outfit, así que nunca se quedan "pegados" por accidente a un look nuevo.</span>
-              </p>
             </div>
           </details>
 
@@ -563,7 +612,7 @@
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
               <span class="cmd-group-name"><span data-lc="en">Utility</span><span data-lc="es">Utilidad</span></span>
-              <span class="cmd-group-count">10</span>
+              <span class="cmd-group-count">9</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
@@ -579,16 +628,11 @@
                   <tr><td><code>help</code></td><td><span data-lc="en">Link to this guide, in chat</span><span data-lc="es">Enlace a esta guía, en el chat</span></td></tr>
                   <tr><td><code>cls</code><span class="cmd-aka">alias: <code>clear</code>, <code>scls [-s|-m]</code></span></td><td><span data-lc="en">Clear chat</span><span data-lc="es">Limpia el chat</span></td></tr>
                   <tr><td><code>alpha</code></td><td><span data-lc="en">Toggle alpha view</span><span data-lc="es">Alterna la vista alpha</span></td></tr>
-                  <tr><td><code>scfind [-v]</code></td><td><span data-lc="en">Broadcast search</span><span data-lc="es">Búsqueda por difusión</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
                 <span data-lc="en"><strong>invite</strong> - the name must match someone physically present in the same region (legacy or display name); the HUD sends them a clickable link on the <code>/45</code> external channel, same as if they'd touched your HUD/Clicker directly.</span>
                 <span data-lc="es"><strong>invite</strong> - el nombre debe coincidir con alguien físicamente presente en la misma región (legacy o display name); el HUD le manda un link pulsable por el canal externo <code>/45</code>, igual que si hubieran tocado tu HUD/Clicker directamente.</span>
-              </p>
-              <p class="cmd-group-note">
-                <span data-lc="en"><strong>scfind</strong> - WIP, in active development for the DEV-4.1 line. Broadcasts a message to the whole region/parcel; other Subbi Clothes HUDs with the option enabled respond with <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (gender, bio, and message are optional; bio only shows if set). Intended for finding people to interact/roleplay with in the region.</span>
-                <span data-lc="es"><strong>scfind</strong> - WIP, en desarrollo activo para la línea DEV-4.1. Difunde un mensaje a toda la región/parcela; otros HUDs de Subbi Clothes con la opción activada responden con <code>&lt;username&gt; - {gender} - {bio} - {custom message}</code> (género, bio y mensaje son opcionales; la bio solo se muestra si está configurada). Pensado para encontrar gente con quien interactuar/rolear en la región.</span>
               </p>
             </div>
           </details>
@@ -651,7 +695,7 @@
       <a href="/faq/"                data-si="faq">FAQ</a>
       <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
       <a href="/changelog/"          data-si="changelog">Changelog</a>
-      <a href="/stable-vs-dev/"      data-si="compare">Stable vs DEV</a>
+      <a href="/stable-vs-dev/"      data-si="compare">Legacy vs DEV</a>
       <a href="/r/discord"           data-si="discord">Discord</a>
       <a href="/privacy/"            data-si="privacy">Privacy</a>
     </nav>

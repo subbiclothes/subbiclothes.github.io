@@ -5,11 +5,11 @@
 ## Key resources
 
 - [FAQ](https://subbiclothes.com/faq/): comprehensive Q&A covering setup, folders, permissions, security, and chat commands - the best single page to answer specific questions about how Subbi Clothes works. Bilingual (English/Spanish), includes FAQPage structured data.
-- [Changelog](https://subbiclothes.com/changelog/): full version history, stable and DEV builds, most recent first.
+- [Changelog](https://subbiclothes.com/changelog/): full version history, DEV builds of Subbi Clothes 4 and the legacy 3.x line, most recent first.
 - [Changelog raw data (JSON)](https://subbiclothes.com/changelog/data.json): the same changelog as structured, valid JSON - parseable directly (`JSON.parse()`/`fetch().json()`), no comments or preprocessing needed. Includes a top-level `_readme` field with the full field/schema and markup-syntax reference inline; the same reference also lives at [changelog/SCHEMA.md](https://subbiclothes.com/changelog/SCHEMA.md).
 - [Guide](https://subbiclothes.com/guide/): links to the official user guides (the Subbi Clothes 4 guide in progress, and the legacy 3.3D guide).
-- [Stable vs DEV](https://subbiclothes.com/stable-vs-dev/): feature-by-feature comparison between the legacy 3.3D and Subbi Clothes 4 DEV-4.0a - what's new, improved, fixed, or removed.
-- [Commands Guide](https://subbiclothes.com/commands-guide/): chat channels, command syntax and the full command reference, with notes on what is not available in DEV-4.0a.
+- [Legacy vs DEV](https://subbiclothes.com/stable-vs-dev/): feature-by-feature comparison between the legacy 3.3D and Subbi Clothes 4 DEV-4.0a - what's new, improved, fixed, or removed.
+- [Commands Guide](https://subbiclothes.com/commands-guide/): chat channels, command syntax and the full command reference.
 - [Outfit Config Editor](https://subbiclothes.com/outfit-config-editor/): free companion web tool for configuring outfits visually (animations, particles, colors, permissions, biographies).
 - [Marketplace listing](https://marketplace.secondlife.com/p/Subbi-Clothes-Wardrobe-HUD/22234935): where to buy the HUD.
 - [Full reference (llms-full.txt)](https://subbiclothes.com/llms-full.txt): the complete supplementary knowledge base - folder structure and symbols, permission/command syntax, the full chat command table, an A-Z glossary of terms, and known caveats (e.g. how BOM is supported) that go beyond what's on the FAQ page. Read this if the FAQ doesn't fully answer a specific technical question.

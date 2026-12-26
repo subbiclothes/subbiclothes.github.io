@@ -16,7 +16,7 @@
       editor:    'Config Editor',
       mp:        'Marketplace',
       changelog: 'Changelog',
-      compare:   'Stable vs DEV',
+      compare:   'Legacy vs DEV',
       discord:   'Discord',
       privacy:   'Privacy',
 
@@ -30,7 +30,7 @@
       editor:    'Editor de Config',
       mp:        'Marketplace',
       changelog: 'Changelog',
-      compare:   'Stable vs DEV',
+      compare:   'Legacy vs DEV',
       discord:   'Discord',
       privacy:   'Privacidad',
       footer_contact: '¿Preguntas? Escribe a <strong>Souwind</strong> o <strong>Aratx</strong> en Second Life, o únete al <a href="/r/discord">Discord</a>.',
@@ -39,7 +39,7 @@
   };
 
   /* ── Logo ── */
-  const LOGO_IMG = `<img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true">`;
+  const LOGO_IMG = `<img src="/img/logo-nav.webp" width="34" height="34" alt="" aria-hidden="true">`;
 
   /* ── Read page meta config ── */
   function meta(name, fallback) {
@@ -109,7 +109,7 @@
       <a href="/faq/"                data-si="faq">FAQ</a>
       <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
       <a href="/changelog/"          data-si="changelog">Changelog</a>
-      <a href="/stable-vs-dev/"      data-si="compare">Stable vs DEV</a>
+      <a href="/stable-vs-dev/"      data-si="compare">Legacy vs DEV</a>
       <a href="/r/discord"           data-si="discord">Discord</a>
       <a href="/privacy/"            data-si="privacy">Privacy</a>
     </nav>

@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Subbi Clothes - Changelog</title>
-  <meta name="description" content="Changelog for Subbi Clothes. All changes across every release - Stable and public DEV builds, most recent first.">
+  <meta name="description" content="Changelog for Subbi Clothes. All changes across every release - the public DEV builds of Subbi Clothes 4 and the legacy 3.x line, most recent first.">
   <link rel="canonical" href="https://subbiclothes.com/changelog/">
   <link rel="alternate" type="application/json" href="/changelog/data.json" title="Subbi Clothes - full changelog data (raw JSON, all versions and entries)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://subbiclothes.com/changelog/">
   <meta property="og:site_name" content="Subbi Clothes">
   <meta property="og:title" content="Subbi Clothes - Changelog">
-  <meta property="og:description" content="All changes across every release - Stable and public DEV builds, most recent first.">
+  <meta property="og:description" content="All changes across every release - the public DEV builds of Subbi Clothes 4 and the legacy 3.x line, most recent first.">
   <meta property="og:image" content="https://subbiclothes.com/img/store-thumnail.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Subbi Clothes - Changelog">
-  <meta name="twitter:description" content="All changes across every release - Stable and public DEV builds, most recent first.">
+  <meta name="twitter:description" content="All changes across every release - the public DEV builds of Subbi Clothes 4 and the legacy 3.x line, most recent first.">
   <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
   <meta name="shell-logo-sub-en" content="Changelog">
   <meta name="shell-logo-sub-es" content="Changelog">
@@ -35,7 +35,7 @@
       {
         "@type": "WebPage",
         "name": "Subbi Clothes - Changelog",
-        "description": "Changelog for Subbi Clothes. All changes across every release - Stable and public DEV builds, most recent first.",
+        "description": "Changelog for Subbi Clothes. All changes across every release - the public DEV builds of Subbi Clothes 4 and the legacy 3.x line, most recent first.",
         "url": "https://subbiclothes.com/changelog/",
         "isPartOf": { "@type": "WebSite", "name": "Subbi Clothes", "url": "https://subbiclothes.com/" }
       },
@@ -44,8 +44,8 @@
         "@id": "https://subbiclothes.com/#software",
         "name": "Subbi Clothes",
         "url": "https://subbiclothes.com/",
-        "softwareVersion": "3.3D",
-        "description": "The current stable release of Subbi Clothes is 3.3D. A new major version, 4.0, is now available as Early access, though it's still officially in development."
+        "softwareVersion": "4.0a",
+        "description": "The current, developer-recommended version is Subbi Clothes 4 DEV-4.0a. DEV-5.x is in development and coming soon. 3.3D (Subbi Clothes 3) is the legacy version and is no longer supported."
       }
     ]
   }
@@ -432,6 +432,7 @@
       .cl-header { flex-direction: column; align-items: flex-start; gap: 8px; }
       .type-legend { grid-template-columns: 1fr; }
     }
+    @media (max-width: 360px) { .page-title { font-size: 18px; letter-spacing: 1px; } }
   </style>
 </head>
 <body>
@@ -439,7 +440,7 @@
 <nav class="site-nav" id="shell-nav">
   <div class="nav-inner">
     <a href="/" class="site-logo">
-      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-icon"><img src="/img/logo-nav.webp" width="34" height="34" alt="" aria-hidden="true"></div>
       <div class="logo-wordmark">
         <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
         <span class="logo-sub">Changelog</span>
@@ -475,11 +476,11 @@
   <main>
     <p class="page-eyebrow"><span data-lc="en">Release history</span><span data-lc="es">Historial de versiones</span></p>
     <h1 class="page-title"><i class="fa-solid fa-clock-rotate-left"></i> Subbi Clothes - <span>Changelog</span></h1>
-    <p class="page-desc"><span data-lc="en">All changes across every release - stable builds and public DEV versions. Most recent first.</span><span data-lc="es">Todos los cambios de cada versión - builds estables y versiones DEV públicas. Más recientes primero.</span></p>
+    <p class="page-desc"><span data-lc="en">All changes across every release - the public DEV builds of Subbi Clothes 4 and the legacy 3.x line. Most recent first.</span><span data-lc="es">Todos los cambios de cada versión - las builds DEV públicas de Subbi Clothes 4 y la línea legacy 3.x. Más recientes primero.</span></p>
     <a href="/stable-vs-dev/" class="compare-btn">
       <i class="fa-solid fa-code-compare compare-icon"></i>
       <span class="compare-text">
-        <span class="compare-title"><span data-lc="en">Stable vs DEV comparison</span><span data-lc="es">Comparativa Stable vs DEV</span></span>
+        <span class="compare-title"><span data-lc="en">Legacy vs DEV comparison</span><span data-lc="es">Comparativa Legacy vs DEV</span></span>
         <span class="compare-sub"><span data-lc="en">What's actually different between the two branches</span><span data-lc="es">Qué cambia realmente entre las dos ramas</span></span>
       </span>
       <i class="fa-solid fa-arrow-right compare-arrow"></i>
@@ -491,7 +492,7 @@
         <div class="type-card-head">
           <span class="cl-badge stable"><span data-lc="en">Stable</span><span data-lc="es">Estable</span></span>
         </div>
-        <p><span data-lc="en">Properly documented and extensively tested. Fewer features, but stable and reliable. Not exempt from unidentified bugs.</span><span data-lc="es">Correctamente documentadas y muy testeadas. Menos funciones, estables y fiables. No exentas de bugs no identificados.</span></p>
+        <p><span data-lc="en">The finished Subbi Clothes 3 line, up to 3.3D. Extensively tested, with fewer features. No longer supported.</span><span data-lc="es">La línea terminada de Subbi Clothes 3, hasta la 3.3D. Muy testeada y con menos funciones. Ya no recibe soporte.</span></p>
       </div>
       <div class="type-card dev">
         <div class="type-card-head">
@@ -1223,7 +1224,7 @@
         <div class="cl-entry stable" data-type="stable" data-vtype="major">
           <div class="cl-meta">
             <div class="cl-version">Subbi Clothes 3.3D</div>
-            <div class="cl-date">2025-10-31</div>
+            <div class="cl-date">2024-06</div>
             <span class="cl-badge stable">SC 3.3</span>
           </div>
           <div class="cl-body">
@@ -1970,7 +1971,7 @@
       <a href="/faq/"                data-si="faq">FAQ</a>
       <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
       <a href="/changelog/"          data-si="changelog">Changelog</a>
-      <a href="/stable-vs-dev/"      data-si="compare">Stable vs DEV</a>
+      <a href="/stable-vs-dev/"      data-si="compare">Legacy vs DEV</a>
       <a href="/r/discord"           data-si="discord">Discord</a>
       <a href="/privacy/"            data-si="privacy">Privacy</a>
     </nav>
