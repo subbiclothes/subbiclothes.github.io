@@ -238,10 +238,10 @@
   <main>
     <div class="cmd-wrap">
 
-      <p class="page-eyebrow"><span data-lc="en">Help center</span><span data-lc="es">Centro de ayuda</span></p>
+      <p class="page-eyebrow"><span data-lc="en">Help center</span> <span data-lc="es">Centro de ayuda</span></p>
       <div class="page-title-row">
         <i class="fa-solid fa-terminal"></i>
-        <h1><span data-lc="en">Chat Commands</span><span data-lc="es">Comandos de Chat</span></h1>
+        <h1><span data-lc="en">Chat Commands</span> <span data-lc="es">Comandos de Chat</span></h1>
       </div>
       <p class="cmd-lead">
         <span data-lc="en">Power-user shortcuts and text commands - useful for gestures or fast execution without opening menus.<br><br>Not every command has a menu equivalent: some command-only settings (especially newer or experimental ones) don't appear in the Settings menu until they're sufficiently tested and integrated, and a few commands unlock special functions that can't be used any other way.</span>
@@ -249,18 +249,18 @@
       </p>
 
       <div class="cmd-card">
-        <h2><i class="fa-solid fa-satellite-dish"></i> <span data-lc="en">Channels</span><span data-lc="es">Canales</span></h2>
+        <h2><i class="fa-solid fa-satellite-dish"></i> <span data-lc="en">Channels</span> <span data-lc="es">Canales</span></h2>
         <p>
           <span data-lc="en">Which channel you can use depends on your permissions and your situation relative to the HUD - some are gated by access category, others by your relationship to the owner (admin, master, external). A couple of rules apply across all of them: names are always legacy names (the "Resident" surname is optional), and messages coming from someone else - another avatar, or an object - usually need the <code>sc:</code> prefix at the start.</span>
           <span data-lc="es">El canal que puedes usar depende de tus permisos y de tu situación respecto al HUD - algunos dependen de la categoría de acceso, otros de tu relación con el dueño (admin, master, externo). Un par de normas se aplican a todos ellos: los nombres siempre son legacy names (el apellido "Resident" es opcional), y los mensajes que vienen de otra persona - otro avatar, o un objeto - normalmente necesitan el prefijo <code>sc:</code> al principio.</span>
         </p>
         <table class="cmd-table">
           <colgroup><col style="width:12%"><col style="width:20%"><col style="width:68%"></colgroup>
-          <thead><tr><th><span data-lc="en">Channel</span><span data-lc="es">Canal</span></th><th><span data-lc="en">Who</span><span data-lc="es">Quién</span></th><th><span data-lc="en">Notes</span><span data-lc="es">Notas</span></th></tr></thead>
+          <thead><tr><th><span data-lc="en">Channel</span> <span data-lc="es">Canal</span></th><th><span data-lc="en">Who</span> <span data-lc="es">Quién</span></th><th><span data-lc="en">Notes</span> <span data-lc="es">Notas</span></th></tr></thead>
           <tbody>
             <tr>
               <td><code>/55</code></td>
-              <td><span data-lc="en">Owner only</span><span data-lc="es">Solo el dueño</span></td>
+              <td><span data-lc="en">Owner only</span> <span data-lc="es">Solo el dueño</span></td>
               <td>
                 <span data-lc="en">Standard channel - basic and advanced commands. Also works from an object owned by the owner, message prefixed with <code>sc:</code>.</span>
                 <span data-lc="es">Canal estándar - comandos básicos y avanzados. También funciona desde un objeto propiedad del dueño, con el mensaje precedido por <code>sc:</code>.</span>
@@ -276,7 +276,7 @@
             </tr>
             <tr>
               <td><code>/45</code></td>
-              <td><span data-lc="en">External / remote</span><span data-lc="es">Externo / remoto</span></td>
+              <td><span data-lc="en">External / remote</span> <span data-lc="es">Externo / remoto</span></td>
               <td>
                 <span data-lc="en">Anyone whose access category (Public, Whitelist, Friends, or Group) has the <code>Remote</code> permission enabled, and has permission for whatever command they're running within that same category.<br><br>Commands must be prefixed with <code>sc:</code> followed by the owner's legacy name, e.g. <code>/45 sc:Jane Softpaw menu</code>.</span>
                 <span data-lc="es">Cualquiera cuya categoría de acceso (Public, Whitelist, Friends o Group) tenga el permiso <code>Remote</code> activado, y que además tenga permiso para el comando que esté ejecutando dentro de esa misma categoría.<br><br>Los comandos deben llevar el prefijo <code>sc:</code> seguido del legacy name del dueño, p. ej. <code>/45 sc:Jane Softpaw menu</code>.</span>
@@ -287,7 +287,7 @@
       </div>
 
       <div class="cmd-card">
-        <h2><i class="fa-solid fa-code"></i> <span data-lc="en">Commands Syntax</span><span data-lc="es">Sintaxis de Comandos</span></h2>
+        <h2><i class="fa-solid fa-code"></i> <span data-lc="en">Commands Syntax</span> <span data-lc="es">Sintaxis de Comandos</span></h2>
         <p>
           <span data-lc="en">Most commands follow one of three shapes: configuration, assignment, and execution (menu-opening commands are just a special case of execution).</span>
           <span data-lc="es">La mayoría de comandos siguen una de tres formas: configuración, asignación y ejecución (los comandos que abren un menú son solo un caso particular de ejecución).</span>
@@ -309,8 +309,8 @@
           <span data-lc="es">El sistema de permisos (<code>perm.*</code>) es un ejemplo concreto de la forma de configuración:</span>
         </p>
         <div class="cmd-info-grid">
-          <div class="cmd-info-card blue"><strong><i class="fa-solid fa-users"></i> <span data-lc="en">Categories</span><span data-lc="es">Categorías</span></strong><code>pub</code>/<code>public</code>, <code>wl</code>/<code>whitelist</code>, <code>fr</code>/<code>friends</code>, <code>gr</code>/<code>group</code></div>
-          <div class="cmd-info-card pink"><strong><i class="fa-solid fa-list-check"></i> <span data-lc="en">Names</span><span data-lc="es">Nombres</span></strong><code>clothes</code>, <code>outfits</code>, <code>accessories</code>, <code>hairstyle</code>, <code>nudity</code>, <code>remote</code>, <code>random</code>, <code>distance</code>, <code>huds</code>, <code>adv.commands</code>/<code>advcmd</code>, <code>hid.folders</code>/<code>hidfld</code></div>
+          <div class="cmd-info-card blue"><strong><i class="fa-solid fa-users"></i> <span data-lc="en">Categories</span> <span data-lc="es">Categorías</span></strong><code>pub</code>/<code>public</code>, <code>wl</code>/<code>whitelist</code>, <code>fr</code>/<code>friends</code>, <code>gr</code>/<code>group</code></div>
+          <div class="cmd-info-card pink"><strong><i class="fa-solid fa-list-check"></i> <span data-lc="en">Names</span> <span data-lc="es">Nombres</span></strong><code>clothes</code>, <code>outfits</code>, <code>accessories</code>, <code>hairstyle</code>, <code>nudity</code>, <code>remote</code>, <code>random</code>, <code>distance</code>, <code>huds</code>, <code>adv.commands</code>/<code>advcmd</code>, <code>hid.folders</code>/<code>hidfld</code></div>
         </div>
         <p>
           <span data-lc="en">Public toggles without needing a value; the rest need <code>=on</code>/<code>=off</code> explicitly. <code>remote</code> controls access to the <code>/45</code> external channel; <code>random</code> controls access to Random Outfit/Avatar. <code>distance</code> (Public category) is the same underlying setting as "Min.Range" in the Settings menu - changing either one updates both.</span>
@@ -319,7 +319,7 @@
       </div>
 
       <div class="cmd-card">
-        <h2><i class="fa-solid fa-table-list"></i> <span data-lc="en">Command Reference</span><span data-lc="es">Referencia de Comandos</span></h2>
+        <h2><i class="fa-solid fa-table-list"></i> <span data-lc="en">Command Reference</span> <span data-lc="es">Referencia de Comandos</span></h2>
         <p>
           <span data-lc="en">Commands for Subbi Clothes 4 (DEV). This list is still a <strong>work in progress</strong>, so a few commands may be missing.</span>
           <span data-lc="es">Comandos de Subbi Clothes 4 (DEV). La lista está <strong>en desarrollo</strong>, así que puede faltar alguno.</span>
@@ -332,8 +332,8 @@
           </div>
           <button type="button" class="btn-ghost cmd-toggle-all" id="cmd-toggle-all">
             <i class="fa-solid fa-arrows-up-down"></i>
-            <span class="cmd-toggle-label-expand"><span data-lc="en">Expand all</span><span data-lc="es">Desplegar todo</span></span>
-            <span class="cmd-toggle-label-collapse"><span data-lc="en">Collapse all</span><span data-lc="es">Colapsar todo</span></span>
+            <span class="cmd-toggle-label-expand"><span data-lc="en">Expand all</span> <span data-lc="es">Desplegar todo</span></span>
+            <span class="cmd-toggle-label-collapse"><span data-lc="en">Collapse all</span> <span data-lc="es">Colapsar todo</span></span>
           </button>
         </div>
 
@@ -348,16 +348,16 @@
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>outfit.replace &lt;path&gt;</code><span class="cmd-aka">alias: <code>outfit.wear &lt;path&gt;</code>, <code>.change</code></span><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>@@&lt;path&gt;</code></span></td><td><span data-lc="en">Replace outfit (no argument opens the menu)</span><span data-lc="es">Reemplaza el outfit (sin argumento abre el menú)</span></td></tr>
-                  <tr><td><code>outfit.menu</code></td><td><span data-lc="en">Open the outfits menu</span><span data-lc="es">Abre el menú de outfits</span></td></tr>
-                  <tr><td><code>outfit.random</code></td><td><span data-lc="en">Random outfit</span><span data-lc="es">Outfit aleatorio</span></td></tr>
-                  <tr><td><code>outfit.back</code><span class="cmd-aka">alias: <code>.prev</code>, <code>.undo</code></span></td><td><span data-lc="en">Return to the previous outfit</span><span data-lc="es">Vuelve al outfit anterior</span></td></tr>
-                  <tr><td><code>outfit.refresh</code><span class="cmd-aka">alias: <code>.reload</code>, <code>.rebuild</code></span><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>refresh</code></span></td><td><span data-lc="en">Reload the current outfit</span><span data-lc="es">Recarga el outfit actual</span></td></tr>
-                  <tr><td><code>outfit.qdress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qdress</code></span></td><td><span data-lc="en">Quick dress</span><span data-lc="es">Vestido rápido</span></td></tr>
-                  <tr><td><code>outfit.qundress</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>qundress</code></span></td><td><span data-lc="en">Quick undress</span><span data-lc="es">Desvestido rápido</span></td></tr>
-                  <tr><td><code>outfit.safe</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>pg+</code></span></td><td><span data-lc="en">Trigger safe mode</span><span data-lc="es">Activa el modo seguro</span></td></tr>
+                  <tr><td><code>outfit.replace &lt;path&gt;</code><span class="cmd-aka">alias: <code>outfit.wear &lt;path&gt;</code>, <code>.change</code></span><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>@@&lt;path&gt;</code></span></td><td><span data-lc="en">Replace outfit (no argument opens the menu)</span> <span data-lc="es">Reemplaza el outfit (sin argumento abre el menú)</span></td></tr>
+                  <tr><td><code>outfit.menu</code></td><td><span data-lc="en">Open the outfits menu</span> <span data-lc="es">Abre el menú de outfits</span></td></tr>
+                  <tr><td><code>outfit.random</code></td><td><span data-lc="en">Random outfit</span> <span data-lc="es">Outfit aleatorio</span></td></tr>
+                  <tr><td><code>outfit.back</code><span class="cmd-aka">alias: <code>.prev</code>, <code>.undo</code></span></td><td><span data-lc="en">Return to the previous outfit</span> <span data-lc="es">Vuelve al outfit anterior</span></td></tr>
+                  <tr><td><code>outfit.refresh</code><span class="cmd-aka">alias: <code>.reload</code>, <code>.rebuild</code></span><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>refresh</code></span></td><td><span data-lc="en">Reload the current outfit</span> <span data-lc="es">Recarga el outfit actual</span></td></tr>
+                  <tr><td><code>outfit.qdress</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>qdress</code></span></td><td><span data-lc="en">Quick dress</span> <span data-lc="es">Vestido rápido</span></td></tr>
+                  <tr><td><code>outfit.qundress</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>qundress</code></span></td><td><span data-lc="en">Quick undress</span> <span data-lc="es">Desvestido rápido</span></td></tr>
+                  <tr><td><code>outfit.safe</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>pg+</code></span></td><td><span data-lc="en">Trigger safe mode</span> <span data-lc="es">Activa el modo seguro</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -366,17 +366,17 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Accessories</span><span data-lc="es">Accesorios</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Accessories</span> <span data-lc="es">Accesorios</span></span>
               <span class="cmd-group-count">3</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>acc.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>++&lt;item&gt;</code></span></td><td><span data-lc="en">Add accessory - <code>all</code> adds every accessory at once</span><span data-lc="es">Añade un accesorio - <code>all</code> añade todos los accesorios a la vez</span></td></tr>
-                  <tr><td><code>acc.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove accessory - <code>all</code> removes every accessory at once</span><span data-lc="es">Quita un accesorio - <code>all</code> quita todos los accesorios a la vez</span></td></tr>
-                  <tr><td><code>acc.menu</code></td><td><span data-lc="en">Accessories menu. The whole <code>acc.*</code> namespace also works as <code>accessory.*</code> / <code>accessories.*</code></span><span data-lc="es">Menú de accesorios. Todo el namespace <code>acc.*</code> también funciona como <code>accessory.*</code> / <code>accessories.*</code></span></td></tr>
+                  <tr><td><code>acc.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>++&lt;item&gt;</code></span></td><td><span data-lc="en">Add accessory - <code>all</code> adds every accessory at once</span> <span data-lc="es">Añade un accesorio - <code>all</code> añade todos los accesorios a la vez</span></td></tr>
+                  <tr><td><code>acc.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove accessory - <code>all</code> removes every accessory at once</span> <span data-lc="es">Quita un accesorio - <code>all</code> quita todos los accesorios a la vez</span></td></tr>
+                  <tr><td><code>acc.menu</code></td><td><span data-lc="en">Accessories menu. The whole <code>acc.*</code> namespace also works as <code>accessory.*</code> / <code>accessories.*</code></span> <span data-lc="es">Menú de accesorios. Todo el namespace <code>acc.*</code> también funciona como <code>accessory.*</code> / <code>accessories.*</code></span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -391,11 +391,11 @@
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>huds.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h++&lt;item&gt;</code></span></td><td><span data-lc="en">Add HUD - <code>all</code> adds every HUD at once</span><span data-lc="es">Añade un HUD - <code>all</code> añade todos los HUDs a la vez</span></td></tr>
-                  <tr><td><code>huds.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>h--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove HUD - <code>all</code> removes every HUD at once</span><span data-lc="es">Quita un HUD - <code>all</code> quita todos los HUDs a la vez</span></td></tr>
-                  <tr><td><code>huds.menu</code></td><td><span data-lc="en">HUDs menu</span><span data-lc="es">Menú de HUDs</span></td></tr>
+                  <tr><td><code>huds.add &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>h++&lt;item&gt;</code></span></td><td><span data-lc="en">Add HUD - <code>all</code> adds every HUD at once</span> <span data-lc="es">Añade un HUD - <code>all</code> añade todos los HUDs a la vez</span></td></tr>
+                  <tr><td><code>huds.remove &lt;item|all&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>h--&lt;item&gt;</code></span></td><td><span data-lc="en">Remove HUD - <code>all</code> removes every HUD at once</span> <span data-lc="es">Quita un HUD - <code>all</code> quita todos los HUDs a la vez</span></td></tr>
+                  <tr><td><code>huds.menu</code></td><td><span data-lc="en">HUDs menu</span> <span data-lc="es">Menú de HUDs</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -404,19 +404,19 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">HUD (self)</span><span data-lc="es">HUD (propio)</span></span>
+              <span class="cmd-group-name"><span data-lc="en">HUD (self)</span> <span data-lc="es">HUD (propio)</span></span>
               <span class="cmd-group-count">5</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>hud.swap</code></td><td><span data-lc="en">Swap HUD position</span><span data-lc="es">Intercambia la posición del HUD</span></td></tr>
-                  <tr><td><code>hud.size ±N</code></td><td><span data-lc="en">Scale the HUD by a relative amount</span><span data-lc="es">Escala el HUD una cantidad relativa</span></td></tr>
-                  <tr><td><code>hud.size.show</code></td><td><span data-lc="en">Show the HUD's current size</span><span data-lc="es">Muestra el tamaño actual del HUD</span></td></tr>
-                  <tr><td><code>hud.size.reset</code></td><td><span data-lc="en">Reset the HUD to its default size</span><span data-lc="es">Restablece el HUD a su tamaño por defecto</span></td></tr>
-                  <tr><td><code>hud.texture.&lt;part&gt;=&lt;skin&gt;</code></td><td><span data-lc="en">Change a HUD part's texture (temporarily disabled)</span><span data-lc="es">Cambia la textura de una parte del HUD (desactivado temporalmente)</span></td></tr>
+                  <tr><td><code>hud.swap</code></td><td><span data-lc="en">Swap HUD position</span> <span data-lc="es">Intercambia la posición del HUD</span></td></tr>
+                  <tr><td><code>hud.size ±N</code></td><td><span data-lc="en">Scale the HUD by a relative amount</span> <span data-lc="es">Escala el HUD una cantidad relativa</span></td></tr>
+                  <tr><td><code>hud.size.show</code></td><td><span data-lc="en">Show the HUD's current size</span> <span data-lc="es">Muestra el tamaño actual del HUD</span></td></tr>
+                  <tr><td><code>hud.size.reset</code></td><td><span data-lc="en">Reset the HUD to its default size</span> <span data-lc="es">Restablece el HUD a su tamaño por defecto</span></td></tr>
+                  <tr><td><code>hud.texture.&lt;part&gt;=&lt;skin&gt;</code></td><td><span data-lc="en">Change a HUD part's texture (temporarily disabled)</span> <span data-lc="es">Cambia la textura de una parte del HUD (desactivado temporalmente)</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -425,16 +425,16 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Hair</span><span data-lc="es">Cabello</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Hair</span> <span data-lc="es">Cabello</span></span>
               <span class="cmd-group-count">2</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>hair.set &lt;style&gt;</code></td><td><span data-lc="en">Set hairstyle directly</span><span data-lc="es">Establece el peinado directamente</span></td></tr>
-                  <tr><td><code>hair.menu</code></td><td><span data-lc="en">Open hairstyle menu</span><span data-lc="es">Abre el menú de peinados</span></td></tr>
+                  <tr><td><code>hair.set &lt;style&gt;</code></td><td><span data-lc="en">Set hairstyle directly</span> <span data-lc="es">Establece el peinado directamente</span></td></tr>
+                  <tr><td><code>hair.menu</code></td><td><span data-lc="en">Open hairstyle menu</span> <span data-lc="es">Abre el menú de peinados</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -443,16 +443,16 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Clothing</span><span data-lc="es">Ropa</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Clothing</span> <span data-lc="es">Ropa</span></span>
               <span class="cmd-group-count">2</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>&lt;part&gt;++</code> / <code>&lt;part&gt;--</code></td><td><span data-lc="en">Cycle state (dressed → underwear → undressed)</span><span data-lc="es">Cicla el estado (vestido → ropa interior → desnudo)</span></td></tr>
-                  <tr><td><code>&lt;part&gt;.set &lt;state&gt;</code></td><td><span data-lc="en">Set state directly (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span><span data-lc="es">Establece el estado directamente (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span></td></tr>
+                  <tr><td><code>&lt;part&gt;++</code> / <code>&lt;part&gt;--</code></td><td><span data-lc="en">Cycle state (dressed → underwear → undressed)</span> <span data-lc="es">Cicla el estado (vestido → ropa interior → desnudo)</span></td></tr>
+                  <tr><td><code>&lt;part&gt;.set &lt;state&gt;</code></td><td><span data-lc="en">Set state directly (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span> <span data-lc="es">Establece el estado directamente (head/face/upper/torso/arms/hands/waist/crotch/legs/feet/bodysuit)</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -461,7 +461,7 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Lists</span><span data-lc="es">Listas</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Lists</span> <span data-lc="es">Listas</span></span>
               <span class="cmd-group-count">4</span>
             </summary>
             <div class="cmd-group-body">
@@ -479,23 +479,23 @@
               </p>
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
                   <tr>
-                    <td><code>&lt;list&gt;.add &lt;name&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>+&lt;list&gt; &lt;name&gt;</code></span></td>
-                    <td><span data-lc="en">Add someone to a list</span><span data-lc="es">Añade a alguien a una lista</span></td>
+                    <td><code>&lt;list&gt;.add &lt;name&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>+&lt;list&gt; &lt;name&gt;</code></span></td>
+                    <td><span data-lc="en">Add someone to a list</span> <span data-lc="es">Añade a alguien a una lista</span></td>
                   </tr>
                   <tr>
-                    <td><code>&lt;list&gt;.remove &lt;name&gt;</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>-&lt;list&gt; &lt;name&gt;</code></span></td>
-                    <td><span data-lc="en">Remove someone from a list</span><span data-lc="es">Quita a alguien de una lista</span></td>
+                    <td><code>&lt;list&gt;.remove &lt;name&gt;</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>-&lt;list&gt; &lt;name&gt;</code></span></td>
+                    <td><span data-lc="en">Remove someone from a list</span> <span data-lc="es">Quita a alguien de una lista</span></td>
                   </tr>
                   <tr>
-                    <td><code>&lt;list&gt;.list</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>=&lt;list&gt;</code></span></td>
-                    <td><span data-lc="en">View a list's contents</span><span data-lc="es">Muestra el contenido de una lista</span></td>
+                    <td><code>&lt;list&gt;.list</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>=&lt;list&gt;</code></span></td>
+                    <td><span data-lc="en">View a list's contents</span> <span data-lc="es">Muestra el contenido de una lista</span></td>
                   </tr>
                   <tr>
                     <td><code>&lt;list&gt;.clear</code></td>
-                    <td><span data-lc="en">Wipes a list completely - no shorthand for this one, long form only</span><span data-lc="es">Vacía una lista por completo - este no tiene atajo corto, solo forma larga</span></td>
+                    <td><span data-lc="en">Wipes a list completely - no shorthand for this one, long form only</span> <span data-lc="es">Vacía una lista por completo - este no tiene atajo corto, solo forma larga</span></td>
                   </tr>
                 </tbody>
               </table>
@@ -505,17 +505,17 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Config</span><span data-lc="es">Ajustes</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Config</span> <span data-lc="es">Ajustes</span></span>
               <span class="cmd-group-count">3</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>settings.&lt;opt&gt;=&lt;val&gt;</code><span class="cmd-aka">alias: <code>stg.&lt;opt&gt;=&lt;val&gt;</code>, <code>set.&lt;opt&gt;=&lt;val&gt;</code></span></td><td><span data-lc="en">General settings - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Ajustes generales - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
-                  <tr><td><code>access.&lt;opt&gt;</code><span class="cmd-aka">alias: <code>perm.&lt;opt&gt;</code></span></td><td><span data-lc="en">Permissions and access - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span><span data-lc="es">Permisos y acceso - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
-                  <tr><td><code>pgsafe</code> / <code>.on</code> / <code>.off</code> / <code>.mode=&lt;mode&gt;</code></td><td><span data-lc="en">PG-Safe mode control</span><span data-lc="es">Control del modo PG-Safe</span></td></tr>
+                  <tr><td><code>settings.&lt;opt&gt;=&lt;val&gt;</code><span class="cmd-aka">alias: <code>stg.&lt;opt&gt;=&lt;val&gt;</code>, <code>set.&lt;opt&gt;=&lt;val&gt;</code></span></td><td><span data-lc="en">General settings - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span> <span data-lc="es">Ajustes generales - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
+                  <tr><td><code>access.&lt;opt&gt;</code><span class="cmd-aka">alias: <code>perm.&lt;opt&gt;</code></span></td><td><span data-lc="en">Permissions and access - omit <code>=&lt;val&gt;</code> to toggle the current state instead</span> <span data-lc="es">Permisos y acceso - omite <code>=&lt;val&gt;</code> para invertir el estado actual</span></td></tr>
+                  <tr><td><code>pgsafe</code> / <code>.on</code> / <code>.off</code> / <code>.mode=&lt;mode&gt;</code></td><td><span data-lc="en">PG-Safe mode control</span> <span data-lc="es">Control del modo PG-Safe</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -524,19 +524,19 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Title</span><span data-lc="es">Título</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Title</span> <span data-lc="es">Título</span></span>
               <span class="cmd-group-count">5</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>title.set &lt;text&gt;</code></td><td><span data-lc="en">Set title text</span><span data-lc="es">Establece el texto del título</span></td></tr>
-                  <tr><td><code>title.say &lt;text&gt;</code></td><td><span data-lc="en">Show a temporary message</span><span data-lc="es">Muestra un mensaje temporal</span></td></tr>
-                  <tr><td><code>title.show &lt;bool&gt;</code><span class="cmd-aka">alias: <code>title=&lt;bool&gt;</code></span></td><td><span data-lc="en">Show/hide title</span><span data-lc="es">Muestra/oculta el título</span></td></tr>
-                  <tr><td><code>title.color=&lt;value&gt;</code><span class="cmd-aka">alias: <code>title.color &lt;value&gt;</code></span></td><td><span data-lc="en">Set title color - vector, hex, a name from the color list, or <code>random</code>/<code>rainbow</code>/<code>rgb[:range]</code></span><span data-lc="es">Establece el color del título - vector, hex, nombre de la lista de colores, o <code>random</code>/<code>rainbow</code>/<code>rgb[:rango]</code></span></td></tr>
-                  <tr><td><code>title.set #SEQ#a|b|c</code> / <code>#SCROLL#text</code></td><td><span data-lc="en">Dynamic title - rotating phrases or a scrolling ticker instead of static text</span><span data-lc="es">Título dinámico - frases rotativas o una cinta desplazante en vez de texto fijo</span></td></tr>
+                  <tr><td><code>title.set &lt;text&gt;</code></td><td><span data-lc="en">Set title text</span> <span data-lc="es">Establece el texto del título</span></td></tr>
+                  <tr><td><code>title.say &lt;text&gt;</code></td><td><span data-lc="en">Show a temporary message</span> <span data-lc="es">Muestra un mensaje temporal</span></td></tr>
+                  <tr><td><code>title.show &lt;bool&gt;</code><span class="cmd-aka">alias: <code>title=&lt;bool&gt;</code></span></td><td><span data-lc="en">Show/hide title</span> <span data-lc="es">Muestra/oculta el título</span></td></tr>
+                  <tr><td><code>title.color=&lt;value&gt;</code><span class="cmd-aka">alias: <code>title.color &lt;value&gt;</code></span></td><td><span data-lc="en">Set title color - vector, hex, a name from the color list, or <code>random</code>/<code>rainbow</code>/<code>rgb[:range]</code></span> <span data-lc="es">Establece el color del título - vector, hex, nombre de la lista de colores, o <code>random</code>/<code>rainbow</code>/<code>rgb[:rango]</code></span></td></tr>
+                  <tr><td><code>title.set #SEQ#a|b|c</code> / <code>#SCROLL#text</code></td><td><span data-lc="en">Dynamic title - rotating phrases or a scrolling ticker instead of static text</span> <span data-lc="es">Título dinámico - frases rotativas o una cinta desplazante en vez de texto fijo</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
@@ -549,18 +549,18 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Particles</span><span data-lc="es">Partículas</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Particles</span> <span data-lc="es">Partículas</span></span>
               <span class="cmd-group-count">4</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>particles.&lt;bool&gt;</code><span class="cmd-aka">alias: <code>particles=&lt;bool&gt;</code></span></td><td><span data-lc="en">Enable/disable</span><span data-lc="es">Activa/desactiva</span></td></tr>
-                  <tr><td><code>particles.color=&lt;value&gt;</code></td><td><span data-lc="en">Change color</span><span data-lc="es">Cambia el color</span></td></tr>
-                  <tr><td><code>particles.time=&lt;n&gt;</code></td><td><span data-lc="en">Change duration</span><span data-lc="es">Cambia la duración</span></td></tr>
-                  <tr><td><code>particles.texture=&lt;uuid&gt;</code></td><td><span data-lc="en">Change texture</span><span data-lc="es">Cambia la textura</span></td></tr>
+                  <tr><td><code>particles.&lt;bool&gt;</code><span class="cmd-aka">alias: <code>particles=&lt;bool&gt;</code></span></td><td><span data-lc="en">Enable/disable</span> <span data-lc="es">Activa/desactiva</span></td></tr>
+                  <tr><td><code>particles.color=&lt;value&gt;</code></td><td><span data-lc="en">Change color</span> <span data-lc="es">Cambia el color</span></td></tr>
+                  <tr><td><code>particles.time=&lt;n&gt;</code></td><td><span data-lc="en">Change duration</span> <span data-lc="es">Cambia la duración</span></td></tr>
+                  <tr><td><code>particles.texture=&lt;uuid&gt;</code></td><td><span data-lc="en">Change texture</span> <span data-lc="es">Cambia la textura</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -583,26 +583,26 @@
               </p>
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>show.status</code></td><td><span data-lc="en">Miscellaneous status info of interest to the user</span><span data-lc="es">Información variada de interés para el usuario</span></td></tr>
-                  <tr><td><code>show.bio</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>bio</code></span></td><td><span data-lc="en">Shows the outfit/user's bio</span><span data-lc="es">Muestra la biografía del outfit/usuario</span></td></tr>
-                  <tr><td><code>show.version</code></td><td><span data-lc="en">Shows the HUD's version number</span><span data-lc="es">Muestra el número de versión del HUD</span></td></tr>
-                  <tr><td><code>show.owners</code></td><td><span data-lc="en">Shows the Masters/owners list - same as <code>=masters</code> / <code>masters.list</code> in the Lists section above</span><span data-lc="es">Muestra la lista de Masters/owners - igual que <code>=masters</code> / <code>masters.list</code> en la sección Lists de arriba</span></td></tr>
-                  <tr><td><code>show.memory</code></td><td><span data-lc="en">Shows memory usage for a few key scripts</span><span data-lc="es">Muestra el uso de memoria de algunos scripts clave</span></td></tr>
-                  <tr><td><code>show.memory -e</code></td><td><span data-lc="en">Shows memory usage for every script (extended)</span><span data-lc="es">Muestra el uso de memoria de todos los scripts (extendido)</span></td></tr>
-                  <tr><td><code>show.perms</code><span class="cmd-aka"><span data-lc="en">special</span><span data-lc="es">especial</span>: <code>_sprm</code></span></td><td><span data-lc="en">Shows a full listing of every permission in every category</span><span data-lc="es">Muestra un listado completo de todos los permisos de todas las categorías</span></td></tr>
-                  <tr><td><code>get.discord</code></td><td><span data-lc="en">Discord invite link</span><span data-lc="es">Link de invitación a Discord</span></td></tr>
-                  <tr><td><code>get.web</code></td><td><span data-lc="en">Website link</span><span data-lc="es">Link de la web</span></td></tr>
-                  <tr><td><code>get.support</code></td><td><span data-lc="en">Support contact link</span><span data-lc="es">Link de contacto de soporte</span></td></tr>
-                  <tr><td><code>get.group</code></td><td><span data-lc="en">Second Life group join link</span><span data-lc="es">Link para unirte al grupo de Second Life</span></td></tr>
-                  <tr><td><code>get.beta</code></td><td><span data-lc="en">Info on joining the beta program</span><span data-lc="es">Información para unirte al programa beta</span></td></tr>
-                  <tr><td><code>get.redelivery</code></td><td><span data-lc="en">Request redelivery of your purchase</span><span data-lc="es">Solicita el reenvío de tu compra</span></td></tr>
-                  <tr><td><code>open.oce</code></td><td><span data-lc="en">Opens the Outfit Config Editor</span><span data-lc="es">Abre el Outfit Config Editor</span></td></tr>
-                  <tr><td><code>open.web</code></td><td><span data-lc="en">Opens the website</span><span data-lc="es">Abre la web</span></td></tr>
-                  <tr><td><code>open.guide</code></td><td><span data-lc="en">Opens this guide</span><span data-lc="es">Abre esta guía</span></td></tr>
-                  <tr><td><code>open.changelog</code></td><td><span data-lc="en">Opens the changelog</span><span data-lc="es">Abre el changelog</span></td></tr>
-                  <tr><td><code>open.discord</code></td><td><span data-lc="en">Opens the Discord server</span><span data-lc="es">Abre el servidor de Discord</span></td></tr>
+                  <tr><td><code>show.status</code></td><td><span data-lc="en">Miscellaneous status info of interest to the user</span> <span data-lc="es">Información variada de interés para el usuario</span></td></tr>
+                  <tr><td><code>show.bio</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>bio</code></span></td><td><span data-lc="en">Shows the outfit/user's bio</span> <span data-lc="es">Muestra la biografía del outfit/usuario</span></td></tr>
+                  <tr><td><code>show.version</code></td><td><span data-lc="en">Shows the HUD's version number</span> <span data-lc="es">Muestra el número de versión del HUD</span></td></tr>
+                  <tr><td><code>show.owners</code></td><td><span data-lc="en">Shows the Masters/owners list - same as <code>=masters</code> / <code>masters.list</code> in the Lists section above</span> <span data-lc="es">Muestra la lista de Masters/owners - igual que <code>=masters</code> / <code>masters.list</code> en la sección Lists de arriba</span></td></tr>
+                  <tr><td><code>show.memory</code></td><td><span data-lc="en">Shows memory usage for a few key scripts</span> <span data-lc="es">Muestra el uso de memoria de algunos scripts clave</span></td></tr>
+                  <tr><td><code>show.memory -e</code></td><td><span data-lc="en">Shows memory usage for every script (extended)</span> <span data-lc="es">Muestra el uso de memoria de todos los scripts (extendido)</span></td></tr>
+                  <tr><td><code>show.perms</code><span class="cmd-aka"><span data-lc="en">special</span> <span data-lc="es">especial</span>: <code>_sprm</code></span></td><td><span data-lc="en">Shows a full listing of every permission in every category</span> <span data-lc="es">Muestra un listado completo de todos los permisos de todas las categorías</span></td></tr>
+                  <tr><td><code>get.discord</code></td><td><span data-lc="en">Discord invite link</span> <span data-lc="es">Link de invitación a Discord</span></td></tr>
+                  <tr><td><code>get.web</code></td><td><span data-lc="en">Website link</span> <span data-lc="es">Link de la web</span></td></tr>
+                  <tr><td><code>get.support</code></td><td><span data-lc="en">Support contact link</span> <span data-lc="es">Link de contacto de soporte</span></td></tr>
+                  <tr><td><code>get.group</code></td><td><span data-lc="en">Second Life group join link</span> <span data-lc="es">Link para unirte al grupo de Second Life</span></td></tr>
+                  <tr><td><code>get.beta</code></td><td><span data-lc="en">Info on joining the beta program</span> <span data-lc="es">Información para unirte al programa beta</span></td></tr>
+                  <tr><td><code>get.redelivery</code></td><td><span data-lc="en">Request redelivery of your purchase</span> <span data-lc="es">Solicita el reenvío de tu compra</span></td></tr>
+                  <tr><td><code>open.oce</code></td><td><span data-lc="en">Opens the Outfit Config Editor</span> <span data-lc="es">Abre el Outfit Config Editor</span></td></tr>
+                  <tr><td><code>open.web</code></td><td><span data-lc="en">Opens the website</span> <span data-lc="es">Abre la web</span></td></tr>
+                  <tr><td><code>open.guide</code></td><td><span data-lc="en">Opens this guide</span> <span data-lc="es">Abre esta guía</span></td></tr>
+                  <tr><td><code>open.changelog</code></td><td><span data-lc="en">Opens the changelog</span> <span data-lc="es">Abre el changelog</span></td></tr>
+                  <tr><td><code>open.discord</code></td><td><span data-lc="en">Opens the Discord server</span> <span data-lc="es">Abre el servidor de Discord</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -611,23 +611,23 @@
           <details class="cmd-group">
             <summary>
               <i class="fa-solid fa-chevron-right cmd-group-chevron"></i>
-              <span class="cmd-group-name"><span data-lc="en">Utility</span><span data-lc="es">Utilidad</span></span>
+              <span class="cmd-group-name"><span data-lc="en">Utility</span> <span data-lc="es">Utilidad</span></span>
               <span class="cmd-group-count">9</span>
             </summary>
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>getinv [-i] &lt;path&gt;</code></td><td><span data-lc="en">List RLV folders inside <code>~Subbi_Clothes/</code></span><span data-lc="es">Lista carpetas RLV dentro de <code>~Subbi_Clothes/</code></span></td></tr>
-                  <tr><td><code>rem.all [-s]</code> / <code>rem.&lt;path&gt;</code></td><td><span data-lc="en">Detach everything, or a specific path. <code>rem.*</code> also works as <code>remove.*</code> / <code>detach.*</code></span><span data-lc="es">Quita todo, o una ruta específica. <code>rem.*</code> también funciona como <code>remove.*</code> / <code>detach.*</code></span></td></tr>
-                  <tr><td><code>sc.stop</code><span class="cmd-aka">alias: <code>sc stop</code></span></td><td><span data-lc="en">Stop active interactions - same effect as physically touching the push-away button</span><span data-lc="es">Detiene interacciones activas - mismo efecto que tocar físicamente el botón de apartar</span></td></tr>
-                  <tr><td><code>sc.unlock &lt;path&gt;</code></td><td><span data-lc="en">Force-unlock a specific folder path under <code>~Subbi_Clothes/</code> (raw RLV unlock, for stuck folders)</span><span data-lc="es">Fuerza el desbloqueo de una ruta concreta dentro de <code>~Subbi_Clothes/</code> (desbloqueo RLV directo, para carpetas atascadas)</span></td></tr>
-                  <tr><td><code>invite &lt;name&gt;</code></td><td><span data-lc="en">Send a nearby avatar a clickable link that opens your menu for them (subject to your normal access permissions)</span><span data-lc="es">Envía a un avatar cercano un link pulsable que les abre tu menú (sujeto a tus permisos de acceso normales)</span></td></tr>
-                  <tr><td><code>menu</code></td><td><span data-lc="en">Open the outfit menu for yourself - same as touching the HUD/Clicker</span><span data-lc="es">Abre el menú de outfits para ti mismo - igual que tocar el HUD/Clicker</span></td></tr>
-                  <tr><td><code>help</code></td><td><span data-lc="en">Link to this guide, in chat</span><span data-lc="es">Enlace a esta guía, en el chat</span></td></tr>
-                  <tr><td><code>cls</code><span class="cmd-aka">alias: <code>clear</code>, <code>scls [-s|-m]</code></span></td><td><span data-lc="en">Clear chat</span><span data-lc="es">Limpia el chat</span></td></tr>
-                  <tr><td><code>alpha</code></td><td><span data-lc="en">Toggle alpha view</span><span data-lc="es">Alterna la vista alpha</span></td></tr>
+                  <tr><td><code>getinv [-i] &lt;path&gt;</code></td><td><span data-lc="en">List RLV folders inside <code>~Subbi_Clothes/</code></span> <span data-lc="es">Lista carpetas RLV dentro de <code>~Subbi_Clothes/</code></span></td></tr>
+                  <tr><td><code>rem.all [-s]</code> / <code>rem.&lt;path&gt;</code></td><td><span data-lc="en">Detach everything, or a specific path. <code>rem.*</code> also works as <code>remove.*</code> / <code>detach.*</code></span> <span data-lc="es">Quita todo, o una ruta específica. <code>rem.*</code> también funciona como <code>remove.*</code> / <code>detach.*</code></span></td></tr>
+                  <tr><td><code>sc.stop</code><span class="cmd-aka">alias: <code>sc stop</code></span></td><td><span data-lc="en">Stop active interactions - same effect as physically touching the push-away button</span> <span data-lc="es">Detiene interacciones activas - mismo efecto que tocar físicamente el botón de apartar</span></td></tr>
+                  <tr><td><code>sc.unlock &lt;path&gt;</code></td><td><span data-lc="en">Force-unlock a specific folder path under <code>~Subbi_Clothes/</code> (raw RLV unlock, for stuck folders)</span> <span data-lc="es">Fuerza el desbloqueo de una ruta concreta dentro de <code>~Subbi_Clothes/</code> (desbloqueo RLV directo, para carpetas atascadas)</span></td></tr>
+                  <tr><td><code>invite &lt;name&gt;</code></td><td><span data-lc="en">Send a nearby avatar a clickable link that opens your menu for them (subject to your normal access permissions)</span> <span data-lc="es">Envía a un avatar cercano un link pulsable que les abre tu menú (sujeto a tus permisos de acceso normales)</span></td></tr>
+                  <tr><td><code>menu</code></td><td><span data-lc="en">Open the outfit menu for yourself - same as touching the HUD/Clicker</span> <span data-lc="es">Abre el menú de outfits para ti mismo - igual que tocar el HUD/Clicker</span></td></tr>
+                  <tr><td><code>help</code></td><td><span data-lc="en">Link to this guide, in chat</span> <span data-lc="es">Enlace a esta guía, en el chat</span></td></tr>
+                  <tr><td><code>cls</code><span class="cmd-aka">alias: <code>clear</code>, <code>scls [-s|-m]</code></span></td><td><span data-lc="en">Clear chat</span> <span data-lc="es">Limpia el chat</span></td></tr>
+                  <tr><td><code>alpha</code></td><td><span data-lc="en">Toggle alpha view</span> <span data-lc="es">Alterna la vista alpha</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
@@ -646,10 +646,10 @@
             <div class="cmd-group-body">
               <table class="cmd-table">
                 <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
-                <thead><tr><th><span data-lc="en">Command</span><span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span><span data-lc="es">Descripción</span></th></tr></thead>
+                <thead><tr><th><span data-lc="en">Command</span> <span data-lc="es">Comando</span></th><th><span data-lc="en">Description</span> <span data-lc="es">Descripción</span></th></tr></thead>
                 <tbody>
-                  <tr><td><code>admin.eject</code></td><td><span data-lc="en">Revoke an active admin's control</span><span data-lc="es">Revoca el control de un admin activo</span></td></tr>
-                  <tr><td><code>sc.reset &lt;script&gt;</code></td><td><span data-lc="en">Reset a single HUD script by name - recovery tool for when one part gets stuck</span><span data-lc="es">Reinicia un único script del HUD por nombre - herramienta de recuperación para cuando una parte se queda colgada</span></td></tr>
+                  <tr><td><code>admin.eject</code></td><td><span data-lc="en">Revoke an active admin's control</span> <span data-lc="es">Revoca el control de un admin activo</span></td></tr>
+                  <tr><td><code>sc.reset &lt;script&gt;</code></td><td><span data-lc="en">Reset a single HUD script by name - recovery tool for when one part gets stuck</span> <span data-lc="es">Reinicia un único script del HUD por nombre - herramienta de recuperación para cuando una parte se queda colgada</span></td></tr>
                 </tbody>
               </table>
               <p class="cmd-group-note">
@@ -663,7 +663,7 @@
       </div>
 
       <div class="cmd-card">
-        <h2><i class="fa-solid fa-circle-info"></i> <span data-lc="en">Notes on Specific Commands</span><span data-lc="es">Notas sobre Comandos Específicos</span></h2>
+        <h2><i class="fa-solid fa-circle-info"></i> <span data-lc="en">Notes on Specific Commands</span> <span data-lc="es">Notas sobre Comandos Específicos</span></h2>
         <p>
           <span data-lc="en">Command-specific notes now live next to their command, inside each category above. What's left here applies across several categories at once, not just one.</span>
           <span data-lc="es">Las notas específicas de cada comando ahora están junto a su comando, dentro de cada categoría de arriba. Lo que queda aquí aplica a varias categorías a la vez, no solo a una.</span>

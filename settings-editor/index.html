@@ -304,24 +304,24 @@
 <!-- /shell:nav -->
 
   <main>
-    <p class="page-eyebrow"><span data-lc="en">Online tool</span><span data-lc="es">Herramienta online</span></p>
-    <h1 class="page-title"><i class="fa-solid fa-sliders"></i> <span data-lc="en">Settings Online Editor</span><span data-lc="es">Editor de Ajustes Online</span></h1>
+    <p class="page-eyebrow"><span data-lc="en">Online tool</span> <span data-lc="es">Herramienta online</span></p>
+    <h1 class="page-title"><i class="fa-solid fa-sliders"></i> <span data-lc="en">Settings Online Editor</span> <span data-lc="es">Editor de Ajustes Online</span></h1>
     <p class="page-desc">
       <span data-lc="en">Edit your Subbi Clothes <strong>configuration and permissions</strong> right here, then copy the line to import them back into your HUD. Open your HUD's link and it loads automatically.</span>
       <span data-lc="es">Edita aquí tu <strong>configuración y permisos</strong> de Subbi Clothes y luego copia la línea para reimportarlos en tu HUD. Abre el enlace de tu HUD y se carga automáticamente.</span>
-      <span class="priv"><i class="fa-solid fa-lock"></i><span data-lc="en">Everything runs in your browser - nothing is uploaded anywhere.</span><span data-lc="es">Todo funciona en tu navegador - no se envía nada a ningún sitio.</span></span>
+      <span class="priv"><i class="fa-solid fa-lock"></i><span data-lc="en">Everything runs in your browser - nothing is uploaded anywhere.</span> <span data-lc="es">Todo funciona en tu navegador - no se envía nada a ningún sitio.</span></span>
     </p>
 
     <!-- LOAD -->
     <div class="dx-card">
-      <div class="dx-h"><i class="fa-solid fa-link"></i> <span data-lc="en">Load</span><span data-lc="es">Cargar</span></div>
-      <p class="dx-sub"><span data-lc="en">Paste a backup URL or an <code>SC1|&hellip;</code> line and load it.</span><span data-lc="es">Pega una URL de copia o una línea <code>SC1|&hellip;</code> y cárgala.</span></p>
+      <div class="dx-h"><i class="fa-solid fa-link"></i> <span data-lc="en">Load</span> <span data-lc="es">Cargar</span></div>
+      <p class="dx-sub"><span data-lc="en">Paste a backup URL or an <code>SC1|&hellip;</code> line and load it.</span> <span data-lc="es">Pega una URL de copia o una línea <code>SC1|&hellip;</code> y cárgala.</span></p>
       <div class="dx-input-row">
         <input type="text" id="dx-url-input" class="dx-input" spellcheck="false" autocomplete="off"
                placeholder="https://subbiclothes.com/settings-editor/?v=2&o=…   ·   or   ·   SC1|0,1,…|…|…">
-        <button class="btn-primary" id="dx-decode-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load</span><span data-lc="es">Cargar</span></button>
+        <button class="btn-primary" id="dx-decode-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load</span> <span data-lc="es">Cargar</span></button>
       </div>
-      <p class="dx-example-link"><button type="button" class="btn-ghost btn-sm dx-sample-btn" id="dx-example"><i class="fa-solid fa-flask"></i> <span data-lc="en">Load a sample</span><span data-lc="es">Cargar un ejemplo</span></button></p>
+      <p class="dx-example-link"><button type="button" class="btn-ghost btn-sm dx-sample-btn" id="dx-example"><i class="fa-solid fa-flask"></i> <span data-lc="en">Load a sample</span> <span data-lc="es">Cargar un ejemplo</span></button></p>
     </div>
 
     <!-- BACKUPS -->
@@ -336,15 +336,15 @@
 
     <!-- LISTS (SCL1) -->
     <div class="dx-card" id="dx-lists-card">
-      <div class="dx-h"><i class="fa-solid fa-address-book"></i> <span data-lc="en">Lists</span><span data-lc="es">Listas</span></div>
+      <div class="dx-h"><i class="fa-solid fa-address-book"></i> <span data-lc="en">Lists</span> <span data-lc="es">Listas</span></div>
       <p class="dx-sub">
         <span data-lc="en">Paste the <code>SCL1&hellip;</code> lines your HUD prints on <code>export</code> to review your Whitelist, Blacklist, Masters and regions, or start an empty set. Lists are never saved in this browser or put in a link.</span>
         <span data-lc="es">Pega las líneas <code>SCL1&hellip;</code> que imprime tu HUD con <code>export</code> para revisar tu Whitelist, Blacklist, Masters y regiones, o empieza un conjunto vacío. Las listas nunca se guardan en este navegador ni van en un enlace.</span>
       </p>
       <textarea id="dx-ls-input" class="dx-input dx-ls-text" spellcheck="false" autocomplete="off" placeholder="SCL1··wl_name_uuid··bl_…"></textarea>
       <div class="dx-btn-row">
-        <button class="btn-primary btn-sm" id="dx-ls-load"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load lists</span><span data-lc="es">Cargar listas</span></button>
-        <button class="btn-ghost btn-sm" id="dx-ls-new"><i class="fa-solid fa-plus"></i> <span data-lc="en">Start empty</span><span data-lc="es">Empezar vacío</span></button>
+        <button class="btn-primary btn-sm" id="dx-ls-load"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-lc="en">Load lists</span> <span data-lc="es">Cargar listas</span></button>
+        <button class="btn-ghost btn-sm" id="dx-ls-new"><i class="fa-solid fa-plus"></i> <span data-lc="en">Start empty</span> <span data-lc="es">Empezar vacío</span></button>
       </div>
       <div class="dx-ls-err" id="dx-ls-load-err"></div>
       <div id="dx-ls-body"></div>
@@ -377,7 +377,7 @@
   (function () {
     /* ── Bilingual helper: emit both languages, CSS toggles which shows (same
        pattern as the rest of the site - see css/shell.css). ── */
-    function lc(en, es) { return `<span data-lc="en">${en}</span><span data-lc="es">${es}</span>`; }
+    function lc(en, es) { return `<span data-lc="en">${en}</span> <span data-lc="es">${es}</span>`; }
     function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     function isES() { return document.documentElement.lang === 'es'; }
 
