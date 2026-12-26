@@ -1,34 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Redirecting...</title>
-    <script>
-        // Sistema de redirecciones para URLs sin extensión
-        (function(){
-            var path = window.location.pathname;
-            var redirects = {
-                '/r/mp.html' : '/r/mp',
-                '/r/guide.html' : '/r/guide',
-                '/outfit-config-editor.html' : '/outfit-config-editor',
-                '/avatar-configurator' : '/outfit-config-editor'
-            };
-            
-            if (redirects[path]) {
-                try {
-                    window.location.replace(redirects[path]);
-                } catch (e) {
-                    window.location.href = redirects[path];
-                }
-            } else {
-                // Si no hay redirección, ir a la página principal
-                window.location.href = '/';
-            }
-        })();
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page not found - Subbi Clothes</title>
+  <meta name="robots" content="noindex">
+  <script>
+    /* Old addresses that still have a new home */
+    (function () {
+      var moved = {
+        '/r/mp.html': '/r/mp/',
+        '/r/guide.html': '/r/guide/',
+        '/outfit-config-editor.html': '/outfit-config-editor/',
+        '/avatar-configurator': '/outfit-config-editor/',
+        '/legacy-vs-dev': '/stable-vs-dev/'
+      };
+      var to = moved[window.location.pathname.replace(/\/+$/, '')];
+      if (to) window.location.replace(to + window.location.search + window.location.hash);
+    })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <style>
+    main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 90px 24px; text-align: center; }
+    main h1 { font-size: var(--fs-section-title); line-height: 1.2; margin-bottom: 14px; }
+    main > p { font-size: var(--fs-lead); color: var(--text-muted); }
+    .nf-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0; }
+  </style>
 </head>
 <body>
-    <p>Redirecting...</p>
+<!-- shell:nav -->
+<nav class="site-nav" id="shell-nav">
+  <div class="nav-inner">
+    <a href="/" class="site-logo">
+      <div class="logo-icon"><img src="/img/logo-nav.webp" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-wordmark">
+        <b>SUBBI</b><span class="logo-pink">CLOTHES</span>
+        <span class="logo-sub">Second Life's RLV Wardrobe</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" data-si="home">Home</a>
+      <a href="/guide/" data-si="guide">Guide</a>
+      <a href="/faq/" data-si="faq">FAQ</a>
+      <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
+      <a href="/r/mp" class="nav-cta"><span data-si="mp">Marketplace</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button data-lang="en" onclick="window.__shell.setLang('en')">EN</button>
+        <button data-lang="es" onclick="window.__shell.setLang('es')">ES</button>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" onclick="window.__shell.toggleMobile()" aria-label="Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" id="nav-hamburger-icon"></i>
+      </button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+    <a href="/" data-si="home" onclick="window.__shell.closeMobile()">Home</a>
+    <a href="/guide/" data-si="guide" onclick="window.__shell.closeMobile()">Guide</a>
+    <a href="/faq/" data-si="faq" onclick="window.__shell.closeMobile()">FAQ</a>
+    <a href="/outfit-config-editor/" data-si="editor" onclick="window.__shell.closeMobile()">Config Editor</a>
+    <a href="/r/mp" class="nav-cta" onclick="window.__shell.closeMobile()"><span data-si="mp">Marketplace</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</nav>
+<!-- /shell:nav -->
+  <main>
+    <p class="section-eyebrow">404</p>
+    <h1><span data-lc="en">This page doesn't exist</span><span data-lc="es">Esta página no existe</span></h1>
+    <p><span data-lc="en">The link may be old or mistyped. These are the places people usually look for:</span><span data-lc="es">Puede que el enlace sea antiguo o esté mal escrito. Esto es lo que se suele buscar:</span></p>
+    <div class="nf-links">
+      <a href="/" class="btn-primary"><i class="fa-solid fa-house" aria-hidden="true"></i> <span data-lc="en">Home</span><span data-lc="es">Inicio</span></a>
+      <a href="/guide/" class="btn-ghost"><i class="fa-solid fa-book-open" aria-hidden="true"></i> <span data-lc="en">Guide</span><span data-lc="es">Guía</span></a>
+      <a href="/faq/" class="btn-ghost"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> FAQ</a>
+      <a href="/outfit-config-editor/" class="btn-ghost"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-lc="en">Config Editor</span><span data-lc="es">Editor de Config</span></a>
+      <a href="/commands-guide/" class="btn-ghost"><i class="fa-solid fa-terminal" aria-hidden="true"></i> <span data-lc="en">Commands</span><span data-lc="es">Comandos</span></a>
+    </div>
+    <p><span data-lc="en">Still stuck? Ask on <a href="/r/discord/">Discord</a>.</span><span data-lc="es">¿Sigues sin encontrarlo? Pregunta en <a href="/r/discord/">Discord</a>.</span></p>
+  </main>
+  <!-- shell:footer -->
+<footer class="site-footer" id="shell-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-brand">SUBBI<span>CLOTHES</span></div>
+      <p data-si-html="footer_contact">Questions? Message <strong>Souwind</strong> or <strong>Aratx</strong> in Second Life, or join the <a href="/r/discord">Discord</a>.</p>
+      <p class="footer-version" data-si-html="footer_version">Recommended: <strong>Subbi Clothes 4 DEV-4.0a</strong> &nbsp;·&nbsp; DEV-5.x: coming soon &nbsp;·&nbsp; 3.3D: legacy</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="/r/mp"                data-si="mp">Marketplace</a>
+      <a href="/guide/"              data-si="guide">Guide</a>
+      <a href="/faq/"                data-si="faq">FAQ</a>
+      <a href="/outfit-config-editor/" data-si="editor">Config Editor</a>
+      <a href="/changelog/"          data-si="changelog">Changelog</a>
+      <a href="/stable-vs-dev/"      data-si="compare">Legacy vs DEV</a>
+      <a href="/r/discord"           data-si="discord">Discord</a>
+      <a href="/privacy/"            data-si="privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- /shell:footer -->
+  <script src="/js/shell.js"></script>
 </body>
 </html>
