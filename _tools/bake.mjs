@@ -177,7 +177,7 @@ function bakeGuide() {
 <nav class="site-nav" id="site-nav">
   <div class="nav-inner">
     <a href="/" class="site-logo">
-      <div class="logo-icon"><img src="/img/subbiclothes_logo.png" width="34" height="34" alt="" aria-hidden="true"></div>
+      <div class="logo-icon"><img src="/img/logo-nav.webp" width="34" height="34" alt="" aria-hidden="true"></div>
       <div class="logo-wordmark"><b>SUBBI</b><span class="logo-pink">CLOTHES</span><span class="logo-sub">${esc(cfg.guideTitle)}</span></div>
     </a>
     <div class="nav-links">
