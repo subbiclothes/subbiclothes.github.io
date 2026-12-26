@@ -250,7 +250,7 @@ Outfit/Avatar.
 | HUDs | `huds.menu` | HUDs menu |
 | HUD (self) | `hud.swap` | Swap HUD position |
 | HUD (self) | `hud.size ±N` / `.show` / `.reset` | Scale the HUD |
-| HUD (self) | `hud.texture.<part>=<skin>` | Change a HUD part's texture |
+| HUD (self) | `hud.texture.<part>=<skin>` | Change a HUD part's texture (temporarily disabled) |
 | Hair | `hair.set <style>` | Set hairstyle directly |
 | Hair | `hair.menu` | Open hairstyle menu |
 | Clothing (bodyparts) | `<part>++` / `<part>--` | Cycle state (dressed → underwear → undressed) |
